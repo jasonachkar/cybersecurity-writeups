@@ -8,6 +8,7 @@ recorded reason - a skip is never reported as a pass.
 """
 import json
 import pathlib
+import platform
 import sys
 
 out = pathlib.Path(sys.argv[1])
@@ -62,8 +63,12 @@ if ins:
     check("insecure: all 200 children started (no PID limit)", bool(fork) and fork["started"] == fork["requested"], fork)
     check("insecure: 512 MiB allocation succeeds (no memory limit)", read_exit("runtime/insecure-memtest.exit") == 0)
     owner = (out / "runtime/insecure-host-canary-owner.txt")
-    check("insecure: file written into the bind-mounted host directory is owned by uid 0",
-          owner.exists() and owner.read_text().split()[0] == "0", owner.read_text() if owner.exists() else None)
+    if platform.system() == "Linux":
+        check("insecure: file written into the bind-mounted host directory is owned by uid 0",
+              owner.exists() and owner.read_text().split()[0] == "0", owner.read_text() if owner.exists() else None)
+    else:
+        # Docker Desktop's file sharing maps ownership to the desktop user.
+        print("SKIP  insecure: host-side file ownership can only be observed on a Linux Docker host")
 
 # ---- hardened: the same probes are refused -------------------------------------
 har = load("runtime/hardened-probe.json")
@@ -137,9 +142,14 @@ if scan and scan.get("trivy", {}).get("version"):
         entry = imgs[variant]
         check(f"scan: {variant} summary is internally consistent",
               entry["raw_findings"] >= entry["unique_cve_package_pairs"] and sum(entry["unique_by_severity"].values()) == entry["unique_cve_package_pairs"], entry)
-    check("scan: SBOM-only scan agrees with the image scan for both variants",
-          all(scan["sbom"][v]["unique_findings_from_sbom_only"] == imgs[v]["unique_cve_package_pairs"] for v in ("insecure", "hardened") if v in scan["sbom"]),
-          {v: (scan["sbom"][v]["unique_findings_from_sbom_only"], imgs[v]["unique_cve_package_pairs"]) for v in scan["sbom"]})
+    # An SBOM can lose package relationships (for example Alpine sub-packages), so the SBOM-only scan
+    # may find fewer issues than the image scan. It must never be read as equivalent without checking.
+    for v in ("insecure", "hardened"):
+        if v in scan["sbom"]:
+            only, image = scan["sbom"][v]["unique_findings_from_sbom_only"], imgs[v]["unique_cve_package_pairs"]
+            check(f"scan: {v} SBOM-only scan reports no more than the image scan", only <= image, (only, image))
+            if only < image:
+                print(f"INFO  scan: {v} SBOM-only scan missed {image - only} of {image} image-scan findings")
     mis_i = scan["dockerfile_misconfigurations"].get("insecure", [])
     mis_h = scan["dockerfile_misconfigurations"].get("hardened", [])
     check("scan: Trivy flags the insecure Dockerfile (root user, no HEALTHCHECK, secret in ENV)",
