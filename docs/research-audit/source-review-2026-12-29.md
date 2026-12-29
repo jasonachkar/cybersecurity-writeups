@@ -84,7 +84,7 @@ For you: the "Implemented today" statements about SecureObs are your own confirm
 
 - It sampled consequential claims. It did not verify every sentence, and engineering judgments and design recommendations were not scored.
 - Depth was uneven. These had references checked to resolve or at title level, with little or no claim-by-claim
-  comparison: attack-path analysis, evidence-preserving pipelines, API and microservices threat modeling, both Linux
+  comparison in the first pass (see the second pass below): attack-path analysis, evidence-preserving pipelines, API and microservices threat modeling, both Linux
   articles, the MCP SSRF case study, the evidence-driven agent security overview and most of the secure CI/CD design.
 - `reviewStatus` and `lastReviewed` are unchanged.
 
@@ -95,3 +95,22 @@ It had failed on each of the last eight Mondays. Causes and fixes:
 - Secret scan: 7 findings in the history of `devsecops/scripts/secret-scanner.go`, all sample data for that scanner. Listed by exact fingerprint in `.gitleaksignore`; a local full-history scan then reports no leaks.
 - Validation: the 2026-12-28 run stopped on a stale generated inventory in the older revision; the current revision passes.
 - External links (scheduled runs only): one link to a removed file, now replaced.
+## Claim-by-claim pass on the lightly checked articles (2026-12-29, second pass)
+
+Each was read in full and its factual statements compared with the cited source, the repository code or a fresh run.
+Design recommendations and engineering judgment were not scored.
+
+| Article | Result |
+| --- | --- |
+| Secure CI/CD design | GitHub event, permission, cache, pinning, OIDC and attestation statements match current GitHub documentation and `gh` help; Azure minor task versions update automatically; gate exit codes match `gate.js`. No change |
+| Attack-path analysis | Mostly design. The IAM, OIDC, Kubernetes and PostgreSQL statements match; the 14 lab tests match the "What was tested" summary. No change |
+| API and microservice trust boundaries | RFC 9700, RFC 8693, NetworkPolicy enforcement and bound-token claims match; lab tests match. No change |
+| Evidence-preserving pipelines | External references match; lab tests match. For you: statements about "inspected" integration code and orchestration documentation cannot be checked from this repository |
+| Linux host analysis | Namespace, capability, `openat2` and BPF statements match the man pages and kernel documentation. For you: the "source and design-document inspection" it summarizes is not in this repository |
+| Host telemetry detection lab | Scenario counts, confusion matrix, event counts and `starttime` match the recorded evidence and `proc(5)`; 23 tests pass. **Fixed:** one sentence said seven rules have a documented legitimate source (the table lists eight; seven alerted on a look-alike) |
+| MCP-style SSRF case study | Reproduced: six paired HTTP cases and the direct-egress check pass, and the compose file matches the described isolation. No change |
+| Evidence-driven agent security | **Fixed:** dated note that MCP `2026-07-28` removed the `initialize` handshake. **Fixed:** the lab did not assert that a denial is recorded, which the article's hypothesis states; one assertion added. For you: the "source-level research" findings cannot be checked from this repository |
+
+The RFC 5737 ranges used by the telemetry lab are the documentation ranges the article says they are; the article's note
+that the RFC text was unreachable from the lab's build environment is left as the historical record.
+

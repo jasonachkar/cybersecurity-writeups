@@ -240,7 +240,7 @@ perturbs timing, records only the syscalls it is asked for, and supplies host PI
 - **Treat blind as an incident in the pipeline.** A rule whose source or field is gone should page the telemetry owner, because its silence is not evidence of a clean host.
 - **Exceptions need an owner and an expiry, and the engine should enforce both.** An exception without an expiry is a permanent hole nobody remembers granting.
 - **Respond read-only first.** Every rule's response text starts with capture and attribution; containment follows evidence. LNX-008 in particular: the deleted or in-memory file is only recoverable while the process lives.
-- **Never auto-isolate a host on a single rule.** Seven of nine rules have a documented legitimate source; automation without the context that resolves it turns a false positive into an outage.
+- **Never auto-isolate a host on a single rule.** Seven of nine rules alerted on a legitimate look-alike in this corpus; automation without the context that resolves it turns a false positive into an outage.
 - **Roll back by disabling the rule or its exception, not by loosening the pattern.** Rules are files; the previous version is in version control.
 
 Failure containment: a bad rule is bounded by its blast radius, an alert (a person reads it), not by an action. The first automated action added to any rule should be reversible and rate-limited, and I did not build one.
