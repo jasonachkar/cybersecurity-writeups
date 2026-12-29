@@ -1,0 +1,155 @@
+{
+  "title": "Scenario 1: CI workflow to sensitive deployment",
+  "foothold": "workflow",
+  "impact": "runtime",
+  "edges": [
+    {
+      "id": "workflow-requests-oidc",
+      "from": "workflow",
+      "to": "oidc-token",
+      "control": "workflow permissions",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    },
+    {
+      "id": "oidc-assumes-role",
+      "from": "oidc-token",
+      "to": "role-session",
+      "control": "role trust policy",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    },
+    {
+      "id": "role-calls-deploy",
+      "from": "role-session",
+      "to": "deploy-api",
+      "control": "IAM policy",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    },
+    {
+      "id": "deploy-changes-runtime",
+      "from": "deploy-api",
+      "to": "runtime",
+      "control": "admission policy",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "title": "Scenario 3: cross-tenant application flaw",
+  "foothold": "tenant-a",
+  "impact": "tenant-b-data",
+  "edges": [
+    {
+      "id": "request-accepted",
+      "from": "tenant-a",
+      "to": "api",
+      "control": "request schema",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    },
+    {
+      "id": "api-skips-object-check",
+      "from": "api",
+      "to": "application",
+      "control": "object authorization",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    },
+    {
+      "id": "query-crosses-tenant",
+      "from": "application",
+      "to": "database",
+      "control": "row-level security",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    },
+    {
+      "id": "result-returned",
+      "from": "database",
+      "to": "tenant-b-data",
+      "control": "response filter",
+      "notApplicable": [],
+      "facts": {
+        "network": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "identity": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "authorization": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        },
+        "exploitability": {
+          "result": "allow",
+          "kind": "runtime",
+          "source": "synthetic fixture",
+          "observedAt": "2026-12-29T12:00:00Z",
+          "maxAgeHours": 24
+        }
+      }
+    }
+  ]
+}
