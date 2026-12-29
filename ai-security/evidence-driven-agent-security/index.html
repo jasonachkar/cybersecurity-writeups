@@ -142,6 +142,9 @@ every method. Redirect targets, DNS changes, internal address ranges, response s
 and cancellation need independent controls before enabling server-side requests.
 This article does not claim those protections are fully implemented in the reviewed
 code or verified against a live service.</p>
+<blockquote>
+<p><strong>Version check, 2026-12-29:</strong> MCP <code dir="auto">2026-07-28</code> <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">removed the <code dir="auto">initialize</code> handshake</a>, so “accepted initialization” above applies to earlier protocol revisions. The same limit holds for any single unauthenticated request: it shows how that request was answered, nothing more.</p>
+</blockquote>
 <div class="sl-heading-wrapper level-h2"><h2 id="minimize-evidence-before-it-becomes-durable">Minimize evidence before it becomes durable</h2><a class="sl-anchor-link" href="#minimize-evidence-before-it-becomes-durable"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Minimize evidence before it becomes durable”</span></a></div>
 <p>Redact credentials before storage, not just in the browser. Keep restricted evidence
 behind its own read permission. A user who can see a finding title may not be entitled

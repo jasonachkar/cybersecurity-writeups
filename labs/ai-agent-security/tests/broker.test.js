@@ -149,6 +149,10 @@ test("rejects a high-impact call with missing approval", async () => {
     "APPROVAL_REQUIRED",
   );
   assert.equal(harness.invocations.length, 0);
+  assert.deepEqual(
+    harness.auditEvents.map(({event, outcome, reason}) => ({event, outcome, reason})),
+    [{event: "authorization_decision", outcome: "deny", reason: "APPROVAL_REQUIRED"}],
+  );
 });
 
 test("rejects an expired approval", async () => {
