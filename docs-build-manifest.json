@@ -516,51 +516,51 @@
     },
     {
       "path": "about/index.html",
-      "sha256": "39409fafa38ce94365230accc1834fca1c5bbb0ab7508d10fda7126141c472cc"
+      "sha256": "9686b756f6b1c7fc042e1e5a6a3fd64f0f2d5843c2a24066467f53366b5113f5"
     },
     {
       "path": "about/quality-methodology/index.html",
-      "sha256": "053447a78d85d3b5354167a72b961dc9f7b53341c2ee379fedef0e544b788a02"
+      "sha256": "02ee871a90bd0cda753a55f7a5ca206ce9070e26268b2fc8947d1b741599e121"
     },
     {
       "path": "about/site-provenance/index.html",
-      "sha256": "852edcce1dc003e90cf71cfdfbb495368f0327c914a862215fceeb522a0fd32c"
+      "sha256": "eef50a708d1bc7babe75d5a1404338b8703fdb5bf72d790bc84bf07e8f96cc05"
     },
     {
       "path": "ai-security/evidence-driven-agent-security/index.html",
-      "sha256": "704d7e96079a894a7a521dd223387188eee837310b33f9069ef5baac8bf5112f"
+      "sha256": "933234722713eda9825ec570b05c6e4bfbc1e7ca269d45797f4034ffe7590a0d"
     },
     {
       "path": "ai-security/index.html",
-      "sha256": "ac42a3c2decf736d386e3da4fd9ec988d21aa1a7c094fe3e0300124f1fd8c142"
+      "sha256": "850621b725d2d97bac3da859ff411a3db82210ef72516ede0799e2a0bc8e9554"
     },
     {
       "path": "ai-security/mcp-tool-authorization-lab/index.html",
-      "sha256": "5490163809d62d622862846b4a2ac44e2e8c14cd531aaef140dd32a00affcce9"
+      "sha256": "9631be42f6d108b87905eb376d7539143f38ec4679e138c65c742d5d7aa105d1"
     },
     {
       "path": "appsec/ai-agent-security/index.html",
-      "sha256": "88c7d38eadd99281ed2a67a2bd24a704be8c22181d73382b024b50487ca8fe81"
+      "sha256": "8d14b51964e1d49f87c5a3201b8e9d6ea606c21a024453491c1caf85cb5ec815"
     },
     {
       "path": "appsec/api-microservices-threat-modeling/index.html",
-      "sha256": "1ddb3729027470c374a4e2a5e67487d8f7338ce213720d999fcb6564d9f5a3f1"
+      "sha256": "91b260d86d98cde04713d117495139842ee0184ccdc18db60234952551c0275d"
     },
     {
       "path": "appsec/index.html",
-      "sha256": "8174a24ce8afe8bf12b9ba98db00d96d1363a5dc59e8b17daf3f1f5261bd8a37"
+      "sha256": "141815f3ad73cd1c9afc50967b58a0523bb97d7793cd70c42b6e0e2f303eea9a"
     },
     {
       "path": "appsec/oauth2-oidc-deep-dive/index.html",
-      "sha256": "cfdc5f5946e7f721a2e985fab30278346f772d9358fb837074380267c79a70a3"
+      "sha256": "fd06a47a4ef142f0cba20804c07b4d13ada02d06ab30df31eba19bd63d36afc9"
     },
     {
       "path": "appsec/runtime-protection-rasp-waf/index.html",
-      "sha256": "6813aac632e08dfec7a675735afe7c97308ae71066f626daa4f24cfa2884aba6"
+      "sha256": "10c8faa7229c5a7b3c244e1feea14c47ab12fb18f1d7c54d767ff9e838719e9a"
     },
     {
       "path": "appsec/saas-multitenancy-isolation/index.html",
-      "sha256": "ea3c195d6922cbe40531956c4c8bddf3061f8f624642ea719ecd578c70716ec6"
+      "sha256": "706b1779003b1a067190445148badbcd1777592d39bdc64b6620d37194c52a91"
     },
     {
       "path": "appsec/scripts/oauth-pkce/go.mod",
@@ -580,27 +580,27 @@
     },
     {
       "path": "cloud-security/cloud-detection-and-response/index.html",
-      "sha256": "0dfac6ff33e8f10435f97838b9dbdf19b2c22b04edde7fa966efa8c19f00e911"
+      "sha256": "43282e7dc866bac33a4b39ff4c4558605b4733db6a7c3bb8bd1a30feaae05862"
     },
     {
       "path": "cloud-security/cloud-network-segmentation/index.html",
-      "sha256": "ee7020671229f68f16b88e0aab67c8d42aa63902f62367a64596b39d869b63af"
+      "sha256": "59a3b0cb9d01e6c7b7d648d8bc8614457dd536497ff0caaf4bb9f4e999cdbda7"
     },
     {
       "path": "cloud-security/iam-at-scale/index.html",
-      "sha256": "733ef23d058171058241d64a882e254ebc722f8d9f44a791c342c2eba690293b"
+      "sha256": "5a1e344f3117381e9ef27714c432196ea14900c5364b78a2068ebbc7c1382c28"
     },
     {
       "path": "cloud-security/index.html",
-      "sha256": "6c5f8be368db072ab6d127c5bce731b02f793dea6cbefb02f83611c973bd664c"
+      "sha256": "785b84d633d44ff4e236e3f80eb37f0eb3340eaf3c0f5c1c9785dbb8954e9a62"
     },
     {
       "path": "cloud-security/kubernetes-multi-tenancy/index.html",
-      "sha256": "52c5e9d782843abce42e741c2d59d1fe5446e572b94ebb80f7ba5e26109e5120"
+      "sha256": "7886f01e8ed8f3fe463fbcc6c56988d3df932bcf2399c422ac03b754c06903ae"
     },
     {
       "path": "cloud-security/multi-account-landing-zones/index.html",
-      "sha256": "50c2d6301d30e41ef1658073ab4d8b4221be6520514a817cf7d694389ce65195"
+      "sha256": "072ea0b1fb15afe26771653f097e622f417f32ee617b9ee656b9a592be3bd4c7"
     },
     {
       "path": "cloud-security/scripts/k8s-rbac/auditor.go",
@@ -616,7 +616,7 @@
     },
     {
       "path": "cloud-security/serverless-security/index.html",
-      "sha256": "048e0629e5ef532ea397af5d29a53360dd1989f7a4e85d61bc27b1739ee443fc"
+      "sha256": "2d49726fe2c4590089dee831062c1e53b65aa8ed249a5066360094a983a18649"
     },
     {
       "path": "content-status.json",
@@ -624,15 +624,15 @@
     },
     {
       "path": "devsecops/evidence-preserving-security-pipelines/index.html",
-      "sha256": "c8128ef1f397fce476644027c5c12ffaa296549d55d21996a6dee5192f0a826b"
+      "sha256": "1d03319bf0e1840daaf7f6e10607ee8663601402638911a9b051c5ffa4a9cfd3"
     },
     {
       "path": "devsecops/iac-security-and-policy-as-code/index.html",
-      "sha256": "f517b9f6967c975d10de3a215fe7cd8dba35e539d3527b06c0c11d61aca12616"
+      "sha256": "84c50f2e95e529294912e4da0416d1e8e5abc843002fb0a1cd210b175f3db9a0"
     },
     {
       "path": "devsecops/index.html",
-      "sha256": "eecedcf3e32d378906a62eaf71037269a86ff68d88edf487f8802b9d8b0365fa"
+      "sha256": "e4ce2e6951166e71d6e602e572b746e38417b4d6b2e65f027c95e3f2bcea0c06"
     },
     {
       "path": "devsecops/scripts/pipeline-gate.go",
@@ -648,39 +648,39 @@
     },
     {
       "path": "devsecops/secrets-management/index.html",
-      "sha256": "450aafcc2ee6f7c97b244dececf0ebcae25f425d52302c6e86c2f3cd53df8e48"
+      "sha256": "d079ac7492ada7d265f176f475d0ddb67b5b7396d3578bcfb05812a806e6232b"
     },
     {
       "path": "devsecops/secure-cicd-pipeline-design/index.html",
-      "sha256": "3164c5f2fc41e0f9e52ecda4398b934de887d0a0f7f23ad4816e76a79c69bb00"
+      "sha256": "32ea34c05b2dd62deac1c29264786a2dc738035898e4ccbbe43fc3a37fbb1332"
     },
     {
       "path": "devsecops/secureobs-multitenant-security-scanner/index.html",
-      "sha256": "221ef0d23c1f9c41d6dbae92a82ecafca6779fdad65cded1d2c1124c3adec788"
+      "sha256": "05e80a6108166d63955db829d68d0b6d0755500afc30df52835502c4526677b1"
     },
     {
       "path": "devsecops/supply-chain-sbom-signing/index.html",
-      "sha256": "af8c0537ee5f68c49002379071ec3bc58f0806678e3e4715d1a14a4e56b759dd"
+      "sha256": "b6e217479171bf21205b071f39ff949dd9fd12ee50520ad59e8d19a01a2f24cb"
     },
     {
       "path": "docs/AUTHORING_GUIDE/index.html",
-      "sha256": "5e4f0fefaa15dff9ec677a3dc2b2336cacd69646340faa65674e16db1df43657"
+      "sha256": "df2dfd47e737a06c9e3ed6bec2ea43279274c4ad987f2f9b9a3638d014402f31"
     },
     {
       "path": "docs/CONTRIBUTING_SECURITY_CONTENT/index.html",
-      "sha256": "914bd76323be6c307966b8869a499385754e2f40111a722b675a340ac44f2c1f"
+      "sha256": "00887736257da1d662df3088c1999d6d34a189ddfb57c5c34a981d200380d7ec"
     },
     {
       "path": "docs/METADATA/index.html",
-      "sha256": "dd86ef7777c1a7433abfc125148b8b596d6e16fff348a4e945d9bde815ecc294"
+      "sha256": "f986ae87bf4a46d9f6bbbb9375c7f424ee6e86e4d93c2ebd98a3b2a61421bbc3"
     },
     {
       "path": "docs/METADATA_MIGRATION/index.html",
-      "sha256": "5656f15991d6b0b02f4c9f86781f34d71cf0a0c7c648d28f7adb60b387121372"
+      "sha256": "d7ed385f7ee64b08ba254c5980e9a1d8acd2961ed9608236906fa1d356052b9e"
     },
     {
       "path": "docs/RESEARCH_POLICY/index.html",
-      "sha256": "c9de874b20a2b1e5febbd0a70ff8b8e220cd65bb0e41958e3fb83043713ad1cf"
+      "sha256": "d5c306a157b5ee5d35bc9645d563134ae0ad19646dd15cf48ae167ae33848188"
     },
     {
       "path": "docs/assets/images/azure-logo.svg",
@@ -696,83 +696,83 @@
     },
     {
       "path": "docs/certification-notes/az-900/domain-1-concepts/index.html",
-      "sha256": "0b1cee485c1aeff563bb6560998c01fcb0dfc5da63f909cf12b9cc41b9a3bf66"
+      "sha256": "966715c21dac195b9a9482dd78b1f8cb03fdb56d1ec4bac480bffb9374a5e9e7"
     },
     {
       "path": "docs/certification-notes/az-900/domain-2-architecture-services/index.html",
-      "sha256": "5d80c6046c7eeacf8b8f93e0a3dd4039e49916521298cfefdf399fb55ae45be6"
+      "sha256": "7ae0cb740e93b2059171445c98ef486fac1238c57a9c1f23e752792efb2bc4ed"
     },
     {
       "path": "docs/certification-notes/az-900/domain-3-management-governance/index.html",
-      "sha256": "39467d70c0903094c2bd899075ba7257b2fcf57cb2fa8247e4ff3d367e9d0a75"
+      "sha256": "f7acc98cb8d3b091215fcf429fbd99353da3bcdc95c1708140e6ed7e3ae4b78d"
     },
     {
       "path": "docs/certification-notes/az-900/index.html",
-      "sha256": "03fdf4d4c217b64daa9ddd5e1c9def8f250bc45f842507a7949d96b9a11d8de4"
+      "sha256": "fbdb988d1fdc5c9997040651fb2a6d3bfcf91348a28617941d7f329efad9d067"
     },
     {
       "path": "docs/certification-notes/google-cybersecurity/index.html",
-      "sha256": "ed0e63fbedd83d510a247693137d47a541526921bfd8269967163833d0e5e7b6"
+      "sha256": "8bebdc1f4c63989d7a78e37deda678214b73636ca872a482802d634bd8e26767"
     },
     {
       "path": "docs/certification-notes/sc-500/domain-1-identity/index.html",
-      "sha256": "dac6045bd9769d1850fa773fb5656320884f8e36f653618dda8c975da39d07d4"
+      "sha256": "1874f5a30a5b405b04385f511e9f7b1cfccf532f1f36bee8495a941fb0f054bd"
     },
     {
       "path": "docs/certification-notes/sc-500/domain-2-storage-networking/index.html",
-      "sha256": "c0a078da499a2ac299c5af0e62fb6cee0df3670e3e0a13d04ee73afee7a91d81"
+      "sha256": "f9e3968b96b357e466b2501477adee39ef5b230c109b85d46e5371e4de1d6aac"
     },
     {
       "path": "docs/certification-notes/sc-500/domain-3-compute-posture/index.html",
-      "sha256": "e03226f13618042b06d2864c54d8c58d5b70416d9b9fb0e32bd91feba1355b50"
+      "sha256": "730391f8e7be2509074e0c22596ad6ff93e31c83687e293fba191e0d0ec46522"
     },
     {
       "path": "docs/certification-notes/sc-500/domain-3-secure-compute/index.html",
-      "sha256": "19b8f882decdacbb30aa73ad308a3773d352f90a0b23b1509ef7bfa64c806cb1"
+      "sha256": "469a0600cfd58f138e79b1bb6ac147609360730136c03c64e3ece85aeeb45fb2"
     },
     {
       "path": "docs/certification-notes/sc-500/domain-4-ai-security/index.html",
-      "sha256": "68366ed9f145e760fb71e68486e6abfbe4b01114a18dc794de7e1653098a45d9"
+      "sha256": "ca8f84910ecafd08cf666ba662c81841c46ed1be70c560dec6295284037dfab4"
     },
     {
       "path": "docs/certification-notes/sc-500/domain-4-manage-monitor-posture/index.html",
-      "sha256": "3cf90064187c054ae95506f0d8faa9464b982283460ad40f46b6c8602834c32f"
+      "sha256": "de83499b3ff760664ddbe9cd9fe34cbe785f43505bbd970b370933ce3fb8d937"
     },
     {
       "path": "docs/certification-notes/sc-500/index.html",
-      "sha256": "10e3612de5f411e413724a99d46d63a071d222e6d45bec98d99c55c451eae2a5"
+      "sha256": "506a7466d59adb89a120def2c0cffd0527757e4fe584f5b04630d58a24b989de"
     },
     {
       "path": "docs/certification-notes/security-plus/domain-1-threats/index.html",
-      "sha256": "eaa26e3b967b8aafb8f019c0aaf7af53dee963dcba304c47fa76d59ccd7f799b"
+      "sha256": "bd4acdd2f30eb01c6e89bf2e67079b04ad04ec4f988a45ed2c84906f2319a582"
     },
     {
       "path": "docs/certification-notes/security-plus/domain-2-architecture/index.html",
-      "sha256": "cb3997cfe4d698bd939ca7557c6ff8cc6f32254893ade79763d55a133553a56c"
+      "sha256": "e33a7c92747c26d539bef7892795190c54936cb8f71c0bf50cb2670372873537"
     },
     {
       "path": "docs/certification-notes/security-plus/domain-3-operations/index.html",
-      "sha256": "4a5ee248510dca67bae522ebeb1bbee5f974b6132e6b8bf92582e45a7b2b5f9c"
+      "sha256": "67e78789482ffce6555976e6194ea8a4a4ab97d304e195de49c576ca777a9155"
     },
     {
       "path": "docs/certification-notes/security-plus/index.html",
-      "sha256": "3d61248b0d3259618cfb01578fbc3b3bd0a314455f0278b44ccd86f39823ad52"
+      "sha256": "c3a36a230ccf5ade7e1b8c5469eddaf8dc2e3a0f3a4f29cca750d3eb395c87fc"
     },
     {
       "path": "docs/certification-notes/security-plus/labs/lab-iam/index.html",
-      "sha256": "30d4fe14995615708448775ee8154034787ea936383e36b2da534c0fd2857265"
+      "sha256": "c785a73822d36c3d5c967d1cc5a33460fec2bc582716395014e3be3e06d94380"
     },
     {
       "path": "docs/certification-notes/security-plus/labs/lab-network-security/index.html",
-      "sha256": "a83bf52baa053baf318b06cc2b24711f21d3196acef67ed5da44251a3689b3fc"
+      "sha256": "42de0744308a968f2a2710d5a052bcdfecca05e27b1756ab9795a98831313d55"
     },
     {
       "path": "docs/certification-notes/security-plus/practice-questions/index.html",
-      "sha256": "0005b945319617a3b8ef1703af561b0c29afe20450e4870cf2c5e4ae3e0405d3"
+      "sha256": "85f427a52e2f74c03e54fd8acf510e416d95d93181f5169e56d45f162c7dea6b"
     },
     {
       "path": "docs/certification-notes/security-plus/quick-reference/index.html",
-      "sha256": "9378998afbe8b5dab7c3e88266f9e3e26483bfb082e4b6be34b1c7779334aab9"
+      "sha256": "4bb9642b3095cd7fe5efabba08d87b0f565741780ab94cc2323e752141287068"
     },
     {
       "path": "docs/content-metadata.json",
@@ -780,119 +780,119 @@
     },
     {
       "path": "docs/research-audit/content-inventory/index.html",
-      "sha256": "5bc3c1adc54eaf81bbf742d63f72e390acaa163ac78229ac2475f1126f5fea3e"
+      "sha256": "a9a9a1bfc38b204e8fdbab93a0928caee6bbdfc8118e2bebf2d1fe65c92486ea"
     },
     {
       "path": "docs/research-audit/modernization-completion-report/index.html",
-      "sha256": "982ee0a07f7847594328312d651d2640df4658494426b9777fcf2116303a54c1"
+      "sha256": "2e837a32970844205ba482561bcf548dd47badf887edd3e1c7d0ec49cb151ed9"
     },
     {
       "path": "docs/research-audit/security-content-audit/index.html",
-      "sha256": "743a332d38f5eb73043c0e455374e41082f5c5a49163e84e168321ec62d0eec8"
+      "sha256": "33ab0e4230c6ca3d9bc4c93c6e17480d255a351c8df4a78ee4984a2e7407df7f"
     },
     {
       "path": "docs/research-audit/strong-claim-review/index.html",
-      "sha256": "3e1196181dff0f34347fc3c3ce3cc117a585af34a70b83fbc81f06ab44fb134f"
+      "sha256": "cf199b6034f3aab4fbd044314486ab77521895b40e566f1562fbbcb3b518af10"
     },
     {
       "path": "docs/research/appsec/api-microservices-oauth-saas-multitenancy/index.html",
-      "sha256": "c59eb271eba639d97178c0fb9e1396a88b940e6ef1aa63482b5163111e71d1b7"
+      "sha256": "b2e721ce1f9f19d6361cfc8208aba9309e15ac2dd0c4e938a11507923e15d6d1"
     },
     {
       "path": "docs/research/devsecops/iac-security-and-policy-as-code/index.html",
-      "sha256": "87b340e8637363abc5173c2eef2d6a859029d2c47fc8746d33eef4e11d857edb"
+      "sha256": "85723a20a55f47c80704a0e801250363d7aeece2f738fa567f29f229c70f0e6b"
     },
     {
       "path": "docs/research/devsecops/secure-cicd-pipelines-and-environments/index.html",
-      "sha256": "8188806896cb3103113998e5755ce03cba6cc6e7dfd01d4a797a2b1a6499cb95"
+      "sha256": "4a831beb85da56aae060ab72a30671d768f6cfe025e6e94af1c0cedbfe6a73ab"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/cloud-security-architecture/index.html",
-      "sha256": "1aa50c3c4fb43f89e3b104954332e4a8b7d965e911339d7d4a620815315075e2"
+      "sha256": "0f1bbcee028b4daff0fd24a78e3364c2119235836dbac106ed31648bbdf31949"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/detection-engineering/index.html",
-      "sha256": "6332e0b19074a98dc230d842f4e23c9759210c0a5f2d4baf87c977ca3b18aa8d"
+      "sha256": "abeb1155a54125047a3253812fcb8db1ea64bc4c9e289c7e289c5947e6d0e32b"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/devsecops-pipeline-hardening/index.html",
-      "sha256": "0bf738785c9a8b78f74b547f24c8a7ce7e5a31b81e87d5fee924d466d7d6002e"
+      "sha256": "b4bc85b20a5030d4a4d98d5700814a13d1782b4a51f6b6442805ed27c9b3670a"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/iam-workload-identity/index.html",
-      "sha256": "1995d89d9feaa72db0d73c1a567bd678fd81697ed1d893b2f00b202eceabf4b0"
+      "sha256": "0496a65aa3ba4484f970d475edd48b046018cbd1d046c68940b89425a83a26bb"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/index.html",
-      "sha256": "be3266d02d811e2501e22112ad79db6620b6d76c3f40c183c2357fa739c6473f"
+      "sha256": "7936502cb26262640f1ce9b7cc174761fbc7d5025ed291b4a90c25749e8e6ba6"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/kubernetes-multi-tenancy-and-platform-security/index.html",
-      "sha256": "a446b2aaf1c95b85c410307b8e2e2eabb856ee04a4aad2a7e6106ee06ab87161"
+      "sha256": "30cd9cf6b79b9b5db25c2cf3fc16d5d4acb86157085d247e053842a75c69c001"
     },
     {
       "path": "docs/research/enterprise-cloud-security-engineering/multi-account-landing-zones-and-iam/index.html",
-      "sha256": "fa897800e2ea8aadcea5c864cfe77e129bb683a629b97ed8fe8893a7e6c8dd61"
+      "sha256": "46740f2b89c541ab5b3afbf0ffae9323cf967178fe87b2378aa4decad705dfb7"
     },
     {
       "path": "docs/research/oauth-misconfigurations/attack-scenarios/index.html",
-      "sha256": "d904929da16b5a6e0cbd0fc665591bdd3f733554c02e7aa56bf578c11ecde468"
+      "sha256": "5cc39ad4a13ed6d2f13a86b4b396e7af1ddefc654358e5818e0a73ef9ac11bc4"
     },
     {
       "path": "docs/research/oauth-misconfigurations/code-examples/index.html",
-      "sha256": "78efe2a9615f0a36b706979188d1b1b47c46d7f5e115ce49113295322d6acfeb"
+      "sha256": "d15f18ea2d71ce757cf5fbc63f8ce65d01d48820a6dbaa5bce19dbaebe9414aa"
     },
     {
       "path": "docs/research/oauth-misconfigurations/index.html",
-      "sha256": "84dfcc0a6d4fab2b090cecd21841b4092c957b3135f5ef21ae40f5405de25a6c"
+      "sha256": "6adcd393883c84365475d13cb06208f21a8426b18f977f5b057b53a145b8d88d"
     },
     {
       "path": "docs/research/oauth-misconfigurations/mitigations/index.html",
-      "sha256": "284832d4bb57087b8bab6cfa179c342e09f9cf044f5922315c0766963c83981f"
+      "sha256": "140724548714c2b4f2c73faeafa815db6dd9f0da1e5df46a3dbf7b3a9b16c1d1"
     },
     {
       "path": "docs/research/threat-modeling-saas/data-flow-diagrams/index.html",
-      "sha256": "2b4e1153bfc47c0806c55593ffd4b4af192aad4fe6f153801f29b3d7cec0a9a2"
+      "sha256": "094cf624d3bc71ac7a100d9400b7aca876461db5268277d18e5fea32e5624a85"
     },
     {
       "path": "docs/research/threat-modeling-saas/index.html",
-      "sha256": "67ef5aba73ba3ef8b7bd164b4627bfcb8c140d8ff9ebf7164136c7dc37280e85"
+      "sha256": "b33389beca028c934193debd166cad6ca71a2226e60b8501cc67072493e15d31"
     },
     {
       "path": "docs/research/threat-modeling-saas/mitigations/index.html",
-      "sha256": "edb3e57710bd4827fa9cbbe2c8c3e0e0d22d4179a0981b96f8e058fd584f2b57"
+      "sha256": "b8fac573a5f4211080a526c0decd5d2e5b8efd686f6dc76b73583c799f7b0a9f"
     },
     {
       "path": "docs/research/threat-modeling-saas/stride-analysis/index.html",
-      "sha256": "13b471cf695b20cad9f2e193872af3588095095637dbd7f3dd368e024f5a29f0"
+      "sha256": "cebd10f0011146d8ab16c01cbf19649bafa810aff88dbdb86c986cfe753c7f2c"
     },
     {
       "path": "docs/research/threat-modeling-saas/templates/index.html",
-      "sha256": "7b9778d53033f408fdd25658f8e5379b54a32f61335c4b2d451c480a057e4577"
+      "sha256": "7efc2ff0888c077a678598f8688279d283734277160aed4dac062cf54ae2ff0d"
     },
     {
       "path": "docs/scripts/app-security/index.html",
-      "sha256": "adf90dfa248c118d177b15755f4f16c1cbcb68e7e9bd93f7923bfc9ce16674a1"
+      "sha256": "7e63f3c9dd84c45e64f3c26853fdd8291c15dcd9166f7c72f7d8f39596b53efc"
     },
     {
       "path": "docs/scripts/cloud-security/index.html",
-      "sha256": "96911fff9978d1a30cd8f9dbcbbdcc1adbc8cde57daef204afb62733f6e747e2"
+      "sha256": "e740a5698d5e6d6fa461ea17b871fe6227d6eeee7a26331cf7fd1c0fee062127"
     },
     {
       "path": "docs/scripts/devsecops/index.html",
-      "sha256": "15380b8affde481b521761791fc603e327c0b5143b31d9ef62ff0b10215040f1"
+      "sha256": "0aed110a19563daf3c23c95808b7fe5c2fd007b1384478145427301c23411dec"
     },
     {
       "path": "docs/scripts/threat-intel/index.html",
-      "sha256": "a885fd4a6b126bec79d0eaf8b1ee2d8b525a137a28b5127d58776ee28e36157d"
+      "sha256": "b37fcabcddd588af7f333a2dc0edd37b8ec35c125927a7134aabbdbaebbeb44f"
     },
     {
       "path": "docs/standards/security-standards-review/index.html",
-      "sha256": "853296f07da1c9b0627fe5767478d36feadf242b41332c62f6bb26d12111fcdd"
+      "sha256": "e5b4e2ebf2ccab7a35fc623119ab1f72d248b1c67fd9cff89cc9bc0bbd01223f"
     },
     {
       "path": "docs/templates/security-writeup-template/index.html",
-      "sha256": "eee92c31e9fabdf5aeef5b24e74def804e082ad15bb569022f44ce6e3d24aad9"
+      "sha256": "9f94bcd9b58fc7a3b81691b8c067aa7ef542b52b7d3daba6af9fb506af5fcb56"
     },
     {
       "path": "docs/tutorials/azure-firewall-walkthrough/.terraform.lock.hcl",
@@ -900,7 +900,7 @@
     },
     {
       "path": "docs/tutorials/azure-firewall-walkthrough/index.html",
-      "sha256": "99bedd585021b498a7ca67aa127de50a625d91623cf8556ab576841ed2627c3c"
+      "sha256": "760760043814f7680bee5d74a3913d3368f88068516ac01cfe205703a49599a0"
     },
     {
       "path": "docs/tutorials/azure-firewall-walkthrough/main.tf",
@@ -912,103 +912,103 @@
     },
     {
       "path": "docs/tutorials/azure-landing-zone/architecture/index.html",
-      "sha256": "7ca416b64ddeccc7b3a6a378b927767c32d73a5edd845f0c3571b3ad61f6fdeb"
+      "sha256": "2f19dbc4f6d2eda6cc49adf188aa4c95a27cdda19d1d1a3f476a2ffbc1258fd8"
     },
     {
       "path": "docs/tutorials/azure-landing-zone/iam/index.html",
-      "sha256": "9c2d9c1750f665047d3b1bb110226dd98c1ed7168971616f334808edd6594e07"
+      "sha256": "3adf72b08db13e3d20ecb333e9b2e1706b407fffbb01e60ef773c20939bce5c0"
     },
     {
       "path": "docs/tutorials/azure-landing-zone/implementation-templates/index.html",
-      "sha256": "4d0fdcb362941d39e2e1849e41573c6ea94f2b0be705e38452f858ce47c7a9d4"
+      "sha256": "7796597e4d0d3307565ac9f48640f6a6cd65bc1a7f779fdb875a0edb51284725"
     },
     {
       "path": "docs/tutorials/azure-landing-zone/index.html",
-      "sha256": "2fcaea9dbfa8f2748ef1aa2d244fb7263fa93a589af10b0c1addc5b7d15e9c3a"
+      "sha256": "749d5f93af7ce056b7841db3aaebd5f88fd97b67d2075e5a21addc3b3438be53"
     },
     {
       "path": "docs/tutorials/azure-landing-zone/networking/index.html",
-      "sha256": "291995bbba36a97cf4ad9577db14d68c7212b7c055e3647bc70542a5677f1f8c"
+      "sha256": "ea22b286194fa7ce8caf8f8dfebe47255c865cf292c1ef99dfbf65c64f8167e2"
     },
     {
       "path": "docs/tutorials/azure-landing-zone/policy-governance/index.html",
-      "sha256": "450961241a882b523767eabf128fc4031646c032470eeff065c844d806422655"
+      "sha256": "f1dd684750f2961640dfcf194a95dc9da5f762d54625d0846ff07fc6c0a8130d"
     },
     {
       "path": "docs/tutorials/ci-cd-gates/azure-devops/index.html",
-      "sha256": "487c28a68b56df1f1e8ca0e9e5824d0a7830f51d31a93f47498ad10da9d18e42"
+      "sha256": "f2f523e8881148da9937f387de80e29b26d64986befb4be71bb52077685db9d7"
     },
     {
       "path": "docs/tutorials/ci-cd-gates/github-actions/index.html",
-      "sha256": "941bfd775db9a2a9102c439ee76cdea52d180225ec1af6df2fed74c569eef94d"
+      "sha256": "77a7c5a2077ab9fb73c26c9673a417525eb23151fc4936004d6d366c0b6f160d"
     },
     {
       "path": "docs/tutorials/ci-cd-gates/index.html",
-      "sha256": "39d8e5daa85b41407cf8f4be733b666287268931c5701d240894f8628f51f1b9"
+      "sha256": "27be210033e3e62cfaa48caafba94b20d3b7f2e44da90c8d52965feef055506d"
     },
     {
       "path": "docs/tutorials/ci-cd-gates/tools/index.html",
-      "sha256": "775986b26ccb5a67c62cf3e86217a4640f5026db75943b24bf041b1f81075cb4"
+      "sha256": "7f65fd6c29e091a678cb4d48eaca356de9a43954df8971e2693f4944779234fc"
     },
     {
       "path": "docs/tutorials/detection-engineering-sentinel/detection-templates/index.html",
-      "sha256": "3e1cec6268787ef82263f060b62f8e391b32f81cb0f415891956d5749aa07c4e"
+      "sha256": "bed5472b828d91cac772f1e826306b1f90780ce0ab7b962b4103b59c57c7c357"
     },
     {
       "path": "docs/tutorials/detection-engineering-sentinel/index.html",
-      "sha256": "cc5886340570a95f06acecda9d735bc349694d82365fe2afe90ae15a5adb5e7b"
+      "sha256": "65135307d7a69897e2b2a498f9c1a9b18be79acbad8b183fd8c889231764e032"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/code-examples/index.html",
-      "sha256": "0109161d64aabbb399f49f2df8266feed88598c21b79dfd0b6922e995ccdde72"
+      "sha256": "5f021aa47c9909bd6746294c39e25db303556e6d0483d17a6516bc5ab75bb6c1"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/examples/insecure-example/index.html",
-      "sha256": "9715de0d61be93366a3feb18674b476e7bb6e8a936656b7dae7ce0c92079d96d"
+      "sha256": "4d6cf162cf001816fbcbb50c4e3f1bb7176b65d48872e3cc32de7256da2b4f6a"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/examples/secure-example/index.html",
-      "sha256": "9e67e5ddea8bc8c05063e4ab4688d931e83a6b77b8097b6807bddbf02c4f708f"
+      "sha256": "750786e03c195c3fe8a6e321d3294449885c3294c3193edb31c9312071ee3990"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/index.html",
-      "sha256": "5032bcf75537c18853e01095b2281148347e768aab7ced806225639d0b69d1f9"
+      "sha256": "31e2636c83bfe1727d4702a6f7eab5fcba560742feb3f0138fc992dbe545b9a7"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/mitigation-node/index.html",
-      "sha256": "6171e316489246b142ae4e2bb96ec3cc7c841bcba68728dec3ee550a8e52dfba"
+      "sha256": "1a9e911fbef6736836c7e22a0b826646dfcf12c52a6827d894293665ea811c0b"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/mitigations-dotnet/index.html",
-      "sha256": "69e8102a8a3da8ab5b9f64d6bc056ac506487de30ca1890ddf489959f6904b5d"
+      "sha256": "3c0c1f823490e2b40f9cf12f60c49df7cc2dbbbd0551280e974176f2e6e20abd"
     },
     {
       "path": "docs/tutorials/owasp-api-security-top-10/vulnerabilities/index.html",
-      "sha256": "c070dbb82b996ac571a5381f2bb34b5b0647b55faa512451bce92be4c8e43461"
+      "sha256": "23712849253ce0641da82c25db0ba4cfaf7dde9f07d0079788a4f6d5128b1ba7"
     },
     {
       "path": "docs/tutorials/securing-entra-id/conditional-access-policies/index.html",
-      "sha256": "f4e4405b9baee9d7218acfb8c7c0176d9adf7f47cf465edfec0dea3a370924d7"
+      "sha256": "0bb5a8269997a9f5ab657fad91110a430496902d7b5086750aa6d3bea27b4f5a"
     },
     {
       "path": "docs/tutorials/securing-entra-id/identity-protection/index.html",
-      "sha256": "f634c33a33aa61e574f848054bff7abe147a31337f0ba316056099d84687cdbb"
+      "sha256": "916dbe658603f5e1c8954bac7810e4c62c6037a26380c1e7b0925be260c4502d"
     },
     {
       "path": "docs/tutorials/securing-entra-id/index.html",
-      "sha256": "ee9e3ef05410ffd0e204d87c4626d43e2f13b6502cddb5120bc67559816895bc"
+      "sha256": "9cb3d6d40598198bd832071a2886bf91b17905777e663fe9e86bbb7d9bf31142"
     },
     {
       "path": "docs/tutorials/securing-entra-id/monitoring-alerts/index.html",
-      "sha256": "627a81e10aad9ab849e8d157f62096b6e3dc0908d6d44d627087d1e98c5954c6"
+      "sha256": "3bbf985cb987ba61335f72f8f06899d65c59f7b234030cbb5e1c8fc5de9be9d8"
     },
     {
       "path": "docs/tutorials/securing-entra-id/pim-configuration/index.html",
-      "sha256": "ae510edf057c8d4ced88dd5a616a29bc0043c60a29ad704e2a613a4a2d2e064e"
+      "sha256": "d98ff96505ae6b689fb28a74717974eaf1eac03b53e703cf247fb52686fce037"
     },
     {
       "path": "index.html",
-      "sha256": "90380bb05c5bfd43c4afee72145168e41e6669daf2a61bfea9c5021aaae3598d"
+      "sha256": "36b33971bdb55cf923efc38200cdc9e9f562ba62f7683a8302c6d5f692516689"
     },
     {
       "path": "labs/ai-agent-security/broker.js",
@@ -1016,7 +1016,7 @@
     },
     {
       "path": "labs/ai-agent-security/index.html",
-      "sha256": "03b69dd1bca6f4e351748348c89b1fe00ee0c351155f6dc304845f7de587793d"
+      "sha256": "95f539e5cb7c42ba74e34267f35b6f94b3b7475e75cff37da383d927f1704dfb"
     },
     {
       "path": "labs/ai-agent-security/package.json",
@@ -1028,7 +1028,27 @@
     },
     {
       "path": "labs/api-bola-multi-tenant/index.html",
-      "sha256": "9615ed7ac8fa802629c2496ff607af3da9025aee1bf902d3622279c6229ea1dd"
+      "sha256": "6da404abc0c395fb0b81c3b625bfe3617c729cc5dee33c80329d22bcf9751e14"
+    },
+    {
+      "path": "labs/attack-path/index.html",
+      "sha256": "10c21e82ba43774aae8003cb891bff8c68433e3116982e05a4e97ea46dd757d7"
+    },
+    {
+      "path": "labs/attack-path/scenarios/ci-to-deploy.json",
+      "sha256": "69b3a0d81952a839d0d7a72eb8eb2c4a96f4e0b86db05330cb548d7d93f66508"
+    },
+    {
+      "path": "labs/attack-path/scenarios/cross-tenant.json",
+      "sha256": "06eb5243a9faf656f622e6541ea8d63d41e198e8c0958c6c90a38dee3d69fec2"
+    },
+    {
+      "path": "labs/attack-path/scenarios/workload-to-data.json",
+      "sha256": "6d9fed19555ee50ec02892fb2779a0d2391282bdde6392faa314c1381496f319"
+    },
+    {
+      "path": "labs/attack-path/tests/analyzer.test.js",
+      "sha256": "fb6b541540b5a9bbc103343743e05a279d94006b46a63a90d353c8369b0d921e"
     },
     {
       "path": "labs/azure-landing-zone/federated-validation.workflow.yml",
@@ -1036,7 +1056,7 @@
     },
     {
       "path": "labs/azure-landing-zone/index.html",
-      "sha256": "a298068647cf1604ecf3b70d6bbb5a35426b43b27f59f8cceed8b370f615280e"
+      "sha256": "435784950fc48ca96b6eb2aaefadd0f5e840d4b3301a389b78d032f1b291afc2"
     },
     {
       "path": "labs/azure-landing-zone/parameters.example.json",
@@ -1060,7 +1080,19 @@
     },
     {
       "path": "labs/cicd-identity-escalation/index.html",
-      "sha256": "2018063752e3f2ff80865e32ff16f0c154ce0ac1a5eaff4923c86688db7e4f94"
+      "sha256": "e855ca5a18c54d152ff89af257e30b55f6bae1d3fe549a8375584d53247a5de5"
+    },
+    {
+      "path": "labs/detection-pipeline/index.html",
+      "sha256": "2eb1d7a90e2274194c84e339639c087bc0461a663568eadcea927f1924344835"
+    },
+    {
+      "path": "labs/detection-pipeline/pipeline.py",
+      "sha256": "7db6d232ecd183c5de80e71713a6258ea04f7f85d567228516a4e61e91dbdf94"
+    },
+    {
+      "path": "labs/detection-pipeline/test_pipeline.py",
+      "sha256": "3db44549879839d16aba12aa0e3859f202b1ba55ca70c210f27dd7c9fa700992"
     },
     {
       "path": "labs/docker-security/app/go.mod",
@@ -1168,7 +1200,7 @@
     },
     {
       "path": "labs/docker-security/index.html",
-      "sha256": "b4441c266b4c40f37f3377b7e4cd72338b0f166a61ad9490f3d9ea86c4a5df5b"
+      "sha256": "e4b127eb1c0b17226c11f66d9c56d2be555ce737740c9b507072c84e4b758447"
     },
     {
       "path": "labs/docker-security/insecure/Dockerfile",
@@ -1219,6 +1251,14 @@
       "sha256": "f3aaca35bea0bfce6a3473594bf13fc68a2af1859288730f1e4b89f96508b520"
     },
     {
+      "path": "labs/evidence-integrity/gate.test.js",
+      "sha256": "afc7afe7c45aa2f9da4ca3990025955db51e03acca42e877b5e470da51674cfc"
+    },
+    {
+      "path": "labs/evidence-integrity/index.html",
+      "sha256": "e0b851e87db1fd2e394639e851aa7972c6bb6ce772dc91ebe50f2ae7505af85c"
+    },
+    {
       "path": "labs/iac-policy/fixtures/deleted_control_plan.json",
       "sha256": "618ed0f4399c53a8a9414a175b20f522111545399d82170bd7a589fcd63483b2"
     },
@@ -1236,7 +1276,7 @@
     },
     {
       "path": "labs/iac-policy/index.html",
-      "sha256": "e15bcd5f1998c2a0eeac0d2b186f41d4ffc1981643251362dbc312e080b742b0"
+      "sha256": "1bca4445b3383322d2fe097077c3a30acaf1369cd39068c01bbcffb4207e42a7"
     },
     {
       "path": "labs/iac-policy/package.json",
@@ -1288,7 +1328,7 @@
     },
     {
       "path": "labs/iam-oidc/index.html",
-      "sha256": "96f55dd406af3c8aa154c5f1e91c5c2bc378d22317b9ce78c19832f44d1d6a57"
+      "sha256": "2cea2ff06d2048889d2093454c2d55dd2143bfff23d083086128bc903e568833"
     },
     {
       "path": "labs/iam-oidc/package.json",
@@ -1344,7 +1384,7 @@
     },
     {
       "path": "labs/index.html",
-      "sha256": "255c7e71c510eb063b16ea883c97da8abf45ce66f39c5cd869b5c6aaabaac34b"
+      "sha256": "23365ec659907473e1464cc643dc556d9e4e8310b2c6a61d1993cdf3e753dd3d"
     },
     {
       "path": "labs/kubernetes-security/admission-cases/cases.yaml",
@@ -1544,7 +1584,7 @@
     },
     {
       "path": "labs/kubernetes-security/index.html",
-      "sha256": "bb5a21f93f7d9904bdabdbed9392584af5fe63923d16e189ab45747cef2cc3f4"
+      "sha256": "855d71902de91d80d409ce2a710c41f02274cc14fcdd4396381c7e6859b8cf69"
     },
     {
       "path": "labs/kubernetes-security/kyverno-test.yaml",
@@ -1672,7 +1712,7 @@
     },
     {
       "path": "labs/linux-host-telemetry/index.html",
-      "sha256": "317e64814a04007cf79110b6fa7056cbce85e8f03ff3469682477b86a9dac854"
+      "sha256": "576f42b68a7d21408d5f9546a503b3c47b18ee916d2787d874ab431cf196f42e"
     },
     {
       "path": "labs/linux-host-telemetry/rules/lnx-001-service-spawns-shell.sql",
@@ -1760,7 +1800,7 @@
     },
     {
       "path": "labs/mcp-tool-authorization/index.html",
-      "sha256": "35277c7c11b401c635b6ce3f2a4b0a9eb0c24595f62ca7809f6fe4f5fc8c1644"
+      "sha256": "fe0c6943427d15101e029aab9f9df0ed0a09d4be6dd77de7aaf61511bf408711"
     },
     {
       "path": "labs/mcp-tool-authorization/lib/canonical.js",
@@ -1804,11 +1844,27 @@
     },
     {
       "path": "labs/mcp-tool-ssrf/index.html",
-      "sha256": "f42ca19eb3e9aa829c20e6ff549de7ae402866fca7b0e29d548d8a9aa5edf902"
+      "sha256": "c886ecc1f4079ef091b8e8f79340870d480898fa56e17ece1d117095f9600792"
+    },
+    {
+      "path": "labs/network-segmentation/Dockerfile",
+      "sha256": "44773b78b3e02db690be9c392e8b42bcfee673e3b3913a5957cc8dbc4f51b19e"
+    },
+    {
+      "path": "labs/network-segmentation/index.html",
+      "sha256": "39fd7ed8cd198ca8d93f256b0971b1f74bb30177e8d829fb3a0ff916e54c2376"
+    },
+    {
+      "path": "labs/network-segmentation/lab.py",
+      "sha256": "cae48d443aaaeb09259c08577d25aaa5ed6d457fa86b00940a36332052bedcd5"
+    },
+    {
+      "path": "labs/network-segmentation/run.sh",
+      "sha256": "1f80c70400efaa83a6abe4bcdde4a3edec2c2ba7202d42696e9cd72279b7b362"
     },
     {
       "path": "labs/oauth-oidc/index.html",
-      "sha256": "b58cf97de6e671fe5d4f42b95872e7b4b0d32f36c5fd5673f2fcf94ec91fabab"
+      "sha256": "1b6fcbfdcc58f44b6b8f15cf79459a49a52668b19613e9551ecaff4705d21755"
     },
     {
       "path": "labs/oauth-oidc/oauth-security.js",
@@ -1828,7 +1884,7 @@
     },
     {
       "path": "labs/postgresql-rls/index.html",
-      "sha256": "a0658721312a5550a6da0b635c46d745b5064b6f90e683b8643f40dba388de19"
+      "sha256": "792875d424114927ff4e773209c554825bd632c38e7c7976d4a68ffa95b9cbc3"
     },
     {
       "path": "labs/postgresql-rls/init/001-schema.sql",
@@ -1868,7 +1924,7 @@
     },
     {
       "path": "labs/request-lifecycle/index.html",
-      "sha256": "cbd69861d3f08a0b630611731de5e5ac2a0f01032b54ce48a4c679fee14ba34b"
+      "sha256": "63a31792f8689fa9322a5e1f2fa0e7b23e37d83fa77e27416a9c5d14f72b729c"
     },
     {
       "path": "labs/request-lifecycle/lifecycle.js",
@@ -1877,6 +1933,22 @@
     {
       "path": "labs/request-lifecycle/lifecycle.test.js",
       "sha256": "620c5c224b442f4b6d60221450714f1aebea5640a4b10b8a5931b9b817824670"
+    },
+    {
+      "path": "labs/runtime-protection/index.html",
+      "sha256": "0208f0a5b19e3f7929bdb66297895633fab3be54c2fd571ccab27f29930f29ae"
+    },
+    {
+      "path": "labs/runtime-protection/layers.test.js",
+      "sha256": "cfb2f19facd4326d3f1627e9ee7b062f228f39d86d3fcf213379dc606526dd32"
+    },
+    {
+      "path": "labs/secret-rotation/index.html",
+      "sha256": "b1ea34b7243af7adcf24ff94191b4c82b6401dd0a51bc66312e107db73a95fd7"
+    },
+    {
+      "path": "labs/secret-rotation/run.sh",
+      "sha256": "559af7ea23c2ec3ff461b9f1f3109906816a6f073a0d49e3bab392ccf867d7dd"
     },
     {
       "path": "labs/secure-cicd/fixtures/azure-pipelines.safe.yml",
@@ -1932,7 +2004,7 @@
     },
     {
       "path": "labs/secure-cicd/index.html",
-      "sha256": "eb257537eb6c5b537169244a044cc09b3037c7cc44e15cca829d0ce12b564f06"
+      "sha256": "0c416904c632562a668f3fe41950f68fe086d7c74e07bd9e738e2cb1981c2712"
     },
     {
       "path": "labs/secure-cicd/package-lock.json",
@@ -1951,12 +2023,20 @@
       "sha256": "1f9e9331f9cd8e181f9122b7f31280c8da1aa5a8da0bfda065b15fce1383f768"
     },
     {
+      "path": "labs/service-identity/index.html",
+      "sha256": "ea059763d6e7badfa76f0d5e12095de8dac9f49bc51993aa026e38f2f0bf2d9c"
+    },
+    {
+      "path": "labs/service-identity/services.test.js",
+      "sha256": "f9a42858724f9b3d29c1050d72dd79d13ff37509734a26e24bc42522847e98c2"
+    },
+    {
       "path": "labs/supply-chain/artifact/release.txt",
       "sha256": "096407aa951a20498aabd46de33f6c41f190fc7987d3e01779438afc5c65b1c9"
     },
     {
       "path": "labs/supply-chain/index.html",
-      "sha256": "a8ec21861355876e77470bb4a99ac72d297dc7292e76ab5c7e561b91b6873e1e"
+      "sha256": "a3ab5e89e3ca4242f90379b96559f30f31136cf07c9cbc5aa3c5052c4d446788"
     },
     {
       "path": "labs/supply-chain/package-lock.json",
@@ -2012,15 +2092,15 @@
     },
     {
       "path": "linux-security/evidence-driven-host-analysis/index.html",
-      "sha256": "b2f0ca974a58335b4e55de3d40a959f8798bbb6bd83db72b5ac84c0634257e9e"
+      "sha256": "9f689bf4ba055dfdb6954640f5afaf8bd30f4e21d83d714f27c245d7ecee004a"
     },
     {
       "path": "linux-security/host-telemetry-detection-lab/index.html",
-      "sha256": "e26aa25ccde0b6c3105ea1ede6e955628c42190c39cfb8971d2bb2024ebd2a19"
+      "sha256": "ebc926ac355c45606b26f4a9b29001eb5ca6606c4fefad46ddd990cfa13a67ab"
     },
     {
       "path": "linux-security/index.html",
-      "sha256": "9167ad8c62027de0122f3a2623f35dd244c973e5cc60b3594bb6902c12206496"
+      "sha256": "429d74829531b94af759f490e77333166af9782cf098b8e7c1b4ead9752c2a1d"
     },
     {
       "path": "pagefind/fragment/en_11c1730.pf_fragment",
@@ -2031,6 +2111,10 @@
       "sha256": "f7f25aa80a3f666c74008bc434fe9f97c131c94d6a6a31a17e475b6134d18f25"
     },
     {
+      "path": "pagefind/fragment/en_138fc46.pf_fragment",
+      "sha256": "bec58778aa4e1d8dfc38b33c4b0641c274f995f66dc96cc2e881f0b3abe8cef2"
+    },
+    {
       "path": "pagefind/fragment/en_1412f66.pf_fragment",
       "sha256": "0192205b75ca54063b9c2c77a29b01f1ba920d8564e8de6136dc35bebe63ea50"
     },
@@ -2039,32 +2123,44 @@
       "sha256": "31b999b79b7b7668bf9caf6a7a7d8b94280353587c94b20078a6c6ef404ed173"
     },
     {
+      "path": "pagefind/fragment/en_1be266c.pf_fragment",
+      "sha256": "a63d7bd1d97b37ec1ed62c3e2ae7795b55f657368ea1a566b7623898d8b760bd"
+    },
+    {
       "path": "pagefind/fragment/en_1e65e4d.pf_fragment",
       "sha256": "a4d21b4f92cd756fd2ab83a0545f1bafdc68b035fb6d598da1d460ddfe69965b"
+    },
+    {
+      "path": "pagefind/fragment/en_21e2cfd.pf_fragment",
+      "sha256": "04cc85de00cc3301ce83d779b9b8c6b19f83a01fd912a21582e19fc656b6eb4f"
     },
     {
       "path": "pagefind/fragment/en_225a9e1.pf_fragment",
       "sha256": "44482f018f8d42322f01923b08eece26fb080d861c9059008168c29d759c552f"
     },
     {
-      "path": "pagefind/fragment/en_25a5f21.pf_fragment",
-      "sha256": "94fbc9a8e241a09c615179472ff9fc8b1afa90bbb5c08dd19c50426a650e1fe5"
+      "path": "pagefind/fragment/en_231ef8b.pf_fragment",
+      "sha256": "f31544b57397d81bb72607a6577dec888a061ca18801f3973ea4432f7738caab"
     },
     {
-      "path": "pagefind/fragment/en_25aa3ec.pf_fragment",
-      "sha256": "b5d18d6067ae95fd86a3038160ab8b76d7d2457e4ee1d7029e3377cfa60a92b8"
+      "path": "pagefind/fragment/en_25a5f21.pf_fragment",
+      "sha256": "94fbc9a8e241a09c615179472ff9fc8b1afa90bbb5c08dd19c50426a650e1fe5"
     },
     {
       "path": "pagefind/fragment/en_295c52c.pf_fragment",
       "sha256": "666cf3f7cf57d777a3834a68a9eff52589f32df0eb7c2ad6a29156771a7b87c9"
     },
     {
-      "path": "pagefind/fragment/en_2eb9ead.pf_fragment",
-      "sha256": "5f83ebf7b947057ae0cb14c2eedf5f31aff51d76349cfcff02b293733b8644b4"
+      "path": "pagefind/fragment/en_2d86ca2.pf_fragment",
+      "sha256": "1c556e6578bd8d85bf5547cc65296c66f463ababf61e0d3ed35f3468a008f191"
     },
     {
       "path": "pagefind/fragment/en_30bbcf1.pf_fragment",
       "sha256": "ffbf0770ce4f744785c36e319b940fce884ab61cde9873f2af8ce5aa4c89af27"
+    },
+    {
+      "path": "pagefind/fragment/en_33e1566.pf_fragment",
+      "sha256": "62c06ce8627d99fd751666fa02b7a7b9ec3f873b99e4144b485a38beadad866f"
     },
     {
       "path": "pagefind/fragment/en_38458f3.pf_fragment",
@@ -2081,6 +2177,10 @@
     {
       "path": "pagefind/fragment/en_3e2036b.pf_fragment",
       "sha256": "f7445505b99ceaf19ae1d1bdce86f1d2cd3329e48c0460ad3e9e1d834cf78d92"
+    },
+    {
+      "path": "pagefind/fragment/en_3eaaecf.pf_fragment",
+      "sha256": "c6871eda141d209d7cd67eef9a957e1d6e2edc4ad773621f41075dfb3d4f2b80"
     },
     {
       "path": "pagefind/fragment/en_40333fa.pf_fragment",
@@ -2119,12 +2219,20 @@
       "sha256": "4d53472e108239d9a2edf3a9b85d3036cff19b339607903a339ee66ed6d48a7b"
     },
     {
+      "path": "pagefind/fragment/en_4a20f6b.pf_fragment",
+      "sha256": "945332b4d690718bc6e0caf5e50990c8cb3062e8ee4619529ef8793813fb8f23"
+    },
+    {
       "path": "pagefind/fragment/en_4abd10c.pf_fragment",
       "sha256": "eddcc8896866e5c377f5df7a517666fb5d4ed8ba40621a22b79e4c713f42c5ea"
     },
     {
       "path": "pagefind/fragment/en_4f56fc1.pf_fragment",
       "sha256": "34e7e25e6eac4447d6b192efcbf454e76fcadbfadb19ec6112a5017241aa0fff"
+    },
+    {
+      "path": "pagefind/fragment/en_51809e9.pf_fragment",
+      "sha256": "ed9d220f77ab7d8d1bdc6af350f702eb8f809513e2d288db4470b307412f96c0"
     },
     {
       "path": "pagefind/fragment/en_54e039a.pf_fragment",
@@ -2139,8 +2247,8 @@
       "sha256": "a5c2d96dd1395c6ac5721067a876026a63508f039aa0cde99bf16e10840d0cef"
     },
     {
-      "path": "pagefind/fragment/en_57ba6ca.pf_fragment",
-      "sha256": "c854a9f0853f8bd98b5d9f4b5396158c6a053896e69c61a55552476318a1531b"
+      "path": "pagefind/fragment/en_5a1cd1f.pf_fragment",
+      "sha256": "63d921933e54ff6531b1e6f781202660ecb303a0fc06e49b85f2032867ad85d7"
     },
     {
       "path": "pagefind/fragment/en_5c699c4.pf_fragment",
@@ -2159,20 +2267,12 @@
       "sha256": "1402b618aa9fc630ea2760cdc9a0cec32ec0102a4e91e306e076cb4b8d5e299c"
     },
     {
-      "path": "pagefind/fragment/en_66ede15.pf_fragment",
-      "sha256": "02bd27ecc43ddf11d2b7cd62a291ce3f1eb3689fa05f8269dfe68e6df011c1f8"
-    },
-    {
       "path": "pagefind/fragment/en_6bc1528.pf_fragment",
       "sha256": "2bae984ea6114fcf73ecb9ab2d9d43c3a5ead34cf6611f3585568e7255faf8c0"
     },
     {
       "path": "pagefind/fragment/en_6c77336.pf_fragment",
       "sha256": "d75a1ce83368e63e30e64c9339752e7da2971be07b39a1e136accdfffc793cff"
-    },
-    {
-      "path": "pagefind/fragment/en_7161e8f.pf_fragment",
-      "sha256": "34d5f3e9b2afdabd983065dbe46a7e7118bcb0d2cd4552258b30f1e0a8195a7a"
     },
     {
       "path": "pagefind/fragment/en_71d1189.pf_fragment",
@@ -2195,12 +2295,12 @@
       "sha256": "0ff7ec28715433e0782cd5b4a669cd9d57fb8f324e912a20b4bbfec25452f5d3"
     },
     {
-      "path": "pagefind/fragment/en_7cdc837.pf_fragment",
-      "sha256": "5e0673427e3118051ae1cf2be29436be1b8952becd06317461c794f772130506"
+      "path": "pagefind/fragment/en_7cd3f0c.pf_fragment",
+      "sha256": "6476d4c07a775cd77010aea83628187932c6ce0d3b9b00501c2d826df806915c"
     },
     {
-      "path": "pagefind/fragment/en_80e5f81.pf_fragment",
-      "sha256": "1fcb38a34835f553aeca69ea26893bd985bebbd1dd95ffc851b112b486d0870c"
+      "path": "pagefind/fragment/en_7cdc837.pf_fragment",
+      "sha256": "5e0673427e3118051ae1cf2be29436be1b8952becd06317461c794f772130506"
     },
     {
       "path": "pagefind/fragment/en_86a9975.pf_fragment",
@@ -2217,6 +2317,10 @@
     {
       "path": "pagefind/fragment/en_89a7aed.pf_fragment",
       "sha256": "102327ab5ff6664532df7670d808b6c572737a6fca172d4c9f6a3a0bd71e1d62"
+    },
+    {
+      "path": "pagefind/fragment/en_8b2342a.pf_fragment",
+      "sha256": "880d8cf8e142e358551294477b8e3644d5765cd8d5ff32bdd0e2868bb5edf0d0"
     },
     {
       "path": "pagefind/fragment/en_8b26ea7.pf_fragment",
@@ -2243,12 +2347,12 @@
       "sha256": "83898b2b59fcef66b0c0171b9cc5e6983136480b97485eaaa92dbc205aacf8d7"
     },
     {
-      "path": "pagefind/fragment/en_9d59883.pf_fragment",
-      "sha256": "bd0aea9ee38b1c5759c7a1c85398a7bfe6f745a33e52604d256ae49b8c63debf"
+      "path": "pagefind/fragment/en_9a79e8a.pf_fragment",
+      "sha256": "5bd53bdb7f20dd2976c481220d1332b463e8e65baaec08b5c8219a3978c4e8fa"
     },
     {
-      "path": "pagefind/fragment/en_a157dcd.pf_fragment",
-      "sha256": "7d3a12dbf1055f0344ed01bd2d929ce4213731bf05a116f6265b3374ccb7c037"
+      "path": "pagefind/fragment/en_9d59883.pf_fragment",
+      "sha256": "bd0aea9ee38b1c5759c7a1c85398a7bfe6f745a33e52604d256ae49b8c63debf"
     },
     {
       "path": "pagefind/fragment/en_a54127b.pf_fragment",
@@ -2259,20 +2363,24 @@
       "sha256": "f42d9efbd30b26f00ae563cc80177f87da7397edcc47ce2a2c309e2ad2e0f253"
     },
     {
-      "path": "pagefind/fragment/en_ada47bb.pf_fragment",
-      "sha256": "07f9c1be697b0b843c7948ead71642fc3b5944890a887478006e069b278d44a0"
+      "path": "pagefind/fragment/en_aed681f.pf_fragment",
+      "sha256": "a8045b46250c5a2ab173cea801e8ba9b45bb7364a75875ff5cf340f6e41ce667"
     },
     {
       "path": "pagefind/fragment/en_b3cfafc.pf_fragment",
       "sha256": "8f9d97e6c38b277bbeef49c8e306d16e2f23573394c7b43ffcd28df18e50e1f0"
     },
     {
-      "path": "pagefind/fragment/en_b3f2d3c.pf_fragment",
-      "sha256": "c604ae9c9897f2b0ee485d1208280f0591ceea938c574524c40ad50bc180c2ca"
+      "path": "pagefind/fragment/en_bab5a48.pf_fragment",
+      "sha256": "c4749e2fbce55953ca5033b872c22076511a94b1c77a79b25b6da443f43d8ef4"
     },
     {
       "path": "pagefind/fragment/en_c2c6adb.pf_fragment",
       "sha256": "b9465d6cc1ac1c1895564649a4d4d44fe4d29eb97fc38ec1515f97c129da37ca"
+    },
+    {
+      "path": "pagefind/fragment/en_c437a73.pf_fragment",
+      "sha256": "b668020efb197dffe51ae02ee9df2ae592a92efad6ef3b3ced56fedfa6bed90d"
     },
     {
       "path": "pagefind/fragment/en_c87d9b9.pf_fragment",
@@ -2287,16 +2395,16 @@
       "sha256": "292fe1cccfade7841473f5c0a5514e6b757f917304c4cf28737cad4fcbc4620c"
     },
     {
-      "path": "pagefind/fragment/en_cd93ed3.pf_fragment",
-      "sha256": "0afee7838861369381719177e8f19dfd5f8f059b4f2d0913fa9196255fc3372a"
-    },
-    {
       "path": "pagefind/fragment/en_d28aecd.pf_fragment",
       "sha256": "8ff420c8100baae33e3aa804b27c311657f03932986a0c7a411d8d9d15b74aa8"
     },
     {
-      "path": "pagefind/fragment/en_dfb740f.pf_fragment",
-      "sha256": "2f1cdde3b514750f8e9db7b105a4ee62b60c98ab2419e45ff58e60b6859e7f27"
+      "path": "pagefind/fragment/en_d5429da.pf_fragment",
+      "sha256": "a0baa760b722d5c98ed25f900b738ccda130e44e7bf4c5c76537c1e8bb48da2f"
+    },
+    {
+      "path": "pagefind/fragment/en_df412a4.pf_fragment",
+      "sha256": "367f75e6592d427a2c269bb1fed7c43d8036b340be885b1919b5069b0557b151"
     },
     {
       "path": "pagefind/fragment/en_e0b6bdb.pf_fragment",
@@ -2319,16 +2427,20 @@
       "sha256": "ef035a6e588fc3f489f98d40d89f024bdc9cbef9f5f552ff1d202edc35465002"
     },
     {
+      "path": "pagefind/fragment/en_ea879a8.pf_fragment",
+      "sha256": "01fe236bb2672fbacd7580d332314dfdf9db3d18835cb08d808f5309e4a78ce0"
+    },
+    {
+      "path": "pagefind/fragment/en_eb23fd9.pf_fragment",
+      "sha256": "0eecc4d05340c06b965781fdfef08cd3b4b9450dc04bc7d88c69e9a2c1a876ac"
+    },
+    {
       "path": "pagefind/fragment/en_ec33d96.pf_fragment",
       "sha256": "1df7a23ccd03b9710a1935139d0c40bf3f3d30172431f62b02cdd6c19f24e1d0"
     },
     {
       "path": "pagefind/fragment/en_f6acaba.pf_fragment",
       "sha256": "919768db1b06bfeebbcff567dd0ccd60f67157009ac48ce6ce1ccf1f303ac54d"
-    },
-    {
-      "path": "pagefind/fragment/en_f857a3f.pf_fragment",
-      "sha256": "568297a5445c350d183075fb001bf8093c65ae070e50f6220ce67b22f49da30e"
     },
     {
       "path": "pagefind/fragment/en_fa288ad.pf_fragment",
@@ -2343,48 +2455,44 @@
       "sha256": "41b44841f17ac3513506dd6e30e1a6acf016e602e230d311474187ba8945eca9"
     },
     {
-      "path": "pagefind/fragment/en_fe7e9e1.pf_fragment",
-      "sha256": "28774d250f7aeae7948e1db84f24d438aa84343c0f9ea0d32989469dcd8a09f8"
+      "path": "pagefind/index/en_23d2404.pf_index",
+      "sha256": "de79b5f897605f06f1b2862628414bfe4bc8690d306ce76011591b10e55d699a"
     },
     {
-      "path": "pagefind/index/en_8270911.pf_index",
-      "sha256": "641ba1633c937502e87f4c2bf4271b299d3b7a3d85a52fe3ff51121938b0d115"
+      "path": "pagefind/index/en_25ef8dc.pf_index",
+      "sha256": "c3e3058f1bc99154fe195f345e04c4a548f51cd11655d5ce2179d3fc361e3568"
     },
     {
-      "path": "pagefind/index/en_842bf38.pf_index",
-      "sha256": "08146012192af6e98639de4ecdef7188683e363894cb3c6518b3fb4b93f16783"
+      "path": "pagefind/index/en_2856758.pf_index",
+      "sha256": "a11b40ff4b34744f2aca64e2f9b5ee96eb74888c635e5c6d6e124efa22c57abc"
     },
     {
-      "path": "pagefind/index/en_86a9698.pf_index",
-      "sha256": "a7a457c7790f5681cd163d76b11f8f6be106e4099e3e5d51fbc261821e54eec5"
+      "path": "pagefind/index/en_2a8a4b1.pf_index",
+      "sha256": "f160e850922fac8df118d36b6b1925749f475cc1b4166a4fad08b8797023d573"
     },
     {
-      "path": "pagefind/index/en_9271abb.pf_index",
-      "sha256": "e67c7a3ccd0dffdc39a22c7c76e323f18e417fa19845e7f92ddd81d71a53fd65"
+      "path": "pagefind/index/en_40a7357.pf_index",
+      "sha256": "2bf345b5b8a89b0d65da010a8a5efd622b08eb0edbd55f2aee60f84801583226"
     },
     {
-      "path": "pagefind/index/en_9c30c2f.pf_index",
-      "sha256": "dd716e13c066079031159657ba6ffc76bb4fa05b172cec42ef6f560bb212db66"
+      "path": "pagefind/index/en_77bf26e.pf_index",
+      "sha256": "8f87810b04dbbf436bead5e588903753df8cedc8a6eb2bc475396696c89204ff"
     },
     {
-      "path": "pagefind/index/en_bccc464.pf_index",
-      "sha256": "fcbac812cc60c1a94d46e9a34214d8206013086418990615e014cd0ab3c4e6ef"
+      "path": "pagefind/index/en_9b30eda.pf_index",
+      "sha256": "b0df18133b91f2471a7a580ae9586641cda7e88eec8bfe04dc1b9b1509822fca"
     },
     {
-      "path": "pagefind/index/en_bfcd7fd.pf_index",
-      "sha256": "a2e7c35ce08befefa60aa0898d02a5b5b207c02b8a1b7b8dc8868d1dbc591a80"
+      "path": "pagefind/index/en_d04ef45.pf_index",
+      "sha256": "f317bef0f9da14861e6451f677225732f20785408b32c184a905d29cf140d71a"
     },
     {
-      "path": "pagefind/index/en_c716fcb.pf_index",
-      "sha256": "0ca4305f2f1227a14e134601790c9a4ce0336166f4b29419e53a6d858737087b"
+      "path": "pagefind/index/en_e0a128d.pf_index",
+      "sha256": "b922b4717245282b5c41aa1c25614f1422c1a18128c106087e1403d419846f78"
     },
     {
-      "path": "pagefind/index/en_d43ff74.pf_index",
-      "sha256": "1206e6e5a10c1644dc79cebe30f6b55165a464844ad2cfdc8c5b9fecffce86d4"
-    },
-    {
-      "path": "pagefind/index/en_edcdb77.pf_index",
-      "sha256": "82f86f227f00144a79b489ed6891a0fdf7e2b3516603de94a6d2ae515c228dfc"
+      "path": "pagefind/index/en_ff75533.pf_index",
+      "sha256": "7f1930a8efa82ec639edc492e061eac0aaf5d8b9dbe17d4df995118ad0c463b6"
     },
     {
       "path": "pagefind/pagefind-component-ui.css",
@@ -2396,7 +2504,7 @@
     },
     {
       "path": "pagefind/pagefind-entry.json",
-      "sha256": "cd5f86e7ceca5ed41c49fbefade480bccbf4a1e9d875fb1598e2479f5e989341"
+      "sha256": "3860ce7abc6b5c5d354c7dc634907cbf768feed8c14dfda19b8e1cf4f835e1d0"
     },
     {
       "path": "pagefind/pagefind-highlight.js",
@@ -2423,8 +2531,8 @@
       "sha256": "78115e3651f11d29f03a1f3eb2776a7901c22532bdfa23b7ae73c693c0867bda"
     },
     {
-      "path": "pagefind/pagefind.en_c59d2ae09d.pf_meta",
-      "sha256": "8a6a7f6b2237784372e752b467a402489c37246ca2345a0ee847f8a778bc6ee1"
+      "path": "pagefind/pagefind.en_6ba9a1232d.pf_meta",
+      "sha256": "42a0a1b9e2dbf48f29977a34a34c48f702478f7c089cfdafd215992b6b09a901"
     },
     {
       "path": "pagefind/pagefind.js",
@@ -2444,23 +2552,23 @@
     },
     {
       "path": "publishing/deployment-review/index.html",
-      "sha256": "fb1a8480e6bfb18bf55c27d4d03f17d2060b0fea4e1c3f17d66c1f1f1e9fa4c0"
+      "sha256": "9b31fb05830b420da43f39c8f7f8aa34e9da861bbe005686d4049ad655268174"
     },
     {
       "path": "research-methodology/evidence-standards/index.html",
-      "sha256": "76b9640bcb89d5e5b7cc9cc7379d4fbc8f1f9e57c3b73584e447bea958c91cd7"
+      "sha256": "0e8620c87c41fd000cefb5d43413d761d53c42d21bff3ea7914020788f0c0823"
     },
     {
       "path": "research-methodology/index.html",
-      "sha256": "c08beb5b96136c56900a358ee7ffb341f7789c54e1620c05869bdcae932fb048"
+      "sha256": "496b9fe48d8ded09e895435222789d9ca2c914fbb1233a799f6ceb46f1df24c4"
     },
     {
       "path": "research-methodology/lab-audit/index.html",
-      "sha256": "c3713a7f071dd2a3d94b8a73b747e5c6376f92161b75ff80a2fa4f0021683b93"
+      "sha256": "97c2e00ef7a49f541be79863210d02cd4f6c5467dc1ab830ee133c37e4621301"
     },
     {
       "path": "research-methodology/open-questions/index.html",
-      "sha256": "c517082ed94e39cfe48f2cd2177eabb4613221b170ef4bd2fe7857e6e3c5c3cd"
+      "sha256": "8b17d64add56325e2d1c03ab96ff6f6c5190926a93a533fc56f5c6b6a9fcc0c3"
     },
     {
       "path": "research-methodology/research-coverage.json",
@@ -2468,19 +2576,19 @@
     },
     {
       "path": "research-methodology/research-index/index.html",
-      "sha256": "373867da8a6c4a70bce968f04735a4ee3c3df9b9c10316b620fa23e541b2235b"
+      "sha256": "60d2acc28acd9945b09d42b5d3a0692d10b82c422755bd18a95e5a7c8bfb3aeb"
     },
     {
       "path": "research/index.html",
-      "sha256": "248917548387eedfd96de7afb547452a38dc06731228f6fbde56272a89883e71"
+      "sha256": "f0834456809bc36dabad91a09b4eebb6805d4e46bef686fa12219d70fe5cc2b4"
     },
     {
       "path": "scripts/application-security/index.html",
-      "sha256": "c55907fd6222644ba34a3028303d4bc96b657e69ec541a17be438b3dfd446f80"
+      "sha256": "adfd84d4b6acb7a0770a378aeed82bacf4e26bef5a6ef01e27e963a4b9ebcac2"
     },
     {
       "path": "scripts/application-security/oauth-pkce-verifier/index.html",
-      "sha256": "06f4255c6398a6fd69e9ee91e747923361cae88d614c539ad0f50037d3b25a9a"
+      "sha256": "35f120c83c241051b6e0ec2f7464e82cb8b3feb89711bce46a5a6e15b8f67562"
     },
     {
       "path": "scripts/catalog.yml",
@@ -2488,39 +2596,39 @@
     },
     {
       "path": "scripts/cloud-security/index.html",
-      "sha256": "b4e4d15ef305b879f761b0c1ab8c1af64a4209f6d80bd1d5388b5633ef8f272f"
+      "sha256": "f559c5924e3af686f68f6e399bb085a4a8fb829774f9d2a4f9131db4d9edd6ac"
     },
     {
       "path": "scripts/cloud-security/k8s-rbac-auditor/index.html",
-      "sha256": "af13a694a9546c7d65318c161431532ddb123bd517a6d9d25aa68820ae95b71d"
+      "sha256": "a0db51826957fe0c116cd3b311964090ce0030261b8cc48ea93935776faac07a"
     },
     {
       "path": "scripts/devsecops/index.html",
-      "sha256": "daed40bfa38beb714d5e52ccd8fee781695e3f06d1e4a7c92c16e86f9f5e0ce1"
+      "sha256": "acc5d8049269fc571f0cfaad00b8daf0ee1b2a2bf54ff9d25d563946d0034fd2"
     },
     {
       "path": "scripts/devsecops/kyverno-policy-schema-check/index.html",
-      "sha256": "f90c56407a0c9f340caa075da20786f33d3ae79bc010a12d4c07e27a94ef4894"
+      "sha256": "0a600a6e4a0e9527c7f88edbe6a67389ec7171d64e82ebd0a528f166d4ff3022"
     },
     {
       "path": "scripts/devsecops/tetragon-policy-schema-check/index.html",
-      "sha256": "86b5be4a47feac7a1da14a68d67e92627ea645e2602603e23dec57766038ec5f"
+      "sha256": "036757d1d3d3c0ddaec7f8298ec532fe9ac6779083e72d8c11b1570879597535"
     },
     {
       "path": "scripts/index.html",
-      "sha256": "3e4acb0fba8f8aa8bf9db627493c6aef27b2eca25707919f92b4faba5d4097ce"
+      "sha256": "529b5034aa73c2c8109ae0fbd67c98a05920a30809ab868c55887ca47bb838b4"
     },
     {
       "path": "scripts/threat-intelligence/cloudtrail-analyzer/index.html",
-      "sha256": "96712d195a527640c8036a8fbd82c50d17d46ae90064dfc796e62243d871b7e1"
+      "sha256": "8299e2656c0c0ff9746deb08520e616d3dec4ab9d9823007c28237b00fac7b42"
     },
     {
       "path": "scripts/threat-intelligence/index.html",
-      "sha256": "06e596a46e0db5259f18bc677dea5fbd2433ea755d47ba2ea6533c0db915ab1a"
+      "sha256": "b19fc9347d0a3e624108a6ecd20fcb95ba39fdd9b06ef513ad8c4445f2719ed3"
     },
     {
       "path": "sitemap-0.xml",
-      "sha256": "6e68038edb6b9e15cdbb13a062fa814487056a5f6332bdfb23cd952d6f17f1a0"
+      "sha256": "0afd434085cd1dc1bd3992297e799e1121a6c667aba7fe9993355e0fc1565b20"
     },
     {
       "path": "sitemap-index.xml",
@@ -2528,19 +2636,19 @@
     },
     {
       "path": "study-notes/index.html",
-      "sha256": "760962591ce0cbe41fccfdae0fd65a3f0c0ba675441b08e44b35c23b89277193"
+      "sha256": "8eebba134abdfd4cf67e9bef6b5fe53001855a242d50c80e18e3f0bcd0adc03e"
     },
     {
       "path": "threat-intel/attack-path-analysis/index.html",
-      "sha256": "3a1b0698009d36bd9ea7e8b06bc568a6eddad948148399481574194b6987496f"
+      "sha256": "3981c4436dab4ba37f42c8e6e586db258b0f6699dba621b7dc94a4403d1e75db"
     },
     {
       "path": "threat-intel/cloud-breach-case-studies/index.html",
-      "sha256": "d5c5efe35fb83d3814e1e4293c8198b4a71b2621e67d9834d37be008b2102068"
+      "sha256": "a551063e3d093e3fc8ab9444584b494f00f561fff4bcc6b700b4b7ad0acffcf0"
     },
     {
       "path": "threat-intel/index.html",
-      "sha256": "e268bb9bfde899db17ef14268e918faa8c19f56959e5e4aaca4d402d98e8c55b"
+      "sha256": "fcd288bafbfd1cff88c52bd0adf07a1e6e0f48d7f7d80b2d5650580eba854fd4"
     },
     {
       "path": "threat-intel/scripts/cloudtrail/analyze.go",
@@ -2556,7 +2664,7 @@
     },
     {
       "path": "vulnerability-research/api-bola-multi-tenant/index.html",
-      "sha256": "532ef06dfe654e2c5331cd59dd2a3b77cf7831d1684295dc3cadbccc2951cbb3"
+      "sha256": "e3673f31b2537195315e9c195861c57e9a045f24d6d8fa74bfc2c93edf8d5393"
     },
     {
       "path": "vulnerability-research/api-bola-multi-tenant/lab/Dockerfile",
@@ -2572,7 +2680,7 @@
     },
     {
       "path": "vulnerability-research/api-bola-multi-tenant/lab/index.html",
-      "sha256": "d0c9502208b582d44e305cb8d5b98c3652648ac8e38fdba5ccc9a72ff740ca52"
+      "sha256": "5a2320d9c4ebd4c8cc027e58971da41cf7b493f0ed5efbc8351e37b21f5ecb2b"
     },
     {
       "path": "vulnerability-research/api-bola-multi-tenant/lab/test_api.py",
@@ -2580,7 +2688,7 @@
     },
     {
       "path": "vulnerability-research/cicd-identity-escalation/index.html",
-      "sha256": "42c223477d6e16b1d3c889920d49882422ec49ccc2d5ae23bacbe2e837a75c63"
+      "sha256": "2ec43366e933357ff8160808fd1ef54e706e38fe6b4504a8a72741fead78cd73"
     },
     {
       "path": "vulnerability-research/cicd-identity-escalation/lab/.terraform.lock.hcl",
@@ -2596,7 +2704,7 @@
     },
     {
       "path": "vulnerability-research/cicd-identity-escalation/lab/index.html",
-      "sha256": "931037b86acbd110aefb0de0a9dc6b174dc5ad30bdf96b607d9f11a03a5f4868"
+      "sha256": "a2f828bd8543cca8871fc0f2d3977ae3f2bf6fb821f04b46447092edb2aab8c8"
     },
     {
       "path": "vulnerability-research/cicd-identity-escalation/lab/main.tf",
@@ -2620,11 +2728,11 @@
     },
     {
       "path": "vulnerability-research/index.html",
-      "sha256": "85bdb7039762582302575e004c7d8d0c2659932b37e803b95f52f8217c7ee337"
+      "sha256": "e2ad565f78632cb7611a52ff1a425ddd2616e3a5ff5f268cda31f62030943755"
     },
     {
       "path": "vulnerability-research/mcp-tool-ssrf/index.html",
-      "sha256": "013ac8afd4754bd3cc06b12d41f9ba6b971c90b256932e4c9637e66fbcd300d6"
+      "sha256": "8ae46a9534b491426844d599ad0b2c9182698a2ab264bb0e6d8a76b2e213c2e8"
     },
     {
       "path": "vulnerability-research/mcp-tool-ssrf/lab/Dockerfile",
@@ -2644,7 +2752,7 @@
     },
     {
       "path": "vulnerability-research/mcp-tool-ssrf/lab/index.html",
-      "sha256": "983297491efa4d68dc8969a11aedcaf95afccf945fa9dbcb1d29c95e8baad544"
+      "sha256": "7da00201e7d6ad50e343dff2fd0bfd55cbffb56a92b7455c9a36d74f97fa8d07"
     },
     {
       "path": "vulnerability-research/mcp-tool-ssrf/lab/test_compose.py",
@@ -2660,11 +2768,11 @@
     },
     {
       "path": "vulnerability-research/methodology/index.html",
-      "sha256": "bccfce05e1c9ca70fb38ae3075ddd3ea6c1a13948f73acfea21810ad68eccf42"
+      "sha256": "f3686325e4c7507e4de7c8daf7e3e8be77c260ed093506bd6482e4d5eae354d9"
     },
     {
       "path": "vulnerability-research/verification/index.html",
-      "sha256": "7f68e60dd3149d2766cb280cdcc2bb1013bd58ded9895e7b45f61a8d801cd803"
+      "sha256": "6c6d0c871f38f0b13ac77bff9589000ddaaf0041894d48ef0d9e671d239c6c4f"
     }
   ]
 }
