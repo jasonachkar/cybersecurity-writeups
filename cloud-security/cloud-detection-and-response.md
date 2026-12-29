@@ -22,7 +22,7 @@ validatedAgainst:
   - "AWS CloudTrail data-event selectors — https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
   - "Amazon S3 Object Lock behavior and retention modes — https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -167,6 +167,18 @@ Rollback detection content by version, not by disabling the entire detection cat
 ## What's still not solved
 
 Gaps in what the cloud provider even logs, activity that was intentionally left unlogged, delayed delivery, a compromised admin who's supposed to be independent, encrypted archives you can no longer read, admin abuse that looks just like routine maintenance, schema changes, blind spots across regions or accounts, a SIEM that goes down, and containment actions that knock out something critical — all of that is still on the table. Detection shortens how long it takes to find out something happened; it's not a reason to skip preventive controls.
+
+## What was tested (2026-12-29)
+
+The [detection-pipeline lab](../labs/detection-pipeline/README.md) passed on a local machine:
+
+```sh
+cd labs/detection-pipeline && python3 -B -m unittest -v test_pipeline
+```
+
+To the analytic alone, a broken pipeline looks the same as a quiet one. Canary reconciliation names the broken stage. The archive restores events after an ingestion outage without duplicate pages. Failed attempts are kept and never automatically contained. Response is report-only first, then idempotent and reversible, and protected targets are escalated. **Not shown:** An in-memory model. It does not run CloudTrail, Sentinel or KQL, and it says nothing about real delivery delay or connector behaviour.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

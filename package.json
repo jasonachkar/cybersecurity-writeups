@@ -17,7 +17,7 @@
     "links:check": "node scripts/check-links.js",
     "links:external": "node scripts/check-links.js --external",
     "markdown:check": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#docs-site/src\" \"#docs-site/public\" \"#docs-site/dist\" \"#docs-site/test-results\" \"#qa\" \"#qa-artifacts\" \"#.artifacts\"",
-    "labs:test": "node labs/secure-cicd/tests/run-tests.js && node --test labs/secure-cicd/tests/policy-tests.js && node labs/supply-chain/tests/run-tests.js && node labs/iam-oidc/tests/run-tests.js && node --test labs/oauth-oidc/tests/oauth-security.test.js labs/ai-agent-security/tests/broker.test.js labs/request-lifecycle/lifecycle.test.js && node labs/kubernetes-security/tests/run-tests.js && node --test labs/kubernetes-security/tests/manifests.test.js labs/docker-security/tests/policy-check.test.js labs/mcp-tool-authorization/tests/gateway.test.js && python3 labs/linux-host-telemetry/tests/test_detections.py && node labs/iac-policy/tests/run-tests.js && python3 vulnerability-research/mcp-tool-ssrf/lab/test_fetcher.py && python3 vulnerability-research/api-bola-multi-tenant/lab/test_api.py && python3 vulnerability-research/detection.py --test",
+    "labs:test": "node labs/secure-cicd/tests/run-tests.js && node --test labs/secure-cicd/tests/policy-tests.js && node labs/supply-chain/tests/run-tests.js && node labs/iam-oidc/tests/run-tests.js && node --test labs/oauth-oidc/tests/oauth-security.test.js labs/ai-agent-security/tests/broker.test.js labs/request-lifecycle/lifecycle.test.js && node labs/kubernetes-security/tests/run-tests.js && node --test labs/kubernetes-security/tests/manifests.test.js labs/docker-security/tests/policy-check.test.js labs/mcp-tool-authorization/tests/gateway.test.js && python3 labs/linux-host-telemetry/tests/test_detections.py && node labs/iac-policy/tests/run-tests.js && python3 vulnerability-research/mcp-tool-ssrf/lab/test_fetcher.py && python3 vulnerability-research/api-bola-multi-tenant/lab/test_api.py && python3 vulnerability-research/detection.py --test && node --test labs/attack-path/tests/analyzer.test.js labs/runtime-protection/layers.test.js labs/service-identity/services.test.js labs/evidence-integrity/gate.test.js && cd labs/detection-pipeline && python3 -B -m unittest -q test_pipeline",
     "research:new": "node scripts/research-new.js",
     "research:new:test": "node --test scripts/research-new.test.js",
     "verify:all": "npm run validate && npm run verify:docs",
@@ -31,7 +31,9 @@
     "docs:build": "npm --prefix docs-site run build",
     "docs:serve": "npm --prefix docs-site run dev",
     "docs:test": "npm --prefix docs-site test",
-    "verify:docs": "npm run docs:catalog && npm run docs:build && npm run docs:test"
+    "verify:docs": "npm run docs:catalog && npm run docs:build && npm run docs:test",
+    "test:all": "node scripts/test-everything.mjs",
+    "test:quick": "node scripts/test-everything.mjs --quick"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.23.2",

@@ -20,7 +20,7 @@ validatedAgainst:
   - "AWS Lambda execution-environment lifecycle and `/tmp` reuse — https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
   - "AWS Lambda security and execution-environment best practices — https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -153,6 +153,18 @@ Rollback to a previously reviewed version and permission set. Do not restore ava
 ## What's still not solved
 
 Compromised deployment principals, a dependency or layer supply-chain issue, confused-deputy resource policies, a producer that's valid but malicious, cross-tenant bugs in the app itself, replay inside the idempotency window, stale secret caches, warm-state leakage, a service or region outage, downstream saturation, event loss past the retention window, and telemetry gaps — all still possible. Managed isolation and short-lived execution environments cut down some exposure, but they don't prove tenant isolation or that the application logic is correct.
+
+## What was tested (2026-12-29)
+
+The [request-lifecycle lab](../labs/request-lifecycle/README.md) passed on a local machine:
+
+```sh
+node --test labs/request-lifecycle/lifecycle.test.js
+```
+
+The run covers producer and tenant context rejection, duplicate and concurrent duplicate events, warm-process reuse and fail-closed secret refresh in a local model. **Not shown:** No Lambda, event source or managed secret service was run.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

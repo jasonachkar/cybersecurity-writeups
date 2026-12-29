@@ -21,7 +21,7 @@ validatedAgainst:
   - "AWS STS `AssumeRoleWithWebIdentity` — https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html"
   - "Kubernetes service-account workload identity — https://kubernetes.io/docs/concepts/security/service-accounts/"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -217,6 +217,18 @@ ATT&CK describes observed adversary behaviors; it is not an attack-path proof sy
 ## What's still not solved
 
 A compromised trusted maintainer or identity provider, runtime state the collectors never see, stale or incomplete graphs, bugs in conditional-policy evaluation, ephemeral credentials stolen and used within their validity window, policy exceptions, cloud-provider and application bugs, business operations that are valid but still malicious, telemetry loss, and recovery actions that destroy the evidence or availability you needed — all still real. A graph helps with investigation and prioritization; it never replaces checking each edge yourself.
+
+## What was tested (2026-12-29)
+
+The [attack-path lab](../labs/attack-path/README.md) passed on a local machine:
+
+```sh
+node --test labs/attack-path/tests/analyzer.test.js
+```
+
+A current denial on any edge, in any dimension, breaks the path. Missing, unsourced, future-dated or stale evidence is unknown, not exploitable. Configuration alone can rule a step out but cannot demonstrate it. Network and identity reachability are judged separately. A denial on one route does not hide a second open route. A denied case that stops being denied raises a drift alert. **Not shown:** The scenarios are synthetic facts written for this lab. Nothing is collected from a real cloud, cluster or repository, so the lab tests the method, not any environment.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

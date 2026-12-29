@@ -18,7 +18,7 @@ validatedAgainst:
   - "2026-11-02 research-protocol and local-test audit; retained product claims require independent renewed source review"
   - "Source inspection of scanner orchestration, build-gate integration, and release verification design"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 related:
   research:
@@ -172,6 +172,18 @@ versions and primary references before promoting its review status.
 Treat incomplete scans as incomplete evidence. Preserve failure information from
 collection through ingestion, policy, exports, and dashboards so an unavailable tool
 cannot quietly become a clean release.
+
+## What was tested (2026-12-29)
+
+The [evidence-integrity lab](../labs/evidence-integrity/README.md) passed on a local machine:
+
+```sh
+node --test labs/evidence-integrity/gate.test.js
+```
+
+A missing, failed, stale, duplicated, altered or wrongly signed report is incomplete, never pass. Changed bytes under the same version are rejected. Host rules keep present, absent, unknown and not-applicable apart. A reused process ID or a reboot is a different process. A finding is resolved only by positive evidence of absence. **Not shown:** Keys are generated per run and reports are synthetic. No scanner, registry, attestation service or host collector runs.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

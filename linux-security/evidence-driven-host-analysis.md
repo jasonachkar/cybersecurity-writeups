@@ -18,7 +18,7 @@ validatedAgainst:
   - "2026-11-02 research-protocol and local-test audit; retained product claims require independent renewed source review"
   - "Source inspection of Linux collection, evidence semantics, rule evaluation, and sensor limitations"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -168,6 +168,18 @@ runtime tests belong on isolated authorized VMs; this article ran none of them.
 The reviewed design deliberately stops short of exploit execution, enforcement,
 whole-enterprise lateral movement, and universal effective-access modeling. Those
 limits are essential to interpreting its output accurately.
+
+## What was tested (2026-12-29)
+
+The [evidence-integrity lab](../labs/evidence-integrity/README.md) passed on a local machine:
+
+```sh
+node --test labs/evidence-integrity/gate.test.js
+```
+
+A missing, failed, stale, duplicated, altered or wrongly signed report is incomplete, never pass. Changed bytes under the same version are rejected. Host rules keep present, absent, unknown and not-applicable apart. A reused process ID or a reboot is a different process. A finding is resolved only by positive evidence of absence. **Not shown:** Keys are generated per run and reports are synthetic. No scanner, registry, attestation service or host collector runs.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 
