@@ -1,0 +1,6 @@
+# Historical sample data in the removed secret-scanner example: placeholder values written
+# to exercise the scanner, not credentials. Each entry ignores one commit/file/line only.
+079728acbca2f5efec15ea8030363dd412777e4b:devsecops/scripts/secret-scanner.go:generic-api-key:86
+2f0a1f670c3698cbea399539a959d3c4d809a665:devsecops/scripts/secret-scanner.go:generic-api-key:139
+890231da8e110b945b8f8a9b920cf1a5e059b36b:devsecops/scripts/secret-scanner.go:generic-api-key:86
+af61a354513848d3c5b75622ab246372bb7de528:devsecops/scripts/secret-scanner.go:generic-api-key:86
