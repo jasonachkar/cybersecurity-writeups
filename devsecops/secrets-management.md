@@ -20,7 +20,7 @@ validatedAgainst:
   - "Secrets Store CSI Driver architecture and security boundary — https://secrets-store-csi-driver.sigs.k8s.io/concepts.html"
   - "HashiCorp Vault lease, renewal and revocation — https://developer.hashicorp.com/vault/docs/concepts/lease"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -172,6 +172,18 @@ Rollback should select a known valid secret version and restore the correspondin
 ## What's still not solved
 
 A compromised authorized workload, a compromised secret manager or identity control plane, privileged node/debug access, plaintext sitting in process memory, stale caches and sessions, target systems that don't support modern federation or rotation, revocation that silently fails, backups and crash dumps, operator abuse, cross-tenant policy mistakes, and incomplete audit trails — none of that is solved by this design. Good secret management cuts down uncontrolled distribution; it doesn't make a compromised consumer safe.
+
+## What was tested (2026-12-29)
+
+The [secret-rotation lab](../labs/secret-rotation/README.md) passed on a local machine:
+
+```sh
+bash labs/secret-rotation/run.sh
+```
+
+Old and new credentials can overlap during cutover. Disabling a login refuses new connections but the open session keeps working. Revocation is complete only once sessions are terminated. Password expiry limits new logins; a session opened inside the window survives it. A wrong password is rejected, which proves authentication is actually enforced. **Not shown:** PostgreSQL roles stand in for a secrets manager. No Vault, lease engine or Kubernetes secret delivery is exercised.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

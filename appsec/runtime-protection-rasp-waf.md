@@ -22,7 +22,7 @@ validatedAgainst:
   - "Tetragon v1.7.0 namespaced policy CRD — https://github.com/cilium/tetragon/blob/v1.7.0/install/kubernetes/tetragon/crds-yaml/cilium.io_tracingpoliciesnamespaced.yaml"
   - "AWS WAF web ACL behavior and rule model — https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -151,6 +151,18 @@ The local validation performed here was structural CRD validation only. A live t
 ## What's still not solved
 
 Zero-days outside your rule coverage, parser differentials, a compromised allowlisted client, runtimes the agent doesn't support, native code, bugs in the agent or kernel module itself, whoever has privileged node access, telemetry loss, false positives, exception abuse, and plain old malicious behavior dressed up as a legitimate business operation — none of that goes away. Runtime enforcement narrows specific paths; it's not a replacement for patching, secure coding, authorization, sandboxing, or tenant isolation.
+
+## What was tested (2026-12-29)
+
+The [runtime-protection lab](../labs/runtime-protection/README.md) passed on a local machine:
+
+```sh
+node --test labs/runtime-protection/layers.test.js
+```
+
+Count mode records a match without changing the response. Double encoding and duplicate parameters pass the edge filter and reach the application. A body size limit on inspection is a bypass unless oversize requests are refused. An alternate ingress never meets the edge filter. The in-process guard catches the decoded value but not an uninstrumented path. Neither layer stops a clean cross-tenant request; only application authorization does. **Not shown:** The filter is a deliberately small stand-in, not a WAF product, and the guard is not a RASP agent. No eBPF or Tetragon policy is loaded.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

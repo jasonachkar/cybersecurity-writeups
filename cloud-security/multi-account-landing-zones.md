@@ -22,7 +22,7 @@ validatedAgainst:
   - "AWS IAM: Cross-account policy evaluation — https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html"
   - "AWS IAM Access Analyzer: External access findings — https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -167,6 +167,18 @@ Do not add an exemption simply because an automation fails. Determine the exact 
 | JSON example | Checked by the repository fenced-code validator; no live AWS evaluation. |
 | Service compatibility | Not tested; the global-service exception list is illustrative and will change with adopted services. |
 | Control effectiveness | I haven't measured this in a live organization. You'd want to validate it with canary accounts and confirm the denied cases actually get denied. |
+
+## What was tested (2026-12-29)
+
+The [azure-landing-zone lab](../labs/azure-landing-zone/README.md) passed on a local machine:
+
+```sh
+bash labs/azure-landing-zone/validate.sh
+```
+
+The run covers Terraform schema validation and three mocked plan tests for an Azure management-group hierarchy. **Not shown:** No Azure or AWS API was called, so policy inheritance and enforcement are not tested.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

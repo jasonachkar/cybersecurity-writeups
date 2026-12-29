@@ -21,7 +21,7 @@ validatedAgainst:
   - "AWS VPC endpoint policies and interaction with identity/resource policies — https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
   - "Route 53 Resolver DNS Firewall behavior — https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-overview.html"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -149,6 +149,18 @@ Rollback should restore the last reviewed route and policy set. Do not “fix”
 ## What's still not solved
 
 A compromised destination that's on your allowlist, traffic hidden inside an allowed protocol, missing workload/application identity, drift between regions or accounts, hitting route-scale limits, provider service paths outside your telemetry, bugs in the inspection appliance itself, DNS cache effects, IPv6 gaps, privileged admins, and outages caused by the centralized chokepoints you just built — all still real. Segmentation limits what can reach what; it doesn't replace identity, resource, tenant, or application authorization.
+
+## What was tested (2026-12-29)
+
+The [network-segmentation lab](../labs/network-segmentation/README.md) passed on a local machine:
+
+```sh
+bash labs/network-segmentation/run.sh
+```
+
+Separate subnets alone isolate nothing. A routable destination can reject the caller, and an accepted identity is useless without a route. A stateful rule allows one intent and its replies; a stateless rule needs an explicit return rule. An IPv4 policy leaves IPv6 open until it has its own policy. Filtering a name does not stop a client that has the address. Replies returning through a second stateful filter are dropped. **Not shown:** Linux namespaces and iptables stand in for cloud routing. This is not evidence about VPCs, Transit Gateway, security groups or any provider firewall. The name filter is a stand-in function, not a DNS server.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

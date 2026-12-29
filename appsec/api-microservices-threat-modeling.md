@@ -22,7 +22,7 @@ validatedAgainst:
   - "OpenID Connect Core 1.0 incorporating errata set 2 — https://openid.net/specs/openid-connect-core-1_0.html"
   - "Kubernetes Network Policies — https://kubernetes.io/docs/concepts/services-networking/network-policies/"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 ---
 
@@ -179,6 +179,18 @@ Rollback should restore the previous validated token path, not plaintext identit
 ## What's still not solved
 
 Even with this in place: a compromised gateway or token service, a stolen bearer token used within its validity window, plain old authorization bugs in the app, stale relationship data, a compromised signing key or identity provider, policy exceptions people forgot to clean up, side channels, and asynchronous paths I haven't modeled here all remain open problems. Sender-constrained tokens cut down on replay by a different client, but they don't prove business authorization on their own.
+
+## What was tested (2026-12-29)
+
+The [service-identity lab](../labs/service-identity/README.md) passed on a local machine:
+
+```sh
+node --test labs/service-identity/services.test.js
+```
+
+No certificate, or one from another authority, fails at the handshake. A trusted certificate is authentication, not permission. A workload certificate carries no user identity, and spoofed identity headers are ignored. Wrong audience, issuer, expiry, key or algorithm is rejected. A valid identity is still denied another tenant’s object. **Not shown:** A throwaway certificate authority and a minimal token check written for the lab. No service mesh, SPIFFE, token exchange, revocation or key rotation. Use a maintained token library in real code.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 

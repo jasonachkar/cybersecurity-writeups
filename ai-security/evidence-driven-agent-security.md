@@ -18,7 +18,7 @@ validatedAgainst:
   - "2026-11-02 research-protocol and local-test audit; retained product claims require independent renewed source review"
   - "Source inspection of agent discovery, assessment, evidence, and telemetry implementation"
 sourceQuality: "requires-review"
-implementationStatus: "illustrative"
+implementationStatus: "partially-tested"
 reviewIntervalDays: 90
 related:
   research:
@@ -151,6 +151,18 @@ Configuration formats evolve, secret redaction is incomplete, and absence of a
 finding is meaningful only within the declared parser and rule coverage. Full source
 review and protocol-version confirmation remain required before promoting this
 article's review status.
+
+## What was tested (2026-12-29)
+
+The [ai-agent-security lab](../labs/ai-agent-security/README.md) passed on a local machine:
+
+```sh
+node --test labs/ai-agent-security/tests/broker.test.js
+```
+
+The run covers 14 authorization, approval and containment cases against a fake executor. **Not shown:** No model was run and no real tool was invoked.
+
+These results cover only the behaviour listed. The rest of this article remains sourced explanation and engineering judgment.
 
 ## Research question and hypothesis
 
