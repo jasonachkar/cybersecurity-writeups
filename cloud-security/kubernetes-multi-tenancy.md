@@ -146,6 +146,8 @@ The official Kyverno v1.18.2 Windows CLI asset (SHA-256 `b5c9d1cb75587a312dc8334
 
 The CLI reports each negative fixture as a passing *test* because the expected policy result is denial.
 
+**Re-run on 2026-12-29 (macOS arm64):** the lab has grown since that record. `kyverno test` now reports 23 passed and 0 failed, the native OPA check passes 12 of 12 unit tests with all 16 admission cases matching their predicted decision, and the Node harness output is unchanged. The separate [lab cluster run](../labs/kubernetes-security/README.md) (a local kind cluster with Calico) passed 83 of 83 assertions on the same date. It does not exercise the image-signature admission described below.
+
 The `ImageValidatingPolicy` constrains the exact repository, keyless issuer/workflow-and-branch identity, SLSA predicate, fail-closed configuration, and digest verification. Separate tagged and `@sha256:` globs select both intended reference forms while excluding a lookalike repository. On 2026-07-23, the manifest conformed to Kyverno v1.18.2's official CRD v1 schema; the downloaded CRD asset SHA-256 was `3528151f3717c9946ee56d60866f2cf6c29a4b1a7e759c72af60451147b995c2`.
 
 The Node harness evaluates eleven synthetic, already-resolved evidence claim sets and returns false for unsigned, wrong repository/workflow/branch/issuer/predicate, missing or malformed provenance, verifier/transparency failure, and digest mismatch. A twelfth tag-only case proves selector coverage only. Its admission decision is explicitly unevaluated because registry resolution and `mutateDigest` were not executed.
