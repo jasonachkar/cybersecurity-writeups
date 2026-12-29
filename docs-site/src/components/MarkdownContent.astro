@@ -1,0 +1,62 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import catalog from '../generated/catalog.json';
+import SourceViewer from './SourceViewer.astro';
+
+const { id } = Astro.locals.starlightRoute;
+const item: any = (catalog.bySlug as Record<string, any>)[id];
+const related = item?.related
+  ? [['Research', item.related.research], ['Lab', item.related.labs], ['Script', item.related.scripts]].flatMap(([type, list]: any) => list.map((entry: any) => ({ ...entry, type })))
+  : [];
+const issue = (prefix: string, ask: string) => `${catalog.repository}/issues/new?title=${encodeURIComponent(`${prefix}: ${item.title}`)}&body=${encodeURIComponent(`Article: https://docs.jasonachkardiab.com${item.url}\nSource: ${item.sourcePath}\n\n${ask}`)}`;
+---
+<Default>
+  {item?.kind === 'lab' && (
+    <Fragment>
+      <h2 id="implementation">Implementation</h2>
+      <SourceViewer item={item} />
+      {item.runCommands.length > 0 && (
+        <Fragment><h3 id="run-it">Run it</h3><ul>{item.runCommands.map((command: string) => <li><code>{command}</code></li>)}</ul></Fragment>
+      )}
+    </Fragment>
+  )}
+  <slot />
+  {item?.kind === 'script-category' && item.scripts.map((script: any) => (
+    <section class="script" id={script.id} aria-labelledby={`${script.id}-heading`}>
+      <h2 id={`${script.id}-heading`}>{script.title}</h2>
+      <p class="tags"><span>{script.language}</span><span>{script.modifiesState ? 'Modifies state' : 'Read-only'}</span></p>
+      <SourceViewer item={script} />
+      <h3>What it does</h3><p>{script.purpose}</p>
+      <h3>Why it exists</h3><p>{script.why}</p>
+      <h3>Permissions and safety</h3><p>{script.permissions}</p>
+      <h3>Usage</h3><pre><code>{script.usage}</code></pre>
+      <h3>What was tested</h3><p>{script.tested}</p>
+      <h3>Limitations</h3><ul>{script.limitations.map((limit: string) => <li>{limit}</li>)}</ul>
+      {script.related.research.length + script.related.labs.length > 0 && (
+        <Fragment><h3>Related content</h3><ul>
+          {script.related.research.map((entry: any) => <li>Research: <a href={entry.url}>{entry.navTitle}</a></li>)}
+          {script.related.labs.map((entry: any) => <li>Lab: <a href={entry.url}>{entry.navTitle}</a></li>)}
+        </ul></Fragment>
+      )}
+    </section>
+  ))}
+</Default>
+
+{related.length > 0 && (
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related content</h2>
+    <ul>{related.map((entry: any) => (
+      <li><a href={entry.url}><span class="kind">{entry.type}</span><strong>{entry.navTitle || entry.title}</strong>{entry.summary && <span class="about">{entry.summary}</span>}</a></li>
+    ))}</ul>
+  </section>
+)}
+{item && item.kind !== 'script-category' && (
+  <p class="contribute">Help improve this page:
+    <a href={issue('Suggestion', 'Describe the improvement you would like to suggest:')}>Suggest an improvement</a>
+    <a href={issue('Docs', 'Describe the issue:')}>Report an issue</a>
+  </p>
+)}
+
+<script>
+  import '../scripts/page.ts';
+</script>

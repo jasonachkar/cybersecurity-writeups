@@ -1,0 +1,17 @@
+---
+// Line style carries the evidence level: solid is tested, dashed is partial, dotted is design only.
+const { item } = Astro.props;
+const level: Record<string, string> = { tested: 'solid', verified: 'solid', 'partially-tested': 'dashed', 'partially-verified': 'dashed' };
+const facts = [
+  ['Implementation', item.implementationStatus, item.implementationLabel, item.implementationDescription],
+  ['Review', item.reviewStatus, item.reviewLabel, item.reviewDescription],
+].filter(([, status]) => status);
+---
+<dl class="evidence">
+  {facts.map(([name, status, label, description]) => (
+    <div title={description}>
+      <dt>{name}</dt>
+      <dd><i class={level[status as string] ?? 'dotted'} aria-hidden="true"></i>{label}</dd>
+    </div>
+  ))}
+</dl>

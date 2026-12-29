@@ -1,0 +1,17 @@
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme">
+  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor"/></svg>
+</button>
+<script>
+  document.addEventListener('click', event => {
+    if (!(event.target as Element).closest('[data-theme-toggle]')) return;
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('starlight-theme', next);
+    document.dispatchEvent(new CustomEvent('themechange'));
+  });
+</script>
+<style>
+  .theme-toggle { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .theme-toggle svg { transition: rotate 0.35s cubic-bezier(.2,.7,.2,1); }
+  :global([data-theme='dark']) .theme-toggle svg { rotate: 180deg; }
+</style>

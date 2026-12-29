@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+<Default><slot /></Default>
+<script is:inline>
+  // Starlight restores which groups were open. Also make sure the current page is never hidden.
+  (() => {
+    let node = document.querySelector('#starlight__sidebar [aria-current="page"]');
+    while (node) { if (node.tagName === 'DETAILS') node.open = true; node = node.parentElement; }
+  })();
+</script>
