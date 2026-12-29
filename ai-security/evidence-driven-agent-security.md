@@ -112,6 +112,8 @@ and cancellation need independent controls before enabling server-side requests.
 This article does not claim those protections are fully implemented in the reviewed
 code or verified against a live service.
 
+> **Version check, 2026-12-29:** MCP `2026-07-28` [removed the `initialize` handshake](https://modelcontextprotocol.io/specification/2026-07-28/changelog), so "accepted initialization" above applies to earlier protocol revisions. The same limit holds for any single unauthenticated request: it shows how that request was answered, nothing more.
+
 ## Minimize evidence before it becomes durable
 
 Redact credentials before storage, not just in the browser. Keep restricted evidence
