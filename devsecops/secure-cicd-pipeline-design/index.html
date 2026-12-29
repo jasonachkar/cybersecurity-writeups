@@ -1,719 +1,66 @@
-
-<!doctype html>
-<html lang="en" class="no-js">
-  <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-        <meta name="description" content="Workflow identity, untrusted validation, protected build, and attestation policy.">
-      
-      
-        <meta name="author" content="Jason Achkar Diab">
-      
-      
-        <link rel="canonical" href="https://docs.jasonachkardiab.com/devsecops/secure-cicd-pipeline-design/">
-      
-      
-        <link rel="prev" href="../">
-      
-      
-        <link rel="next" href="../iac-security-and-policy-as-code/">
-      
-      
-        
-      
-      
-      <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
-    
-    
-      
-        <title>Secure CI/CD Pipeline Architecture and Trust Boundaries - Cybersecurity Writeups</title>
-      
-    
-    
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
-      
-        
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
-      
-      
-
-
-    
-    
-      
-    
-    
-      
-    
-    
-      <link rel="stylesheet" href="../../css/custom.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
-
-    
-    
-  
-  
-  
-    <meta property="og:description" content="Workflow identity, untrusted validation, protected build, and attestation policy.">
-    <meta name="twitter:description" content="Workflow identity, untrusted validation, protected build, and attestation policy.">
-  
-  
-    <script src="../../js/vendor/mermaid.min.js"></script>
-    <script src="../../js/mermaid-zoom.js"></script>
-  
-
-  </head>
-  
-  
-    
-    
-      
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
-  
-    
-    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
-    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
-    <div data-md-component="skip">
-      
-        
-        <a href="#the-core-decision" class="md-skip">
-          Skip to content
-        </a>
-      
-    </div>
-    <div data-md-component="announce">
-      
-    </div>
-    
-    
-      <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
-    <a class="docs-brand" href="../.." aria-label="Cybersecurity Writeups home" data-md-component="logo">Cybersecurity<span>Writeups</span></a>
-    
-      <button type="button" class="md-header__button md-icon docs-mobile-search" data-docs-search-open aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></button>
-      <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-    
-    <div class="docs-header-tools">
-      <a class="docs-header-source md-icon" href="https://github.com/jasonachkar/cybersecurity-writeups" aria-label="Source code on GitHub" title="Source code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></a>
-      
-        <form class="md-header__option" data-md-component="palette">
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
-      </label>
-    
-  
-</form>
-        <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
-      
-      <button type="button" class="md-header__button md-icon docs-menu" aria-label="Toggle navigation" aria-controls="docs-navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
-    </div>
-  </nav>
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-        
-          
-        
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-  
-    <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
-      <div class="md-sidebar__scrollwrap">
-        <div class="md-sidebar__inner">
-          
-
-<nav id="docs-navigation" class="md-nav md-nav--primary" aria-label="Documentation" data-md-level="0">
-  <div class="md-nav__title docs-nav-mobile-header"><span>Cybersecurity Writeups</span><button type="button" class="docs-nav-close md-icon" aria-label="Close navigation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
-  <ul class="md-nav__list">
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Start here<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../.." class="md-nav__link">Home</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../research/" class="md-nav__link">Research</a></li>
-  
-</ul>
-      </details>
-    </li>
-    
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Cloud Security<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../cloud-security/" class="md-nav__link">Cloud Security overview</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../cloud-security/iam-at-scale/" class="md-nav__link">IAM and workload federation</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../cloud-security/cloud-network-segmentation/" class="md-nav__link">Network segmentation</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../cloud-security/multi-account-landing-zones/" class="md-nav__link">Landing zones</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../cloud-security/kubernetes-multi-tenancy/" class="md-nav__link">Kubernetes isolation</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../cloud-security/cloud-detection-and-response/" class="md-nav__link">Detection and response</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../cloud-security/serverless-security/" class="md-nav__link">Serverless security</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Application Security<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../appsec/" class="md-nav__link">Application Security overview</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../appsec/ai-agent-security/" class="md-nav__link">AI-agent authorization</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../appsec/saas-multitenancy-isolation/" class="md-nav__link">Multi-tenant SaaS isolation</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../appsec/oauth2-oidc-deep-dive/" class="md-nav__link">OAuth 2.0 and OIDC</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../appsec/api-microservices-threat-modeling/" class="md-nav__link">API threat modeling</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../appsec/runtime-protection-rasp-waf/" class="md-nav__link">Runtime protection</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">AI Security<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../ai-security/" class="md-nav__link">AI Security overview</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../ai-security/evidence-driven-agent-security/" class="md-nav__link">Agent and MCP evidence</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../ai-security/mcp-tool-authorization-lab/" class="md-nav__link">MCP tool authorization lab</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Linux Security<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../linux-security/" class="md-nav__link">Linux Security overview</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../linux-security/evidence-driven-host-analysis/" class="md-nav__link">Host evidence and uncertainty</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../linux-security/host-telemetry-detection-lab/" class="md-nav__link">Host telemetry detection lab</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">DevSecOps<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../" class="md-nav__link">DevSecOps overview</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="./" class="md-nav__link md-nav__link--active" aria-current="page">Secure CI/CD</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../iac-security-and-policy-as-code/" class="md-nav__link">IaC policy engineering</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../supply-chain-sbom-signing/" class="md-nav__link">Supply-chain evidence</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../secrets-management/" class="md-nav__link">Secrets management</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../secureobs-multitenant-security-scanner/" class="md-nav__link">SecureObs architecture</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../evidence-preserving-security-pipelines/" class="md-nav__link">Scanning and gate reliability</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Threat Intelligence<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../threat-intel/" class="md-nav__link">Threat Intelligence overview</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../threat-intel/attack-path-analysis/" class="md-nav__link">Attack-path analysis</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../threat-intel/cloud-breach-case-studies/" class="md-nav__link">Incident case studies</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Research methodology<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../research-methodology/" class="md-nav__link">Research methodology</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../research-methodology/evidence-standards/" class="md-nav__link">Evidence standards</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../research-methodology/research-index/" class="md-nav__link">Research index</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../research-methodology/open-questions/" class="md-nav__link">Open questions</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-    
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Vulnerability research<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../vulnerability-research/" class="md-nav__link">Vulnerability research</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../vulnerability-research/methodology/" class="md-nav__link">Methodology</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../vulnerability-research/mcp-tool-ssrf/" class="md-nav__link">MCP-style tool SSRF</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../vulnerability-research/api-bola-multi-tenant/" class="md-nav__link">Multi-tenant BOLA</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../vulnerability-research/cicd-identity-escalation/" class="md-nav__link">CI/CD identity escalation</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Labs<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../labs/" class="md-nav__link">Labs</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/secure-cicd/" class="md-nav__link">Secure CI/CD</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/iam-oidc/" class="md-nav__link">IAM and OIDC</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/oauth-oidc/" class="md-nav__link">OAuth and OIDC</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/ai-agent-security/" class="md-nav__link">AI-agent security</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/postgresql-rls/" class="md-nav__link">PostgreSQL RLS</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/kubernetes-security/" class="md-nav__link">Kubernetes security</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/docker-security/" class="md-nav__link">Docker security</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/supply-chain/" class="md-nav__link">Supply-chain policy</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/iac-policy/" class="md-nav__link">IaC policy</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/azure-landing-zone/" class="md-nav__link">Azure landing zone</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/request-lifecycle/" class="md-nav__link">Event and secret lifecycle</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/mcp-tool-ssrf/" class="md-nav__link">MCP-style SSRF</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/api-bola-multi-tenant/" class="md-nav__link">Multi-tenant BOLA</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/cicd-identity-escalation/" class="md-nav__link">CI/CD identity escalation</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/linux-host-telemetry/" class="md-nav__link">Linux host telemetry</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../labs/mcp-tool-authorization/" class="md-nav__link">MCP tool authorization</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Scripts<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../scripts/" class="md-nav__link">Security scripts, packages, and small utilities</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../scripts/cloud-security/" class="md-nav__link">Cloud Security</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../scripts/application-security/" class="md-nav__link">Application Security</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../scripts/devsecops/" class="md-nav__link">DevSecOps</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../scripts/threat-intelligence/" class="md-nav__link">Threat Intelligence</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">Study notes<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../study-notes/" class="md-nav__link">Study notes</a></li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">AZ-900<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/az-900/" class="md-nav__link">Microsoft AZ-900: Azure Fundamentals Study Guide</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/az-900/domain-1-concepts/" class="md-nav__link">Domain 1 - Cloud concepts</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/az-900/domain-2-architecture-services/" class="md-nav__link">Domain 2 - Architecture and services</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/az-900/domain-3-management-governance/" class="md-nav__link">Domain 3 - Management and governance</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item docs-nav-group">
-      <details class="docs-nav-section">
-        <summary class="docs-nav-heading">SC-500<span class="md-icon docs-nav-caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span></summary>
-        <ul class="md-nav__list">
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/sc-500/" class="md-nav__link">Microsoft SC-500 study notes</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/sc-500/domain-1-identity/" class="md-nav__link">Domain 1 - Identity</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/sc-500/domain-2-storage-networking/" class="md-nav__link">Domain 2 - Storage and networking</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/sc-500/domain-3-secure-compute/" class="md-nav__link">Domain 3 - Secure compute</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/sc-500/domain-4-manage-monitor-posture/" class="md-nav__link">Domain 4 - Manage and monitor posture</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/security-plus/" class="md-nav__link">Security+</a></li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../docs/certification-notes/google-cybersecurity/" class="md-nav__link">Google Cybersecurity</a></li>
-  
-</ul>
-      </details>
-    </li>
-  
-
-  
-    <li class="md-nav__item"><a href="../../about/" class="md-nav__link">About</a></li>
-  
-
-  </ul>
-</nav>
-        </div>
-      </div>
-    </div>
-  
-
-          
-  <div class="md-content" data-md-component="content">
-    
-
-
-
-  
-
-
-  <nav class="md-path" aria-label="Navigation" >
-    <ol class="md-path__list">
-      
-        
-  
-  
-    <li class="md-path__item">
-      <a href="../.." class="md-path__link">
-        
-  <span class="md-ellipsis">
-    Home
-  </span>
-
-      </a>
-    </li>
-  
-
-      
-      
-        
-  
-  
-    
-    
-      <li class="md-path__item">
-        <a href="../../research/" class="md-path__link">
-          
-  <span class="md-ellipsis">
-    Research
-  </span>
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-    
-    
-      <li class="md-path__item">
-        <a href="../" class="md-path__link">
-          
-  <span class="md-ellipsis">
-    DevSecOps
-  </span>
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ol>
-  </nav>
-
-    <article class="md-content__inner md-typeset">
-      
-  <header class="docs-article-header">
-  <h1 id="secure-cicd-pipeline-architecture-and-trust-boundaries">Secure CI/CD Pipeline Architecture and Trust Boundaries</h1>
-  <p class="docs-article-header__summary">Workflow identity, untrusted validation, protected build, and attestation policy.</p>
-  <p class="docs-article-header__orientation">
-    <span>DevSecOps</span>
-    <span aria-hidden="true">·</span><span>13 min read</span>
-  </p>
-  
-    <nav class="docs-article-actions" aria-label="Article actions">
-  <button type="button" class="docs-action docs-action--focus" data-docs-focus aria-pressed="false">
-    <span data-focus-label>Focus</span>
-  </button>
-  <a class="docs-action" href="https://github.com/jasonachkar/cybersecurity-writeups/blob/main/devsecops/secure-cicd-pipeline-design.md"><span class="docs-link-label">View source <span class="docs-link-arrow" aria-hidden="true">↗</span></span></a>
-</nav>
-  
-</header>
-  
-  
-  <p>A pipeline is a privileged software supply-chain service. It evaluates attacker- controlled text and code, downloads third-party components, executes scanners and build tools, moves artifacts between trust zones, exchanges identity tokens, and can change production. Security depends on keeping those capabilities separated and verifying every promotion input.</p>
-<p>The companion <a href="../../labs/secure-cicd/"><code>labs/secure-cicd</code></a> lab provides safe and intentionally unsafe workflow fixtures plus a fail-closed scanner gate. Its offline evidence is partially tested; hosted workflow execution, environment configuration, and a real cloud identity remain environment-specific verification.</p>
-<h2 id="the-core-decision">The core decision<a class="headerlink" href="#the-core-decision" title="Permanent link">&para;</a></h2>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Secure CI/CD Pipeline Architecture and Trust Boundaries | Cybersecurity Writeups</title><link rel="canonical" href="https://docs.jasonachkardiab.com/devsecops/secure-cicd-pipeline-design/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.4"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="Secure CI/CD Pipeline Architecture and Trust Boundaries"/><meta property="og:type" content="article"/><meta property="og:url" content="https://docs.jasonachkardiab.com/devsecops/secure-cicd-pipeline-design/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Workflow identity, untrusted validation, protected build, and attestation policy."/><meta property="og:site_name" content="Cybersecurity Writeups"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Workflow identity, untrusted validation, protected build, and attestation policy."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/middleware.DdKhHAMB.css"><script type="module" src="/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs>Cybersecurity Research</a><nav class="sections" aria-label="Sections" data-astro-cid-nen7h5rs><a href="/research/" aria-current="true" data-astro-cid-nen7h5rs>Research</a><a href="/labs/" data-astro-cid-nen7h5rs>Labs</a><a href="/scripts/" data-astro-cid-nen7h5rs>Scripts</a><a href="/study-notes/" data-astro-cid-nen7h5rs>Study notes</a></nav><div class="tools" data-astro-cid-nen7h5rs><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.BqS7vkOz.js"></script><template data-suggestions><div class="suggestions"><section aria-label="Suggested searches"><h2>Try searching for</h2><ul class="topics"><li><button type="button" data-query="tenant isolation">tenant isolation</button></li><li><button type="button" data-query="OAuth">OAuth</button></li><li><button type="button" data-query="CI/CD">CI/CD</button></li><li><button type="button" data-query="Kubernetes">Kubernetes</button></li><li><button type="button" data-query="MCP">MCP</button></li><li><button type="button" data-query="detection">detection</button></li><li><button type="button" data-query="supply chain">supply chain</button></li><li><button type="button" data-query="secrets">secrets</button></li></ul></section><section aria-label="Suggested articles"><h2>Start reading</h2><ul class="picks"><li><a href="/devsecops/secure-cicd-pipeline-design/"><strong>Secure CI/CD</strong><span>DevSecOps</span></a></li><li><a href="/appsec/saas-multitenancy-isolation/"><strong>Multi-tenant SaaS isolation</strong><span>Application Security</span></a></li><li><a href="/appsec/ai-agent-security/"><strong>AI-agent authorization</strong><span>Application Security</span></a></li><li><a href="/cloud-security/iam-at-scale/"><strong>IAM and workload federation</strong><span>Cloud Security</span></a></li></ul></section><section aria-label="Sections"><h2>Go to</h2><ul class="topics"><li><a href="/research/">All research</a></li><li><a href="/labs/">Labs</a></li><li><a href="/scripts/">Scripts</a></li><li><a href="/study-notes/">Study notes</a></li></ul></section></div></template><script type="module">var e=document.querySelector(`template[data-suggestions]`),t=document.querySelector(`site-search .dialog-frame`);t.append(e.content.cloneNode(!0));var n=t.querySelector(`.suggestions`),r=document.querySelector(`button[data-open-modal]`);r.removeAttribute(`aria-label`),r.querySelector(`:scope > span`)?.removeAttribute(`aria-hidden`),r.querySelector(`:scope > kbd`)?.setAttribute(`aria-hidden`,`true`);var i=r.querySelector(`:scope > span`);i?.classList.remove(`sl-hidden`,`md:sl-block`),i?.classList.add(`search-label`);var a=()=>t.querySelector(`.pagefind-ui__search-input`),o=()=>{n.hidden=!!a()?.value.trim()};t.addEventListener(`input`,o),t.addEventListener(`click`,()=>requestAnimationFrame(o)),t.addEventListener(`keyup`,o),n.addEventListener(`click`,e=>{let t=e.target.closest(`[data-query]`)?.dataset.query,n=a();t&&n&&(n.value=t,n.dispatchEvent(new Event(`input`,{bubbles:!0})),n.focus())});</script><a class="icon" href="https://github.com/jasonachkar/cybersecurity-writeups" aria-label="Source code on GitHub" data-astro-cid-nen7h5rs><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" data-astro-cid-nen7h5rs><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" data-astro-cid-nen7h5rs></path></svg></a><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" data-astro-cid-l6lhmie6><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-l6lhmie6></circle><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor" data-astro-cid-l6lhmie6></path></svg></button><script type="module">document.addEventListener(`click`,e=>{if(!e.target.closest(`[data-theme-toggle]`))return;let t=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=t,localStorage.setItem(`starlight-theme`,t),document.dispatchEvent(new CustomEvent(`themechange`))});</script></div><div class="progress" aria-hidden="true" data-astro-cid-nen7h5rs></div></div><nav class="dock" aria-label="Sections" data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>Home</a><a href="/research/" aria-current="true" data-astro-cid-nen7h5rs>Research</a><a href="/labs/" data-astro-cid-nen7h5rs>Labs</a><a href="/scripts/" data-astro-cid-nen7h5rs>Scripts</a><a href="/study-notes/" data-astro-cid-nen7h5rs>Study notes</a></nav></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0hmhb1d" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Start here</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Home</span></a></li><li data-astro-cid-rmhv4bp6><a href="/research/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>All research</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Cloud Security</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/cloud-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/cloud-security/iam-at-scale/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>IAM and workload federation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/cloud-security/cloud-network-segmentation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Network segmentation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/cloud-security/multi-account-landing-zones/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Landing zones</span></a></li><li data-astro-cid-rmhv4bp6><a href="/cloud-security/kubernetes-multi-tenancy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Kubernetes isolation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/cloud-security/cloud-detection-and-response/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Detection and response</span></a></li><li data-astro-cid-rmhv4bp6><a href="/cloud-security/serverless-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Serverless security</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Application Security</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/appsec/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/appsec/ai-agent-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>AI-agent authorization</span></a></li><li data-astro-cid-rmhv4bp6><a href="/appsec/saas-multitenancy-isolation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Multi-tenant SaaS isolation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/appsec/oauth2-oidc-deep-dive/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>OAuth 2.0 and OIDC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/appsec/api-microservices-threat-modeling/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>API threat modeling</span></a></li><li data-astro-cid-rmhv4bp6><a href="/appsec/runtime-protection-rasp-waf/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Runtime protection</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>AI Security</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/ai-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ai-security/evidence-driven-agent-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Agent and MCP evidence</span></a></li><li data-astro-cid-rmhv4bp6><a href="/ai-security/mcp-tool-authorization-lab/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP tool authorization lab</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Linux Security</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/linux-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/linux-security/evidence-driven-host-analysis/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Host evidence and uncertainty</span></a></li><li data-astro-cid-rmhv4bp6><a href="/linux-security/host-telemetry-detection-lab/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Host telemetry detection lab</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>DevSecOps</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/devsecops/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/devsecops/secure-cicd-pipeline-design/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Secure CI/CD</span></a></li><li data-astro-cid-rmhv4bp6><a href="/devsecops/iac-security-and-policy-as-code/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>IaC policy engineering</span></a></li><li data-astro-cid-rmhv4bp6><a href="/devsecops/supply-chain-sbom-signing/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supply-chain evidence</span></a></li><li data-astro-cid-rmhv4bp6><a href="/devsecops/secrets-management/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Secrets management</span></a></li><li data-astro-cid-rmhv4bp6><a href="/devsecops/secureobs-multitenant-security-scanner/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>SecureObs architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/devsecops/evidence-preserving-security-pipelines/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Scanning and gate reliability</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Threat Intelligence</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/threat-intel/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/threat-intel/attack-path-analysis/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Attack-path analysis</span></a></li><li data-astro-cid-rmhv4bp6><a href="/threat-intel/cloud-breach-case-studies/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Incident case studies</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Vulnerability research</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/vulnerability-research/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/vulnerability-research/methodology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Methodology</span></a></li><li data-astro-cid-rmhv4bp6><a href="/vulnerability-research/mcp-tool-ssrf/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP-style tool SSRF</span></a></li><li data-astro-cid-rmhv4bp6><a href="/vulnerability-research/api-bola-multi-tenant/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Multi-tenant BOLA</span></a></li><li data-astro-cid-rmhv4bp6><a href="/vulnerability-research/cicd-identity-escalation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CI/CD identity escalation</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Research methodology</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/research-methodology/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/research-methodology/evidence-standards/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Evidence standards</span></a></li><li data-astro-cid-rmhv4bp6><a href="/research-methodology/research-index/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Research index</span></a></li><li data-astro-cid-rmhv4bp6><a href="/research-methodology/open-questions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Open questions</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Labs</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/labs/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/secure-cicd/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Secure CI/CD</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/iam-oidc/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>IAM and OIDC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/oauth-oidc/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>OAuth and OIDC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/ai-agent-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>AI-agent security</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/postgresql-rls/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>PostgreSQL RLS</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/kubernetes-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Kubernetes security</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/docker-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Docker security</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/supply-chain/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Supply-chain policy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/iac-policy/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>IaC policy</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/azure-landing-zone/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Azure landing zone</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/request-lifecycle/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Event and secret lifecycle</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/mcp-tool-ssrf/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP-style SSRF</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/api-bola-multi-tenant/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Multi-tenant BOLA</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/cicd-identity-escalation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CI/CD identity escalation</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/linux-host-telemetry/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Linux host telemetry</span></a></li><li data-astro-cid-rmhv4bp6><a href="/labs/mcp-tool-authorization/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>MCP tool authorization</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Scripts</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/scripts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/scripts/cloud-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Cloud Security</span></a></li><li data-astro-cid-rmhv4bp6><a href="/scripts/application-security/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Application Security</span></a></li><li data-astro-cid-rmhv4bp6><a href="/scripts/devsecops/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>DevSecOps</span></a></li><li data-astro-cid-rmhv4bp6><a href="/scripts/threat-intelligence/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Threat Intelligence</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Study notes</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/study-notes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>AZ-900</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="12"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/az-900/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/az-900/domain-1-concepts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 1: Cloud concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/az-900/domain-2-architecture-services/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 2: Architecture and services</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/az-900/domain-3-management-governance/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 3: Management and governance</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>SC-500</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="13"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/sc-500/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/sc-500/domain-1-identity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 1: Identity</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/sc-500/domain-2-storage-networking/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 2: Storage and networking</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/sc-500/domain-3-secure-compute/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 3: Secure compute</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/sc-500/domain-4-manage-monitor-posture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Domain 4: Manage and monitor posture</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/security-plus/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Security+</span></a></li><li data-astro-cid-rmhv4bp6><a href="/docs/certification-notes/google-cybersecurity/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Google Cybersecurity</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/about/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/jasonachkar/cybersecurity-writeups" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>Source code</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" data-astro-cid-l6lhmie6><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-l6lhmie6></circle><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" fill="currentColor" data-astro-cid-l6lhmie6></path></svg></button></div></div><script>
+  // Starlight restores which groups were open. Also make sure the current page is never hidden.
+  (() => {
+    let node = document.querySelector('#starlight__sidebar [aria-current="page"]');
+    while (node) { if (node.tagName === 'DETAILS') node.open = true; node = node.parentElement; }
+  })();
+</script></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-core-decision" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The core decision</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#scope-and-non-goals" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Scope and non-goals</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#threat-model" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Threat model</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#material-abuse-cases" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Material abuse cases</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#architecture-decision-record" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Architecture decision record</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#selected-pipeline" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Selected pipeline</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#rejected-shortcuts" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Rejected shortcuts</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#github-actions-boundary-design" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>GitHub Actions boundary design</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#events-and-checkout" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Events and checkout</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#token-and-checkout-permissions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Token and checkout permissions</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#expression-and-command-injection" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Expression and command injection</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#dependency-and-lifecycle-behavior" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Dependency and lifecycle behavior</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#runners-and-caches" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Runners and caches</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#azure-devops-boundary-design" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Azure DevOps boundary design</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#security-gates-and-failure-semantics" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Security gates and failure semantics</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#workload-identity-federation" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Workload identity federation</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#artifact-promotion-and-supply-chain-verification" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Artifact promotion and supply-chain verification</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#failure-modes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Failure modes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#deployment-and-rollback" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Deployment and rollback</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#validation-evidence" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Validation evidence</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#observability-and-operations" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Observability and operations</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-cost-and-whats-still-not-solved" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The cost, and what’s still not solved</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limitations" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limitations</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#research-question-and-hypothesis" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Research question and hypothesis</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#research-threat-model" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Research threat model</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#method-and-evidence-requirements" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Method and evidence requirements</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#findings-and-interpretation" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Findings and interpretation</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#practical-guidance-and-failure-containment" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Practical guidance and failure containment</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limitations-and-what-was-not-tested" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limitations and what was not tested</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#open-questions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Open questions</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#references" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>References</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><span id="on-this-page"></span><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-core-decision" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The core decision</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#scope-and-non-goals" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Scope and non-goals</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#threat-model" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Threat model</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#material-abuse-cases" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Material abuse cases</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#architecture-decision-record" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Architecture decision record</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#selected-pipeline" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Selected pipeline</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#rejected-shortcuts" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Rejected shortcuts</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#github-actions-boundary-design" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>GitHub Actions boundary design</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#events-and-checkout" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Events and checkout</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#token-and-checkout-permissions" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Token and checkout permissions</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#expression-and-command-injection" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Expression and command injection</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#dependency-and-lifecycle-behavior" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Dependency and lifecycle behavior</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#runners-and-caches" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Runners and caches</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#azure-devops-boundary-design" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Azure DevOps boundary design</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#security-gates-and-failure-semantics" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Security gates and failure semantics</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#workload-identity-federation" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Workload identity federation</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#artifact-promotion-and-supply-chain-verification" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Artifact promotion and supply-chain verification</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#failure-modes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Failure modes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#deployment-and-rollback" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Deployment and rollback</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#validation-evidence" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Validation evidence</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#observability-and-operations" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Observability and operations</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-cost-and-whats-still-not-solved" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The cost, and what’s still not solved</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limitations" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limitations</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#research-question-and-hypothesis" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Research question and hypothesis</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#research-threat-model" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Research threat model</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#method-and-evidence-requirements" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Method and evidence requirements</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#findings-and-interpretation" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Findings and interpretation</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#practical-guidance-and-failure-containment" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Practical guidance and failure containment</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limitations-and-what-was-not-tested" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limitations and what was not tested</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#open-questions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Open questions</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#references" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>References</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><header class="article-head" data-pagefind-meta="section:DevSecOps"><h1 id="_top"><span id="secure-cicd-pipeline-architecture-and-trust-boundaries"></span>Secure CI/CD Pipeline Architecture and Trust Boundaries</h1><p class="summary">Workflow identity, untrusted validation, protected build, and attestation policy.</p><div class="facts"><span>DevSecOps</span><span>13 min read</span><span>Reviewed <time datetime="2026-11-02">2026-11-02</time></span></div><dl class="evidence"><div title="Some controls are backed by executable tests, but the complete architecture is not production-validated."><dt>Implementation</dt><dd><i class="dashed" aria-hidden="true"></i>Partially tested</dd></div><div title="The material has not completed the repository's current evidence review."><dt>Review</dt><dd><i class="dotted" aria-hidden="true"></i>Requires review</dd></div></dl><div class="actions"><button type="button" data-focus-mode aria-pressed="false">Focus mode</button><a href="https://github.com/jasonachkar/cybersecurity-writeups/blob/main/devsecops/secure-cicd-pipeline-design.md">View source</a></div></header></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>A pipeline is a privileged software supply-chain service. It evaluates attacker- controlled text and code, downloads third-party components, executes scanners and build tools, moves artifacts between trust zones, exchanges identity tokens, and can change production. Security depends on keeping those capabilities separated and verifying every promotion input.</p>
+<p>The companion <a href="/labs/secure-cicd/"><code dir="auto">labs/secure-cicd</code></a> lab provides safe and intentionally unsafe workflow fixtures plus a fail-closed scanner gate. Its offline evidence is partially tested; hosted workflow execution, environment configuration, and a real cloud identity remain environment-specific verification.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-core-decision">The core decision</h2><a class="sl-anchor-link" href="#the-core-decision"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The core decision”</span></a></div>
 <p>Separate untrusted validation, trusted build, and privileged release into distinct jobs/workflows and identities. Grant no deployment credential to pull-request code. Build once in a protected context, identify the immutable artifact by digest, attach provenance and security evidence, and promote that same digest after policy and human approval. Prefer workload federation/OIDC to stored cloud credentials.</p>
 <p>Never assume an event name makes content safe. Review the event, checkout ref, token permissions, secrets, environment, runner, expressions, artifacts, caches, dependencies, and called workflows together.</p>
-<h2 id="scope-and-non-goals">Scope and non-goals<a class="headerlink" href="#scope-and-non-goals" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="scope-and-non-goals">Scope and non-goals</h2><a class="sl-anchor-link" href="#scope-and-non-goals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Scope and non-goals”</span></a></div>
 <p>In scope:</p>
 <ul>
 <li>GitHub Actions and Azure DevOps trust-boundary patterns;</li>
@@ -725,23 +72,11 @@
 <li>a universal vulnerability threshold or compliance certification;</li>
 <li>proof that a marketplace action, scanner, compiler, dependency, or hosted runner is benign;</li>
 <li>organization-specific branch protection, Azure service connection, or cloud role;</li>
-<li>permission to deploy the repository's teaching fixtures.</li>
+<li>permission to deploy the repository’s teaching fixtures.</li>
 </ul>
-<h2 id="threat-model">Threat model<a class="headerlink" href="#threat-model" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart LR
-  U["Untrusted PR, issue text, dependency, fork"] --&gt; V["Validation identity: read-only, no secrets"]
-  V --&gt; E["Untrusted logs, reports, artifacts, caches"]
-  M["Protected branch revision"] --&gt; B["Trusted build identity"]
-  B --&gt; A["Immutable artifact digest"]
-  B --&gt; P["Provenance, SBOM, scan evidence"]
-  A --&gt; G["Policy verification"]
-  P --&gt; G
-  G --&gt; H["Protected environment approval"]
-  H --&gt; O["OIDC token exchange"]
-  O --&gt; R["Narrow release role"]
-  R --&gt; D["Deploy exact verified digest"]
-  E -. never execute or trust directly .-&gt; G</code></pre>
-<h3 id="material-abuse-cases">Material abuse cases<a class="headerlink" href="#material-abuse-cases" title="Permanent link">&para;</a></h3>
+<div class="sl-heading-wrapper level-h2"><h2 id="threat-model">Threat model</h2><a class="sl-anchor-link" href="#threat-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Threat model”</span></a></div>
+<figure class="diagram not-content" data-label="Diagram"><pre class="mermaid-source">flowchart LR&#10;  U[&quot;Untrusted PR, issue text, dependency, fork&quot;] --&gt; V[&quot;Validation identity: read-only, no secrets&quot;]&#10;  V --&gt; E[&quot;Untrusted logs, reports, artifacts, caches&quot;]&#10;  M[&quot;Protected branch revision&quot;] --&gt; B[&quot;Trusted build identity&quot;]&#10;  B --&gt; A[&quot;Immutable artifact digest&quot;]&#10;  B --&gt; P[&quot;Provenance, SBOM, scan evidence&quot;]&#10;  A --&gt; G[&quot;Policy verification&quot;]&#10;  P --&gt; G&#10;  G --&gt; H[&quot;Protected environment approval&quot;]&#10;  H --&gt; O[&quot;OIDC token exchange&quot;]&#10;  O --&gt; R[&quot;Narrow release role&quot;]&#10;  R --&gt; D[&quot;Deploy exact verified digest&quot;]&#10;  E -. never execute or trust directly .-&gt; G</pre></figure>
+<div class="sl-heading-wrapper level-h3"><h3 id="material-abuse-cases">Material abuse cases</h3><a class="sl-anchor-link" href="#material-abuse-cases"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Material abuse cases”</span></a></div>
 <table>
 <thead>
 <tr>
@@ -757,7 +92,7 @@
 <td>workflow policy checks and fork test</td>
 </tr>
 <tr>
-<td><code>pull_request_target</code> checks out attacker head</td>
+<td><code dir="auto">pull_request_target</code> checks out attacker head</td>
 <td>never combine privileged base-context event with untrusted checkout/execution</td>
 <td>unsafe fixture detection</td>
 </tr>
@@ -803,47 +138,47 @@
 </tr>
 </tbody>
 </table>
-<h2 id="architecture-decision-record">Architecture decision record<a class="headerlink" href="#architecture-decision-record" title="Permanent link">&para;</a></h2>
-<h3 id="selected-pipeline">Selected pipeline<a class="headerlink" href="#selected-pipeline" title="Permanent link">&para;</a></h3>
+<div class="sl-heading-wrapper level-h2"><h2 id="architecture-decision-record">Architecture decision record</h2><a class="sl-anchor-link" href="#architecture-decision-record"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Architecture decision record”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="selected-pipeline">Selected pipeline</h3><a class="sl-anchor-link" href="#selected-pipeline"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Selected pipeline”</span></a></div>
 <ol>
 <li><strong>Untrusted validation:</strong> source and metadata from pull requests/forks; read-only repository token; no organization/cloud secrets; no persistent runner trust.</li>
 <li><strong>Trusted build:</strong> protected branch/reviewed revision; deterministic locked inputs; produces artifact, digest, SBOM, provenance, and scan evidence.</li>
 <li><strong>Verification:</strong> checks artifact digest and expected provenance identity, scanner completeness, policy, waiver state, and evidence freshness.</li>
 <li><strong>Release:</strong> protected environment and narrow OIDC-federated role deploy the exact verified digest; no source rebuild.</li>
 </ol>
-<h3 id="rejected-shortcuts">Rejected shortcuts<a class="headerlink" href="#rejected-shortcuts" title="Permanent link">&para;</a></h3>
+<div class="sl-heading-wrapper level-h3"><h3 id="rejected-shortcuts">Rejected shortcuts</h3><a class="sl-anchor-link" href="#rejected-shortcuts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Rejected shortcuts”</span></a></div>
 <ul>
 <li>A single job that builds PR code and deploys if branch conditions match. Conditions are not an identity boundary and are easy to change or misunderstand.</li>
 <li>Long-lived cloud secrets in repository/environment variables. Rotation does not remove exfiltration risk from a compromised job.</li>
-<li>Downloading PR artifacts in a privileged <code>workflow_run</code> and executing them. GitHub warns that privileged workflows consuming untrusted code, artifacts, or caches can be compromised.</li>
-<li>Treating a scan file's existence as success. A partial/empty/stale result must block.</li>
+<li>Downloading PR artifacts in a privileged <code dir="auto">workflow_run</code> and executing them. GitHub warns that privileged workflows consuming untrusted code, artifacts, or caches can be compromised.</li>
+<li>Treating a scan file’s existence as success. A partial/empty/stale result must block.</li>
 <li>Rebuilding after approval. The approved evidence no longer binds the deployed bytes.</li>
 </ul>
-<h2 id="github-actions-boundary-design">GitHub Actions boundary design<a class="headerlink" href="#github-actions-boundary-design" title="Permanent link">&para;</a></h2>
-<h3 id="events-and-checkout">Events and checkout<a class="headerlink" href="#events-and-checkout" title="Permanent link">&para;</a></h3>
-<p>For untrusted code, use <code>pull_request</code> with explicit minimal permissions. Fork behavior depends on repository settings and event context, so verify actual token/secrets behavior rather than repeating "PRs never get secrets" as a universal rule.</p>
-<p><code>pull_request_target</code> runs in the base repository context and can have access to privileged resources. It is suitable only for carefully designed metadata operations that do not execute or trust PR-controlled content. Checking out the PR head and running it in that event destroys the boundary.</p>
-<p><code>workflow_run</code> can separate privilege, but artifacts, caches, output, branch names, and other data from the upstream workflow remain untrusted. Authenticate the producer, bind data to a commit/digest, parse it as data, and avoid executing it.</p>
-<h3 id="token-and-checkout-permissions">Token and checkout permissions<a class="headerlink" href="#token-and-checkout-permissions" title="Permanent link">&para;</a></h3>
-<p>Declare top-level <code>permissions: { contents: read }</code> or <code>{}</code> and grant only job-level exceptions. Use <code>id-token: write</code> only in the job that exchanges the token or creates an attestation; it does not itself grant cloud access, but it enables minting an OIDC token that a relying trust policy may accept. Keep <code>persist-credentials: false</code> unless a reviewed step must use the GitHub token.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="github-actions-boundary-design">GitHub Actions boundary design</h2><a class="sl-anchor-link" href="#github-actions-boundary-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “GitHub Actions boundary design”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="events-and-checkout">Events and checkout</h3><a class="sl-anchor-link" href="#events-and-checkout"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Events and checkout”</span></a></div>
+<p>For untrusted code, use <code dir="auto">pull_request</code> with explicit minimal permissions. Fork behavior depends on repository settings and event context, so verify actual token/secrets behavior rather than repeating “PRs never get secrets” as a universal rule.</p>
+<p><code dir="auto">pull_request_target</code> runs in the base repository context and can have access to privileged resources. It is suitable only for carefully designed metadata operations that do not execute or trust PR-controlled content. Checking out the PR head and running it in that event destroys the boundary.</p>
+<p><code dir="auto">workflow_run</code> can separate privilege, but artifacts, caches, output, branch names, and other data from the upstream workflow remain untrusted. Authenticate the producer, bind data to a commit/digest, parse it as data, and avoid executing it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="token-and-checkout-permissions">Token and checkout permissions</h3><a class="sl-anchor-link" href="#token-and-checkout-permissions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Token and checkout permissions”</span></a></div>
+<p>Declare top-level <code dir="auto">permissions: { contents: read }</code> or <code dir="auto">{}</code> and grant only job-level exceptions. Use <code dir="auto">id-token: write</code> only in the job that exchanges the token or creates an attestation; it does not itself grant cloud access, but it enables minting an OIDC token that a relying trust policy may accept. Keep <code dir="auto">persist-credentials: false</code> unless a reviewed step must use the GitHub token.</p>
 <p>Pin every third-party action to a full commit SHA. Retain a release comment for reviewability and update through a controlled dependency process. A tag or branch is mutable. Full SHA pinning limits retargeting risk but does not make the pinned code safe; review the action source, transitive behavior, permissions, network use, and publisher controls.</p>
-<h3 id="expression-and-command-injection">Expression and command injection<a class="headerlink" href="#expression-and-command-injection" title="Permanent link">&para;</a></h3>
-<p>Issue titles, PR bodies, branch names, commit messages, paths, matrix values, action outputs, and repository content can be attacker-controlled. Do not splice expressions directly into <code>run</code> source. Prefer a purpose-built action; otherwise place the value in an environment variable and quote it according to the shell. Avoid <code>eval</code> and dynamic command construction.</p>
-<h3 id="dependency-and-lifecycle-behavior">Dependency and lifecycle behavior<a class="headerlink" href="#dependency-and-lifecycle-behavior" title="Permanent link">&para;</a></h3>
-<p>Use a reviewed lockfile and deterministic installer. <code>npm ci --ignore-scripts</code> can reduce lifecycle-script exposure for validation jobs, but some builds legitimately need scripts; execute them only in an appropriate boundary. Apply equivalent locked restore modes to other ecosystems. Package registries and build plugins remain supply- chain dependencies.</p>
-<h3 id="runners-and-caches">Runners and caches<a class="headerlink" href="#runners-and-caches" title="Permanent link">&para;</a></h3>
+<div class="sl-heading-wrapper level-h3"><h3 id="expression-and-command-injection">Expression and command injection</h3><a class="sl-anchor-link" href="#expression-and-command-injection"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Expression and command injection”</span></a></div>
+<p>Issue titles, PR bodies, branch names, commit messages, paths, matrix values, action outputs, and repository content can be attacker-controlled. Do not splice expressions directly into <code dir="auto">run</code> source. Prefer a purpose-built action; otherwise place the value in an environment variable and quote it according to the shell. Avoid <code dir="auto">eval</code> and dynamic command construction.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="dependency-and-lifecycle-behavior">Dependency and lifecycle behavior</h3><a class="sl-anchor-link" href="#dependency-and-lifecycle-behavior"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Dependency and lifecycle behavior”</span></a></div>
+<p>Use a reviewed lockfile and deterministic installer. <code dir="auto">npm ci --ignore-scripts</code> can reduce lifecycle-script exposure for validation jobs, but some builds legitimately need scripts; execute them only in an appropriate boundary. Apply equivalent locked restore modes to other ecosystems. Package registries and build plugins remain supply- chain dependencies.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="runners-and-caches">Runners and caches</h3><a class="sl-anchor-link" href="#runners-and-caches"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Runners and caches”</span></a></div>
 <p>Hosted runners reduce persistence but do not eliminate action/dependency compromise. Self-hosted runners require image provenance, ephemeral lifecycle, network egress, host isolation, patching, telemetry, and prevention of untrusted jobs sharing state with privileged jobs. Do not place a long-lived production identity on the runner.</p>
 <p>Treat caches created from untrusted code as untrusted artifacts. Namespace caches by trust boundary and immutable inputs; do not let a privileged workflow restore a key that an untrusted workflow can populate. A privileged step must not execute tools or scripts restored from an untrusted cache. The safest release path avoids such caches.</p>
-<h2 id="azure-devops-boundary-design">Azure DevOps boundary design<a class="headerlink" href="#azure-devops-boundary-design" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="azure-devops-boundary-design">Azure DevOps boundary design</h2><a class="sl-anchor-link" href="#azure-devops-boundary-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Azure DevOps boundary design”</span></a></div>
 <p>Separate PR validation from protected stages using environments, approvals/checks, branch policies, templates, variable groups, service connections, and agent pools. Treat pull-request variables, artifacts, caches, logging commands, and repository templates as untrusted input.</p>
 <ul>
-<li>PR job: <code>checkout</code> without persistent credentials, no secret variable groups or service connection, and a disposable hosted/isolated agent.</li>
+<li>PR job: <code dir="auto">checkout</code> without persistent credentials, no secret variable groups or service connection, and a disposable hosted/isolated agent.</li>
 <li>Trusted build: protected branch plus reviewed template; publish digest-addressed artifacts and evidence.</li>
 <li>Release: environment checks and a workload-identity-federated service connection scoped to the required Azure resource boundary.</li>
 <li>Template governance: keep security-critical templates in a protected repository/ref and review extension points; a template is code.</li>
 </ul>
 <p>Azure DevOps task major versions are not immutable commit pins in the GitHub sense. Govern built-in/marketplace task provenance, publisher, automatic updates, extension permissions, and agent execution separately.</p>
-<h2 id="security-gates-and-failure-semantics">Security gates and failure semantics<a class="headerlink" href="#security-gates-and-failure-semantics" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-gates-and-failure-semantics">Security gates and failure semantics</h2><a class="sl-anchor-link" href="#security-gates-and-failure-semantics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Security gates and failure semantics”</span></a></div>
 <p>A gate is trustworthy only when it distinguishes:</p>
 <ul>
 <li>scanner completed and produced a report for this commit/artifact/configuration;</li>
@@ -852,9 +187,9 @@
 <li>scanner/tool failure, timeout, authentication failure, parse failure, or missing evidence;</li>
 <li>approved waiver with owner, scope, rationale, ticket, and expiry.</li>
 </ul>
-<p>Unknown and incomplete states fail closed. The lab's gate returns <code>0</code> only for a complete schema-valid report within policy, <code>3</code> for policy violations, and <code>2</code> for invalid/incomplete scanner state. Production policy should use exploitability, reachability, asset exposure, severity, fix availability, and risk acceptance - not a single copied threshold.</p>
-<p>Waivers are signed/authorized data. Bind them to the finding, artifact or source range, environment, owner, and expiry. Expired or mismatched waivers block. Do not encode a blanket <code>continue-on-error</code> as risk acceptance.</p>
-<h2 id="workload-identity-federation">Workload identity federation<a class="headerlink" href="#workload-identity-federation" title="Permanent link">&para;</a></h2>
+<p>Unknown and incomplete states fail closed. The lab’s gate returns <code dir="auto">0</code> only for a complete schema-valid report within policy, <code dir="auto">3</code> for policy violations, and <code dir="auto">2</code> for invalid/incomplete scanner state. Production policy should use exploitability, reachability, asset exposure, severity, fix availability, and risk acceptance - not a single copied threshold.</p>
+<p>Waivers are signed/authorized data. Bind them to the finding, artifact or source range, environment, owner, and expiry. Expired or mismatched waivers block. Do not encode a blanket <code dir="auto">continue-on-error</code> as risk acceptance.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="workload-identity-federation">Workload identity federation</h2><a class="sl-anchor-link" href="#workload-identity-federation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Workload identity federation”</span></a></div>
 <p>For GitHub-to-cloud federation validate:</p>
 <ul>
 <li>expected OIDC issuer;</li>
@@ -864,7 +199,7 @@
 <li>job/environment protections and narrow cloud authorization.</li>
 </ul>
 <p>Use separate roles/service principals for build evidence, staging, and production. Cloud authorization remains decisive after federation; OIDC only authenticates the workload claims accepted by the trust policy. Alert on unexpected subjects, audiences, repositories, environments, source IP patterns, and role actions.</p>
-<h2 id="artifact-promotion-and-supply-chain-verification">Artifact promotion and supply-chain verification<a class="headerlink" href="#artifact-promotion-and-supply-chain-verification" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="artifact-promotion-and-supply-chain-verification">Artifact promotion and supply-chain verification</h2><a class="sl-anchor-link" href="#artifact-promotion-and-supply-chain-verification"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Artifact promotion and supply-chain verification”</span></a></div>
 <p>Build once. Store in a registry or artifact service that supports immutable/digest references and retention. Promotion verifies:</p>
 <ol>
 <li>calculated artifact digest equals the subject digest;</li>
@@ -875,26 +210,21 @@
 <li>waiver/approval is valid for the target environment;</li>
 <li>deployment uses that digest, not a mutable tag.</li>
 </ol>
-<p>A checksum uploaded beside an artifact detects accidental corruption, but it is not an independent trust anchor. An actor able to replace both <code>release.txt</code> and <code>release.txt.sha256</code> can still satisfy <code>sha256sum --check</code>. The stronger external binding is a cryptographically verified attestation whose certificate identity is constrained to the expected repository and signer workflow, with the expected source ref and source digest.</p>
+<p>A checksum uploaded beside an artifact detects accidental corruption, but it is not an independent trust anchor. An actor able to replace both <code dir="auto">release.txt</code> and <code dir="auto">release.txt.sha256</code> can still satisfy <code dir="auto">sha256sum --check</code>. The stronger external binding is a cryptographically verified attestation whose certificate identity is constrained to the expected repository and signer workflow, with the expected source ref and source digest.</p>
 <p>The fixture therefore verifies with GitHub CLI 2.96.0 using:</p>
-<div class="language-bash highlight"><pre><span></span><code>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>dist/release.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--repo<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$GITHUB_REPOSITORY</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--signer-workflow<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$GITHUB_REPOSITORY</span><span class="s2">/.github/workflows/trusted-build-release.yml&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--source-ref<span class="w"> </span><span class="s2">&quot;refs/heads/main&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--source-digest<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$GITHUB_SHA</span><span class="s2">&quot;</span>
-</code></pre></div>
-<p>GitHub CLI documents <code>--signer-workflow</code> as <code>[host/]owner/repository/path/to/workflow</code>; for this non-reusable fixture the signer is the repository workflow above. If signing moves into a reusable workflow, constrain the reusable workflow identity instead. The attestation authenticates the signed statement and signer identity, but provenance predicate fields can still be influenced by the originating workflow. A correctly designed trusted reusable builder narrows that influence by moving build and signing logic outside caller-controlled execution.</p>
-<p>See the <a href="../../labs/supply-chain/">supply-chain lab</a> for offline tests of what should get rejected.</p>
-<h2 id="failure-modes">Failure modes<a class="headerlink" href="#failure-modes" title="Permanent link">&para;</a></h2>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.snsc6.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#FFA657">gh</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">attestation</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">verify</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">dist/release.txt</span><span style="--0:#F0F6FC"> </span><span style="--0:#FF7B72">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#79C0FF">--repo</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">"</span><span style="--0:#F0F6FC">$GITHUB_REPOSITORY</span><span style="--0:#A5D6FF">"</span><span style="--0:#F0F6FC"> </span><span style="--0:#FF7B72">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#79C0FF">--signer-workflow</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">"</span><span style="--0:#F0F6FC">$GITHUB_REPOSITORY</span><span style="--0:#A5D6FF">/.github/workflows/trusted-build-release.yml"</span><span style="--0:#F0F6FC"> </span><span style="--0:#FF7B72">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#79C0FF">--source-ref</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">"refs/heads/main"</span><span style="--0:#F0F6FC"> </span><span style="--0:#FF7B72">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#79C0FF">--source-digest</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">"</span><span style="--0:#F0F6FC">$GITHUB_SHA</span><span style="--0:#A5D6FF">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="gh attestation verify dist/release.txt \  --repo &quot;$GITHUB_REPOSITORY&quot; \  --signer-workflow &quot;$GITHUB_REPOSITORY/.github/workflows/trusted-build-release.yml&quot; \  --source-ref &quot;refs/heads/main&quot; \  --source-digest &quot;$GITHUB_SHA&quot;"><div></div></button></div></figure></div>
+<p>GitHub CLI documents <code dir="auto">--signer-workflow</code> as <code dir="auto">[host/]owner/repository/path/to/workflow</code>; for this non-reusable fixture the signer is the repository workflow above. If signing moves into a reusable workflow, constrain the reusable workflow identity instead. The attestation authenticates the signed statement and signer identity, but provenance predicate fields can still be influenced by the originating workflow. A correctly designed trusted reusable builder narrows that influence by moving build and signing logic outside caller-controlled execution.</p>
+<p>See the <a href="/labs/supply-chain/">supply-chain lab</a> for offline tests of what should get rejected.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="failure-modes">Failure modes</h2><a class="sl-anchor-link" href="#failure-modes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Failure modes”</span></a></div>
 <ul>
 <li><strong>Platform outage:</strong> do not bypass controls by manual credential reuse. Invoke a documented emergency release path with equivalent identity, evidence, approval, logging, and post-incident review.</li>
 <li><strong>Scanner outage:</strong> block or use an explicit time-bounded risk acceptance. Never synthesize an empty success report.</li>
 <li><strong>OIDC/trust failure:</strong> do not fall back automatically to stored secrets.</li>
 <li><strong>Artifact registry failure:</strong> do not rebuild from source after approval; restore service or repeat the entire trusted build and review.</li>
 <li><strong>Runner compromise:</strong> revoke sessions/roles, rotate any exposed non-federated credentials, invalidate artifacts/caches, rebuild on trusted infrastructure, and examine cloud/repository audit trails.</li>
-<li><strong>Bad policy rollout:</strong> canary new rules in report-only mode, compare false-positive rates, then enforce with a versioned rollback - not <code>continue-on-error</code>.</li>
+<li><strong>Bad policy rollout:</strong> canary new rules in report-only mode, compare false-positive rates, then enforce with a versioned rollback - not <code dir="auto">continue-on-error</code>.</li>
 </ul>
-<h2 id="deployment-and-rollback">Deployment and rollback<a class="headerlink" href="#deployment-and-rollback" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="deployment-and-rollback">Deployment and rollback</h2><a class="sl-anchor-link" href="#deployment-and-rollback"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Deployment and rollback”</span></a></div>
 <p>Roll out boundaries before adding more scanners:</p>
 <ol>
 <li>inventory events, secrets, permissions, runners, environments, actions/tasks, service connections, artifact paths, and bypass mechanisms;</li>
@@ -906,16 +236,12 @@
 <li>rehearse compromised-runner, scanner-outage, and emergency-release procedures.</li>
 </ol>
 <p>Rollback a pipeline policy version or workflow revision through protected review. Never deploy an earlier mutable tag; identify the last known-good workflow commit, artifact digest, policy version, and evidence bundle.</p>
-<h2 id="validation-evidence">Validation evidence<a class="headerlink" href="#validation-evidence" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="validation-evidence">Validation evidence</h2><a class="sl-anchor-link" href="#validation-evidence"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Validation evidence”</span></a></div>
 <p>Run:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span class="n">npm</span> <span class="n">ci</span> <span class="p">-</span><span class="n">-ignore-scripts</span>
-<span class="n">node</span> <span class="n">labs</span><span class="p">/</span><span class="n">secure-cicd</span><span class="p">/</span><span class="n">tests</span><span class="p">/</span><span class="n">policy-tests</span><span class="p">.</span><span class="n">js</span>
-<span class="n">node</span> <span class="n">labs</span><span class="p">/</span><span class="n">secure-cicd</span><span class="p">/</span><span class="n">tests</span><span class="p">/</span><span class="n">run-tests</span><span class="p">.</span><span class="n">js</span>
-<span class="n">node</span> <span class="n">scripts</span><span class="p">/</span><span class="n">check-action-pins</span><span class="p">.</span><span class="n">js</span>
-</code></pre></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#F0F6FC">npm ci </span><span style="--0:#FF7B72">--</span><span style="--0:#F0F6FC">ignore</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">scripts</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC">node labs</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">secure</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">cicd</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">tests</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">policy</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">tests.js</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC">node labs</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">secure</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">cicd</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">tests</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">run</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">tests.js</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F0F6FC">node scripts</span><span style="--0:#FF7B72">/</span><span style="--0:#F0F6FC">check</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">action</span><span style="--0:#FF7B72">-</span><span style="--0:#F0F6FC">pins.js</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="npm ci --ignore-scriptsnode labs/secure-cicd/tests/policy-tests.jsnode labs/secure-cicd/tests/run-tests.jsnode scripts/check-action-pins.js"><div></div></button></div></figure></div>
 <p>The dependency-free policy suite checks full-SHA action pins, least permissions, untrusted PR isolation, digest and provenance verification before privileged use, repository plus signer-workflow/source-ref/source-digest constraints, protected- environment binding, OIDC without stored cloud credentials, and cache-poisoning resistance. Each boundary has an accepted hardened fixture and an intentionally unsafe fixture expected to fail. The gate suite covers a passing report, above-policy critical/secret findings, scanner failure, and malformed values. Repository CI also parses YAML, checks JavaScript syntax, checks internal links, and validates generated/index metadata.</p>
 <p>These tests do not execute hosted workflows, prove a platform environment has required reviewers, fetch or cryptographically verify a live attestation, perform a cloud OIDC exchange, validate the Azure role/trust policy, or prove cloud authorization. Add organization-specific policy tests and a non-production OIDC exchange before enabling release.</p>
-<h2 id="observability-and-operations">Observability and operations<a class="headerlink" href="#observability-and-operations" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="observability-and-operations">Observability and operations</h2><a class="sl-anchor-link" href="#observability-and-operations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Observability and operations”</span></a></div>
 <p>Retain the workflow/pipeline definition commit, triggering event/actor/ref, token permission set, runner image/identity, dependency/action digests, artifact digest, provenance verification result, scanner configurations/results, waiver decision, approver, cloud federation claims, cloud role, and deployment digest.</p>
 <p>Alert on:</p>
 <ul>
@@ -927,15 +253,15 @@
 <li>deployment digest differing from approval/evidence;</li>
 <li>self-hosted runner reuse, unexpected egress, or persistence.</li>
 </ul>
-<h2 id="the-cost-and-whats-still-not-solved">The cost, and what's still not solved<a class="headerlink" href="#the-cost-and-whats-still-not-solved" title="Permanent link">&para;</a></h2>
-<p>This design isn't free: it adds pipeline duration, storage for evidence, dependency review work, runner cost, and friction for whoever's operating it. Strict gates need an owner and fast triage, or people will just find a way around them. Federation gets rid of stored secrets, but now the workflow protections and trust-policy correctness have to actually be right.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-cost-and-whats-still-not-solved">The cost, and what’s still not solved</h2><a class="sl-anchor-link" href="#the-cost-and-whats-still-not-solved"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The cost, and what’s still not solved”</span></a></div>
+<p>This design isn’t free: it adds pipeline duration, storage for evidence, dependency review work, runner cost, and friction for whoever’s operating it. Strict gates need an owner and fast triage, or people will just find a way around them. Federation gets rid of stored secrets, but now the workflow protections and trust-policy correctness have to actually be right.</p>
 <p>What can still go wrong: malicious code that passed review anyway, a compromised maintainer, Action, runner, registry, or cloud control plane, blind spots in your scanner, and releases that were authorized but still unsafe. You need to be ready to detect and recover from an incident, not just try to prevent one.</p>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="limitations">Limitations</h2><a class="sl-anchor-link" href="#limitations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limitations”</span></a></div>
 <p>Repository fixtures validate offline structure and gate behavior. GitHub/Azure DevOps settings, cloud identities, organization policies, hosted runner images, and network controls are outside this repository and require environment-specific verification.</p>
-<h2 id="research-question-and-hypothesis">Research question and hypothesis<a class="headerlink" href="#research-question-and-hypothesis" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="research-question-and-hypothesis">Research question and hypothesis</h2><a class="sl-anchor-link" href="#research-question-and-hypothesis"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Research question and hypothesis”</span></a></div>
 <p><strong>Question:</strong> Can malformed or incomplete scanner evidence ever satisfy release authorization?</p>
 <p><strong>Falsifiable hypothesis (bounded experiment):</strong> Only a completed, schema-valid report within policy passes; missing, failed or malformed evidence and unsafe workflow patterns block.</p>
-<h2 id="research-threat-model">Research threat model<a class="headerlink" href="#research-threat-model" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="research-threat-model">Research threat model</h2><a class="sl-anchor-link" href="#research-threat-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Research threat model”</span></a></div>
 <table>
 <thead>
 <tr>
@@ -970,18 +296,17 @@
 </tr>
 </tbody>
 </table>
-<h2 id="method-and-evidence-requirements">Method and evidence requirements<a class="headerlink" href="#method-and-evidence-requirements" title="Permanent link">&para;</a></h2>
-<p>Follow the <a href="../../research-methodology/evidence-standards/">evidence standards</a>.
-The <a href="../../labs/secure-cicd/">related lab</a> owns setup, prerequisites, expected
+<div class="sl-heading-wrapper level-h2"><h2 id="method-and-evidence-requirements">Method and evidence requirements</h2><a class="sl-anchor-link" href="#method-and-evidence-requirements"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Method and evidence requirements”</span></a></div>
+<p>Follow the <a href="/research-methodology/evidence-standards/">evidence standards</a>.
+The <a href="/labs/secure-cicd/">related lab</a> owns setup, prerequisites, expected
 output, safety, evidence collection and teardown. From repository root:</p>
-<div class="language-sh highlight"><pre><span></span><code>node<span class="w"> </span>labs/secure-cicd/tests/run-tests.js
-</code></pre></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#FFA657">node</span><span style="--0:#F0F6FC"> </span><span style="--0:#A5D6FF">labs/secure-cicd/tests/run-tests.js</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="node labs/secure-cicd/tests/run-tests.js"><div></div></button></div></figure></div>
 <p>This command is a <strong>tested local check</strong>, with the scope below. Review test inputs
 and failure assertions before interpreting a pass. For a deployment study, capture
 exact versions/configuration, one allowed control, every intended denial, state
 before/after and independent audit evidence. A policy file or syntax check is T1,
 not enforcement proof. Do not deploy cloud resources from repository validation.</p>
-<h2 id="findings-and-interpretation">Findings and interpretation<a class="headerlink" href="#findings-and-interpretation" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="findings-and-interpretation">Findings and interpretation</h2><a class="sl-anchor-link" href="#findings-and-interpretation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Findings and interpretation”</span></a></div>
 <table>
 <thead>
 <tr>
@@ -1004,31 +329,31 @@ not enforcement proof. Do not deploy cloud resources from repository validation.
 </tr>
 <tr>
 <td>Production effectiveness</td>
-<td>Not established by this repository's local result</td>
+<td>Not established by this repository’s local result</td>
 </tr>
 </tbody>
 </table>
-<h2 id="practical-guidance-and-failure-containment">Practical guidance and failure containment<a class="headerlink" href="#practical-guidance-and-failure-containment" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="practical-guidance-and-failure-containment">Practical guidance and failure containment</h2><a class="sl-anchor-link" href="#practical-guidance-and-failure-containment"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Practical guidance and failure containment”</span></a></div>
 <p>Bind source, producer and artifact verification before credential exchange. Treat verifier output and caches as separate trust boundaries; an approved workflow compromise remains possible.</p>
 <p>Count exercised allow/deny cases against the declared corpus, keeping structural,
 native-policy and runtime results separate. Preserve failure, unknown and missing
 telemetry states. Roll back the exact reviewed control change while retaining
 evidence; broad privilege or global bypass is not an automatic recovery path.</p>
-<h2 id="limitations-and-what-was-not-tested">Limitations and what was not tested<a class="headerlink" href="#limitations-and-what-was-not-tested" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="limitations-and-what-was-not-tested">Limitations and what was not tested</h2><a class="sl-anchor-link" href="#limitations-and-what-was-not-tested"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limitations and what was not tested”</span></a></div>
 <p>The local experiment does not validate the complete reference architecture, live
 cloud enforcement, hosted CI, production data, independent audit storage or
 representative adversarial coverage. Retained implementation and historical
 source-inspection descriptions are not newly reproduced results. Review status
-remains <code>requires-review</code> until a reviewer rechecks the retained product claims
-against <code>validatedAgainst</code> and the linked evidence.</p>
+remains <code dir="auto">requires-review</code> until a reviewer rechecks the retained product claims
+against <code dir="auto">validatedAgainst</code> and the linked evidence.</p>
 <p>Time to detect, time to contain, population false-positive/negative rates, pipeline
 impact and monthly operational cost are <strong>not measured in this article</strong>. Use the
-<a href="../../research-methodology/evidence-standards/#measurement-contract">measurement contract</a>
+<a href="/research-methodology/evidence-standards/#measurement-contract">measurement contract</a>
 to define clocks, denominators, repeated workloads and residual capabilities before
 claiming those outcomes. Report local fixture counts separately from live coverage.</p>
-<h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="open-questions">Open questions</h2><a class="sl-anchor-link" href="#open-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Open questions”</span></a></div>
 <p>Will the real published workflow retain a failing gate exit code through every wrapper and dependent job?</p>
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<div class="sl-heading-wrapper level-h2"><h2 id="references">References</h2><a class="sl-anchor-link" href="#references"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “References”</span></a></div>
 <ul>
 <li><a href="https://docs.github.com/en/actions/reference/security/secure-use">GitHub secure use reference</a></li>
 <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows">GitHub events that trigger workflows</a></li>
@@ -1040,128 +365,4 @@ claiming those outcomes. Report local fixture counts separately from live covera
 <li><a href="https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect">Azure workload identity federation for GitHub</a></li>
 <li><a href="https://slsa.dev/spec/v1.2/">SLSA v1.2</a></li>
 </ul>
-  
-  
-    
-
-<section class="docs-related" aria-labelledby="docs-related-heading">
-  <h2 id="docs-related-heading">Related content</h2>
-  <div class="docs-related__grid">
-    
-      
-      <a class="docs-related__item" href="/devsecops/evidence-preserving-security-pipelines/">
-        <span class="docs-related__type">Research</span>
-        <strong><span class="docs-link-label">Scanning and gate reliability <span class="docs-link-arrow" aria-hidden="true">→</span></span></strong>
-        <span>Separate customer-side execution, findings ingestion, policy decisions, and end-to-end integration verification.</span>
-      </a>
-      
-    
-      
-      <a class="docs-related__item" href="/labs/secure-cicd/">
-        <span class="docs-related__type">Lab</span>
-        <strong><span class="docs-link-label">Secure CI/CD <span class="docs-link-arrow" aria-hidden="true">→</span></span></strong>
-        <span>Exercises untrusted workflow boundaries and fail-closed scanner evidence against local positive and negative fixtures.</span>
-      </a>
-      
-    
-      
-    
-  </div>
-</section>
-
-    <aside class="docs-contribute" aria-label="Contribute to this article">
-  <p><strong>Help improve this page</strong></p>
-  <div>
-    <a href="https://github.com/jasonachkar/cybersecurity-writeups/issues/new?title=Suggestion%3A%20Secure%20CI/CD%20Pipeline%20Architecture%20and%20Trust%20Boundaries&amp;body=Article%3A%20https%3A//docs.jasonachkardiab.com/devsecops/secure-cicd-pipeline-design/%0ASource%3A%20devsecops/secure-cicd-pipeline-design.md%0A%0ADescribe%20the%20improvement%20you%20would%20like%20to%20suggest%3A"><span class="docs-link-label">Suggest an improvement <span class="docs-link-arrow" aria-hidden="true">↗</span></span></a>
-    <a href="https://github.com/jasonachkar/cybersecurity-writeups/issues/new?title=Docs%3A%20Secure%20CI/CD%20Pipeline%20Architecture%20and%20Trust%20Boundaries&amp;body=Article%3A%20https%3A//docs.jasonachkardiab.com/devsecops/secure-cicd-pipeline-design/%0ASource%3A%20devsecops/secure-cicd-pipeline-design.md%0A%0ADescribe%20the%20issue%3A"><span class="docs-link-label">Report an issue <span class="docs-link-arrow" aria-hidden="true">↗</span></span></a>
-  </div>
-</aside>
-  
-
-    </article>
-    <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: DevSecOps overview">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                DevSecOps overview
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../iac-security-and-policy-as-code/" class="md-footer__link md-footer__link--next" aria-label="Next: IaC policy engineering">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                IaC policy engineering
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
-  
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  &copy; 2026 Jason Achkardiab. All rights reserved.
-</div>
-      
-    </div>
-  </div>
-</footer>
-  </div>
-
-          
-<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
-        </div>
-        
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Back to top
-</button>
-        
-      </main>
-      
-    </div>
-    <div class="md-dialog" data-md-component="dialog">
-      <div class="md-dialog__inner md-typeset"></div>
-    </div>
-    
-    
-    
-      
-      
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tracking", "navigation.top", "navigation.path", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
-      
-        <script src="../../js/docs-ui.js"></script>
-      
-        <script src="../../js/source-viewer.js"></script>
-      
-    
-  </body>
-</html>
+</div><section class="related" aria-labelledby="related-heading"><span id="related-content"></span><h2 id="related-heading">Related content</h2><ul><li><a href="/devsecops/evidence-preserving-security-pipelines/"><span class="kind">Research</span><strong>Scanning and gate reliability</strong><span class="about">Separate customer-side execution, findings ingestion, policy decisions, and end-to-end integration verification.</span></a></li><li><a href="/labs/secure-cicd/"><span class="kind">Lab</span><strong>Secure CI/CD</strong><span class="about">Exercises untrusted workflow boundaries and fail-closed scanner evidence against local positive and negative fixtures.</span></a></li></ul></section><p class="contribute">Help improve this page:<a href="https://github.com/jasonachkar/cybersecurity-writeups/issues/new?title=Suggestion%3A%20Secure%20CI%2FCD%20Pipeline%20Architecture%20and%20Trust%20Boundaries&amp;body=Article%3A%20https%3A%2F%2Fdocs.jasonachkardiab.com%2Fdevsecops%2Fsecure-cicd-pipeline-design%2F%0ASource%3A%20devsecops%2Fsecure-cicd-pipeline-design.md%0A%0ADescribe%20the%20improvement%20you%20would%20like%20to%20suggest%3A">Suggest an improvement</a><a href="https://github.com/jasonachkar/cybersecurity-writeups/issues/new?title=Docs%3A%20Secure%20CI%2FCD%20Pipeline%20Architecture%20and%20Trust%20Boundaries&amp;body=Article%3A%20https%3A%2F%2Fdocs.jasonachkardiab.com%2Fdevsecops%2Fsecure-cicd-pipeline-design%2F%0ASource%3A%20devsecops%2Fsecure-cicd-pipeline-design.md%0A%0ADescribe%20the%20issue%3A">Report an issue</a></p><script type="module" src="/_astro/MarkdownContent.astro_astro_type_script_index_0_lang.CpUGkF7z.js"></script><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/devsecops/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Overview</span></span></a><a href="/devsecops/iac-security-and-policy-as-code/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>IaC policy engineering</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

@@ -29,10 +29,13 @@ else
   not_executed "$out/sbom/status.json" syft "binary not found on PATH"
 fi
 
+# Scan the platform the daemon built for (amd64 on most CI, arm64 on Apple silicon).
+platform="$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')"
+
 for variant in insecure hardened; do
   # A single-platform archive avoids multi-platform index issues with the
   # containerd image store.
-  docker save --platform linux/amd64 -o "$work/$variant.tar" "dockerlab/posture:$variant"
+  docker save --platform "$platform" -o "$work/$variant.tar" "dockerlab/posture:$variant"
   if have trivy; then
     trivy image --input "$work/$variant.tar" --scanners vuln --format json -q \
       -o "$out/scan/trivy-$variant.json"

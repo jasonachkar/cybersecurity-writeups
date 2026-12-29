@@ -1814,7 +1814,7 @@
     "reviewIntervalDays": 90
   },
   "/publishing/deployment-review/": {
-    "title": "Deployment review \u2014 2026-11-02",
+    "title": "Deployment review — 2026-11-02",
     "status": "requires-review",
     "indexable": true,
     "lastReviewed": "2026-11-02",
@@ -1853,7 +1853,7 @@
     "reviewIntervalDays": 90
   },
   "/research-methodology/lab-audit/": {
-    "title": "Lab reproducibility audit \u2014 2026-11-02",
+    "title": "Lab reproducibility audit — 2026-11-02",
     "status": "requires-review",
     "indexable": true,
     "lastReviewed": "2026-11-02",
@@ -1996,7 +1996,7 @@
     "reviewIntervalDays": 90
   },
   "/vulnerability-research/verification/": {
-    "title": "Verification record \u2014 2026-11-02",
+    "title": "Verification record — 2026-11-02",
     "status": "requires-review",
     "indexable": true,
     "lastReviewed": "2026-11-02",

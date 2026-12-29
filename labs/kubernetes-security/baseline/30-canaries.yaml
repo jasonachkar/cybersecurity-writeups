@@ -13,6 +13,9 @@ spec:
       image: busybox:1.37
       imagePullPolicy: IfNotPresent
       command: ["sh", "-c", "mkdir -p /www && echo data-tier > /www/index.html && exec httpd -f -p 9000 -h /www"]
+      readinessProbe:
+        tcpSocket: {port: 9000}
+        periodSeconds: 1
 ---
 apiVersion: v1
 kind: Service
@@ -38,6 +41,9 @@ spec:
       image: busybox:1.37
       imagePullPolicy: IfNotPresent
       command: ["sh", "-c", "mkdir -p /www && echo other-tenant > /www/index.html && exec httpd -f -p 9000 -h /www"]
+      readinessProbe:
+        tcpSocket: {port: 9000}
+        periodSeconds: 1
 ---
 apiVersion: v1
 kind: Service

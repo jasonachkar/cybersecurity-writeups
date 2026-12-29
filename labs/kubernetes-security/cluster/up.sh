@@ -19,9 +19,17 @@ done
 
 # Pick the config: portable unless told otherwise or the host needs the accommodations.
 config="$lab_root/cluster/kind-config.yaml"
-cgroup_fs="$(stat -fc %T /sys/fs/cgroup 2>/dev/null || echo unknown)"
-cap_bnd="$(awk '/^CapBnd/{print $2}' /proc/self/status)"
-if [ "${LAB_KIND_COMPAT:-auto}" = 1 ] || { [ "${LAB_KIND_COMPAT:-auto}" = auto ] && { [ "$cgroup_fs" != cgroup2fs ] || [ $(( 0x$cap_bnd >> 24 & 1 )) = 0 ]; }; }; then
+if [ -r /proc/self/status ]; then
+  cgroup_fs="$(stat -fc %T /sys/fs/cgroup 2>/dev/null || echo unknown)"
+  cap_bnd="$(awk '/^CapBnd/{print $2}' /proc/self/status)"
+  compat_needed() { [ "$cgroup_fs" != cgroup2fs ] || [ $(( 0x$cap_bnd >> 24 & 1 )) = 0 ]; }
+else
+  # macOS and Windows run the nodes inside Docker's VM, so ask the daemon instead of the shell's host.
+  cgroup_fs="cgroup v$(docker info --format '{{.CgroupVersion}}')"
+  cap_bnd="unknown"
+  compat_needed() { [ "$cgroup_fs" != "cgroup v2" ]; }
+fi
+if [ "${LAB_KIND_COMPAT:-auto}" = 1 ] || { [ "${LAB_KIND_COMPAT:-auto}" = auto ] && compat_needed; }; then
   config="$lab_root/cluster/kind-config.compat.yaml"
 fi
 echo "kind config: ${config#"$lab_root"/} (cgroup fs: $cgroup_fs, CapBnd: $cap_bnd)"
@@ -39,7 +47,7 @@ echo "$calico_sha256  $work/calico.yaml" | sha256sum -c -
 # containerd image store. If quay.io is unreachable, the same Calico images on
 # Docker Hub are retagged to the name the manifest expects.
 load() { # image
-  docker save --platform linux/amd64 -o "$work/img.tar" "$1"
+  docker save --platform "$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')" -o "$work/img.tar" "$1"
   kind load image-archive "$work/img.tar" --name "$cluster"
 }
 # Prefer an image already in the local cache; otherwise pull with retry/backoff
@@ -64,7 +72,7 @@ for component in calico node third-party-cni-plugins; do
   load "$ref"
 done
 for image in busybox:1.37 dockerlab/posture:insecure dockerlab/posture:hardened; do
-  docker image inspect "$image" >/dev/null 2>&1 || { echo "image $image missing: run labs/docker-security/scripts/run-lab.sh first (or: docker compose -f labs/docker-security/{insecure,hardened}/compose.yaml build)" >&2; exit 2; }
+  docker image inspect "$image" >/dev/null 2>&1 || { echo "image $image missing: run labs/docker-security/scripts/run-lab.sh first (it builds both images)" >&2; exit 2; }
   load "$image"
 done
 
