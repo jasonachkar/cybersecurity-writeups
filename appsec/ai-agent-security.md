@@ -257,6 +257,8 @@ For each MCP or proprietary tool server:
 
 As of 2026-07-23, MCP's [versioning page](https://modelcontextprotocol.io/docs/learn/versioning) identifies `2025-11-25` as the current protocol. The project has announced `2026-07-28` as a [release candidate](https://blog.modelcontextprotocol.io/tags/protocol/), so it is a preview, not the baseline claimed by this article. Re-check the status before implementation because the specification is living material.
 
+> **Version check, 2026-12-29:** MCP's [versioning page](https://modelcontextprotocol.io/docs/learn/versioning) now lists `2026-07-28` as the current protocol version. The `2025-11-25` statements here and in the version table describe the earlier review date. The current authorization specification still requires resource indicators and forbids accepting or passing through other tokens; the rest of this article has not been re-checked against `2026-07-28`.
+
 ### Validate model and tool output at every sink
 
 Model output, structured output, and tool output remain untrusted after parsing. A valid JSON object may still contain an unauthorized resource or an injection payload.

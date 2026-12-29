@@ -242,5 +242,5 @@ Which parser, native-code or alternate-ingress path bypasses the selected runtim
 - [Tetragon v1.7.0 release](https://github.com/cilium/tetragon/releases/tag/v1.7.0)
 - [Tetragon v1.7.0 namespaced policy CRD](https://github.com/cilium/tetragon/blob/v1.7.0/install/kubernetes/tetragon/crds-yaml/cilium.io_tracingpoliciesnamespaced.yaml)
 - [AWS WAF web ACL behavior and rule model](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html)
-- [AWS WAF oversize request-component handling](https://docs.aws.amazon.com/waf/latest/developerguide/oversize-web-request-components.html)
+- [AWS WAF oversize request-component handling](https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html)
 - [OWASP ModSecurity Core Rule Set project](https://owasp.org/www-project-modsecurity-core-rule-set/)

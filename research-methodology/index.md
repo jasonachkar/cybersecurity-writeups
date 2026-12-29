@@ -55,4 +55,4 @@ See the [deployment review](../publishing/deployment-review.md).
 ## References
 
 - [Repository source policy](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/docs/RESEARCH_POLICY.md)
-- [Canonical documentation pipeline](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/tools/docs-pipeline/README.md)
+- [Documentation content preparation script](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/docs-site/scripts/prepare-content.mjs)

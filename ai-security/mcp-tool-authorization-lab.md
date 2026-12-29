@@ -156,6 +156,8 @@ T1/T2 evidence about this gateway, not about a deployment. Do not deploy cloud r
 
 Read in the MCP specification source, revision 2025-11-25 (`source-reviewed`). The gateway is a **client-side** control layer; it does not rely on the server doing its part.
 
+> **Version check, 2026-12-29:** MCP's [versioning page](https://modelcontextprotocol.io/docs/learn/versioning) now lists `2026-07-28` as the current protocol version. This lab was written against `2025-11-25` and has not been re-checked against the newer revision.
+
 | Specification statement (paraphrased) | Where it lands here |
 | --- | --- |
 | Servers MUST validate inputs, implement access controls, rate limit and sanitize outputs | The gateway enforces all four *independently*, so a server that fails any of them is still bounded |

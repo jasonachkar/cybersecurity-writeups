@@ -131,7 +131,7 @@ flowchart TD
 Runtime telemetry should use an explicit allowlist, bounded field lengths, and clear
 retention policy. Model names, tool names, endpoints, and timestamps can still reveal
 sensitive operational information even when prompt and response bodies are absent.
-The [OpenTelemetry GenAI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+The [OpenTelemetry GenAI conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 are a vocabulary reference, not permission to collect every available attribute.
 
 A new-destination signal is an inference for investigation. Legitimate rollout can
@@ -238,5 +238,5 @@ Can a real MCP/agent integration propagate bounded user purpose and correlate to
 
 - [MCP specification](https://modelcontextprotocol.io/specification)
 - [GitHub Actions secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)
-- [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+- [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 - [Local AI-agent authorization lab](../labs/ai-agent-security/README.md)
