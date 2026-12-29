@@ -1,0 +1,106 @@
+---
+// The claim / code boundary: articles on the left, the labs and scripts that exercise them on the right.
+import catalog from '../generated/catalog.json';
+
+const research = catalog.domains.flatMap(d => catalog.research.filter(r => r.domain === d.id).sort((a, b) => a.order - b.order));
+const code = [
+  ...[...catalog.labs].sort((a, b) => a.order - b.order).map(lab => ({ key: `lab:${lab.id}`, label: lab.navTitle, url: lab.url, kind: 'Lab' })),
+  ...catalog.scripts.map(script => ({ key: `script:${script.id}`, label: script.title, url: script.url, kind: 'Script' })),
+];
+const edges = research.flatMap(item => [
+  ...item.related.labs.map(lab => [item.id, `lab:${lab.id}`]),
+  ...item.related.scripts.map(script => [item.id, `script:${script.id}`]),
+]);
+const linked = research.filter(item => edges.some(([from]) => from === item.id));
+---
+<section class="map" aria-labelledby="map-heading">
+  <h2 id="map-heading">From written claim to runnable code</h2>
+  <p class="map-lede">{linked.length} of {research.length} articles are wired to a lab or script. Point at any name to trace the connection.</p>
+  <div class="map-board" data-map data-edges={JSON.stringify(edges)}>
+    <ul class="map-claims" aria-label="Research with runnable code">
+      {linked.map(item => <li><a href={item.url} data-node={item.id}><span>{item.navTitle}</span><i></i></a></li>)}
+    </ul>
+    <div class="map-gap">
+      <svg aria-hidden="true" focusable="false"></svg>
+    </div>
+    <ul class="map-code" aria-label="Labs and scripts">
+      {code.filter(node => edges.some(([, to]) => to === node.key)).map(node => <li><a href={node.url} data-node={node.key}><i></i><span>{node.label}</span><small>{node.kind}</small></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const board = document.querySelector<HTMLElement>('[data-map]');
+  if (board) {
+    const edges: [string, string][] = JSON.parse(board.dataset.edges!);
+    const svg = board.querySelector('svg')!;
+    const node = (id: string) => board.querySelector<HTMLElement>(`[data-node="${id}"]`)!;
+    const paths = edges.map(([from, to]) => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('pathLength', '1');
+      path.dataset.from = from;
+      path.dataset.to = to;
+      svg.append(path);
+      return path;
+    });
+    const draw = () => {
+      const box = svg.getBoundingClientRect();
+      if (!box.width) return;
+      for (const path of paths) {
+        const a = node(path.dataset.from!).querySelector('i')!.getBoundingClientRect();
+        const b = node(path.dataset.to!).querySelector('i')!.getBoundingClientRect();
+        const y1 = a.top + a.height / 2 - box.top;
+        const y2 = b.top + b.height / 2 - box.top;
+        const mid = box.width / 2;
+        path.setAttribute('d', `M0 ${y1}C${mid} ${y1} ${mid} ${y2} ${box.width} ${y2}`);
+      }
+    };
+    new ResizeObserver(draw).observe(board);
+    document.fonts.ready.then(draw);
+
+    const light = (id?: string) => {
+      board.toggleAttribute('data-active', Boolean(id));
+      const on = new Set<string>(id ? [id] : []);
+      for (const path of paths) {
+        const hit = path.dataset.from === id || path.dataset.to === id;
+        path.classList.toggle('on', hit);
+        if (hit) { on.add(path.dataset.from!); on.add(path.dataset.to!); }
+      }
+      board.querySelectorAll<HTMLElement>('[data-node]').forEach(el => el.classList.toggle('on', on.has(el.dataset.node!)));
+    };
+    board.querySelectorAll<HTMLElement>('[data-node]').forEach(el => {
+      el.addEventListener('pointerenter', () => light(el.dataset.node));
+      el.addEventListener('focus', () => light(el.dataset.node));
+      el.addEventListener('blur', () => light());
+    });
+    board.addEventListener('pointerleave', () => light());
+
+    // One orchestrated moment: the wires draw in the first time the map is seen.
+    new IntersectionObserver((entries, observer) => {
+      if (entries.some(entry => entry.isIntersecting)) { board.classList.add('is-drawn'); observer.disconnect(); }
+    }, { threshold: 0.2 }).observe(board);
+  }
+</script>
+
+<style is:global>
+  .home .map { margin-top: 6rem; }
+  .map-lede { margin-top: 0.5rem; color: var(--muted); }
+  .map-board { display: grid; grid-template-columns: minmax(0, 17rem) minmax(8rem, 1fr) minmax(0, 24rem); margin-top: 2rem; }
+  .map-board ul { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; list-style: none; padding: 0; margin: 0; }
+  .map-board li { margin: 0; }
+  .map-board a { display: flex; align-items: center; gap: 0.75rem; min-height: 2rem; text-decoration: none; color: var(--ink); font-size: 0.875rem; font-weight: 500; transition: opacity 0.2s; }
+  .map-claims a { justify-content: flex-end; text-align: end; }
+  .map-board i { flex: none; width: 9px; height: 9px; border: 1.5px solid var(--ink); background: var(--paper); transition: background 0.2s, scale 0.2s; }
+  .map-claims i { border-radius: 99px; }
+  .map-board small { font-size: 0.75rem; color: var(--muted); }
+  .map-gap { position: relative; }
+  .map-gap::before { content: ''; position: absolute; inset: -0.75rem 50%; border-left: 1px dashed var(--sl-color-gray-4); }
+  .map-gap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .map-gap path { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke 0.2s, stroke-width 0.2s, stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1), opacity 0.2s; }
+  .is-drawn .map-gap path { stroke-dashoffset: 0; }
+  .map-board[data-active] a:not(.on) { opacity: 0.28; }
+  .map-board[data-active] path:not(.on) { opacity: 0.2; }
+  .map-board path.on { stroke: var(--ink); stroke-width: 2; }
+  .map-board a.on i { background: var(--ink); scale: 1.3; }
+  @media (max-width: 50rem) { .home .map { display: none; } .home .index { margin-top: 4rem; } }
+</style>

@@ -1,0 +1,161 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import catalog from '../generated/catalog.json';
+import ResearchMap from '../components/ResearchMap.astro';
+
+const slugless = (url: string) => url;
+const level: Record<string, string> = { tested: 'solid', 'partially-tested': 'dashed' };
+const domains = catalog.domains.filter(d => d.count > 0);
+---
+<StarlightPage
+  frontmatter={{ title: 'Cybersecurity research, labs, and scripts.', template: 'splash', description: 'Deep-dive research, threat models, and defensive architecture for cloud-native security' }}
+  hasSidebar={false}
+>
+  <div class="home not-content">
+    <section class="intro">
+      <p>Evidence-aware security architecture, threat models, runnable labs, and source implementations across cloud security, application security, AI security, Linux security, DevSecOps, and threat intelligence.</p>
+      <ul class="start" aria-label="Start here">
+        {catalog.featured.map(item => (
+          <li><a href={slugless(item.url)}><strong>{item.navTitle}</strong><span>{item.summary}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <ResearchMap />
+
+    <section class="index" aria-labelledby="all-research">
+      <div class="index-head">
+        <h2 id="all-research">All research</h2>
+        <input type="search" data-filter-text placeholder="Filter by title or topic" aria-label="Filter research by title or topic" />
+      </div>
+      <div class="chips" role="group" aria-label="Filter by domain">
+        <button type="button" data-domain="" aria-pressed="true">All <span>{catalog.research.length}</span></button>
+        {domains.map(d => <button type="button" data-domain={d.id} aria-pressed="false">{d.title} <span>{d.count}</span></button>)}
+      </div>
+      <div class="table-frame">
+        <table class="rows">
+          <thead>
+            <tr><th scope="col">Article</th><th scope="col">Domain</th><th scope="col">Implementation</th><th scope="col">Code</th><th scope="col" class="num">Read</th></tr>
+          </thead>
+          <tbody>
+            {domains.flatMap(d => catalog.research.filter(r => r.domain === d.id).sort((a, b) => a.order - b.order)).map(item => (
+              <tr data-domain={item.domain} data-text={`${item.title} ${item.navTitle} ${item.summary} ${item.domainLabel}`.toLowerCase()}>
+                <td class="title"><a href={item.url}>{item.title}</a></td>
+                <td class="domain">{item.domainLabel}</td>
+                <td class="status"><span><i class={level[item.implementationStatus] ?? 'dotted'} aria-hidden="true"></i>{item.implementationLabel}</span></td>
+                <td class="code">{[item.related.labs.length && 'Lab', item.related.scripts.length && 'Script'].filter(Boolean).join(', ') || <span class="none">None</span>}</td>
+                <td class="num">{item.readingTime} min</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="empty" data-empty hidden>No research matches that filter. Clear it, or press / to search the full text of every page.</p>
+    </section>
+
+    <nav class="more" aria-label="More sections">
+      <a href="/labs/"><strong>Labs</strong><span>Runnable implementations and fixtures that test a specific security decision in isolation.</span></a>
+      <a href="/scripts/"><strong>Scripts</strong><span>Utilities and source implementations built alongside the research, with their test and safety boundaries.</span></a>
+      <a href="/research-methodology/"><strong>Research methodology</strong><span>Evidence tiers, claim scope, measurements and testable open questions.</span></a>
+      <a href="/study-notes/"><strong>Study notes</strong><span>Course-oriented notes kept distinct from original research and implementation evidence.</span></a>
+    </nav>
+  </div>
+</StarlightPage>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLElement>('.rows tbody tr')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chips button')];
+  const input = document.querySelector<HTMLInputElement>('[data-filter-text]')!;
+  const apply = () => {
+    const domain = chips.find(chip => chip.getAttribute('aria-pressed') === 'true')!.dataset.domain;
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const row of rows) {
+      row.hidden = !((!domain || row.dataset.domain === domain) && words.every(word => row.dataset.text!.includes(word)));
+      if (!row.hidden) shown++;
+    }
+    document.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+    document.querySelector<HTMLElement>('.table-frame')!.hidden = shown === 0;
+  };
+  input.addEventListener('input', apply);
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
+    apply();
+  }));
+</script>
+
+<style is:global>
+  /* The splash template centers a title block; the home page uses its own left-aligned measure. */
+  :root:has(.home) { --sl-content-width: 76rem; }
+  .content-panel:has(#_top) { padding-bottom: 0; border: 0; }
+  .content-panel:has(#_top) h1 { max-width: 18ch; margin-top: clamp(1.5rem, 5vw, 4rem); font-size: clamp(2.4rem, 1rem + 5vw, 4.75rem); line-height: 1; font-weight: 780; font-stretch: 118%; letter-spacing: -0.035em; text-wrap: balance; text-align: start; }
+  .content-panel:has(.home) { border: 0; padding-top: 0; }
+  .home .intro > p { margin-top: 1.5rem; max-width: 38rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.6; color: var(--muted); }
+  .home .start { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; list-style: none; padding: 0; margin-top: 3rem; }
+  .home .start li { margin: 0; }
+  .home .start a, .home .more a { position: relative; display: grid; align-content: start; gap: 0.5rem; height: 100%; padding: 1.25rem 1.25rem 2.75rem; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; color: var(--ink); text-decoration: none; transition: border-color 0.15s, translate 0.15s; }
+  .home .start a::after, .home .more a::after { inset-inline-end: 1.25rem; bottom: 1.15rem; }
+  .home .start a:hover, .home .more a:hover { border-color: var(--ink); translate: 0 -2px; }
+  .home .start strong { font-size: 1.0625rem; font-stretch: 108%; }
+  .home .start span, .more span { font-size: 0.875rem; line-height: 1.55; color: var(--muted); }
+  .home h2 { font-size: 1.75rem; font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; color: var(--ink); }
+
+  .home .index { margin-top: 6rem; }
+  .index-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .index-head input { width: min(20rem, 100%); padding: 0.55rem 0.8rem; border: 1px solid var(--sl-color-gray-4); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.875rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+  .chips button { padding: 0.35rem 0.8rem; border: 1px solid var(--sl-color-gray-5); border-radius: 99px; background: var(--paper); color: var(--ink); font: 550 0.8125rem var(--sl-font); cursor: pointer; transition: background 0.15s, color 0.15s; }
+  .chips button span { margin-inline-start: 0.3rem; opacity: 0.6; }
+  .chips button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .table-frame { margin-top: 1.25rem; border: 1px solid var(--sl-color-gray-4); border-radius: 12px; overflow: hidden; }
+  .table-frame[hidden] { display: none; }
+  .home table.rows { display: table; width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; font-family: var(--sl-font); }
+  .rows thead th { padding: 0.7rem 1rem; background: var(--wash); border-bottom: 1px solid var(--sl-color-gray-4); color: var(--ink); font-size: 0.8125rem; font-weight: 700; text-align: start; }
+  .rows thead th:nth-child(2) { width: 12rem; }
+  .rows thead th:nth-child(3) { width: 11.5rem; }
+  .rows thead th:nth-child(4) { width: 7rem; }
+  .rows thead th:nth-child(5) { width: 6rem; }
+  .rows :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--rule); }
+  .rows tbody tr { position: relative; transform: translate(0); cursor: pointer; transition: background 0.15s; }
+  .rows tbody tr + tr { border-top: 1px solid var(--rule); }
+  .rows tbody tr:nth-child(even) { background: var(--wash); }
+  .rows tbody tr:hover { background: var(--ink); color: var(--paper); }
+  .rows tr[hidden] { display: none; }
+  .rows td { padding: 0.85rem 1rem; vertical-align: middle; border-block: 0; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+  .rows td.title { font-size: 0.9375rem; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+  .rows td.title a { color: inherit; text-decoration: none; text-underline-offset: 0.25em; }
+  .rows tbody tr:hover td.title a { text-decoration: underline; }
+  .rows td.title a::after { content: ''; position: absolute; inset: 0; }
+  .rows tbody tr:hover td { color: var(--paper); }
+  .rows .status span { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+  .rows .status i { width: 1.25rem; border-top: 2px solid; flex: none; }
+  .rows .status i.dashed { border-top-style: dashed; }
+  .rows .status i.dotted { border-top-style: dotted; }
+  .rows td.code { color: var(--ink); font-weight: 600; }
+  .rows .none { font-weight: 400; color: var(--muted); }
+  .rows tr:hover .none { color: inherit; }
+  .rows .num { text-align: end; white-space: nowrap; }
+  .rows tbody tr:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .home .empty { margin-top: 1rem; color: var(--muted); }
+  .home .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-block: 5rem 2rem; }
+  @media (max-width: 50rem) {
+    .table-frame { border: 0; border-radius: 0; overflow: visible; }
+    .home table.rows, .rows tbody { display: block; }
+    .rows thead { display: none; }
+    .rows tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; margin-bottom: 0.75rem; padding: 0.9rem 1rem; border: 1px solid var(--sl-color-gray-4); border-radius: 12px; }
+    .rows tbody tr[hidden] { display: none; }
+    .rows td { padding: 0; }
+    .rows :is(th, td) + :is(th, td) { border: 0; }
+    .rows td.title { grid-column: 1 / -1; }
+    .rows td.domain, .rows td.code { display: none; }
+    .home .intro > p { font-size: 1.0625rem; }
+    /* Featured articles become a swipeable strip. */
+    .home .start { display: flex; gap: 0.75rem; margin-top: 2rem; margin-inline: -1rem; padding: 1rem 1rem 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; border: 0; scrollbar-width: none; }
+    .home .start li { flex: 0 0 78%; margin: 0; scroll-snap-align: start; }
+    .home .index { margin-top: 3rem; }
+    .index-head input { width: 100%; min-height: 2.75rem; font-size: 1rem; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1rem; padding-inline: 1rem; scrollbar-width: none; }
+    .chips button { flex: none; min-height: 2.5rem; }
+    .home .more { margin-block: 3rem 1rem; }
+  }
+</style>

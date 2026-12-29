@@ -114,18 +114,21 @@ if all([base, psa, vap, comb]):
         got = {
             "psa": psa["results"][case]["decision"],
             "vap": vap["results"][case]["decision"],
-            "opa": "deny" if opa_deny.get(case) else "allow",
+            "opa": ("deny" if opa_deny.get(case) else "allow") if opa_cases else "not executed",
             # kyverno decision = predicted result, valid only because the CLI matched all of them
             "kyverno": want["kyverno"],
         }
         combined = comb["results"][case]["decision"]
         for engine in ("psa", "vap", "opa", "kyverno"):
-            if got[engine] != want[engine]:
+            if got[engine] != "not executed" and got[engine] != want[engine]:
                 mismatches.append((case, engine, want[engine], got[engine]))
         union_expected = "deny" if (got["psa"] == "deny" or got["vap"] == "deny") else "allow"
         rows.append((case, got, combined, union_expected))
         check(f"matrix: {case}: combined PSA+VAP decision equals deny-if-either", combined == union_expected, (combined, union_expected))
     for engine in ("psa", "vap", "opa"):
+        if engine == "opa" and not opa_cases:
+            print("SKIP  matrix: OPA was not executed (not installed)")
+            continue
         bad = [m for m in mismatches if m[1] == engine]
         check(f"matrix: live/offline {engine} decisions match the predictions in expectations.json", not bad, bad)
     psa_only = [r[0] for r in rows if r[1]["psa"] == "deny" and r[1]["vap"] == "allow"]

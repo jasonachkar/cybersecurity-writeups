@@ -177,6 +177,12 @@ restart-looping the service. The cost is that a blocked syscall can be swallowed
 
 ### Image scanning: what the numbers say, and what they do not
 
+**Re-run on 2026-12-29 (macOS arm64 host, Trivy 0.77.0, Syft 1.58.0):** the SBOM-only scan no longer agreed with the image
+scan. For the insecure image (by then `alpine 3.25.1`) the image scan reported 12 unique findings and the SBOM-only scan 4.
+All 8 missed findings were on `busybox-binsh` and `ssl_client`, which are sub-packages of BusyBox. The hardened image gave
+11 both ways. Treat an SBOM-only scan as a second view, not a replacement for scanning the image. The table below is the
+earlier recorded run.
+
 This is where my expectation was wrong, so I am recording it as found. `tested locally`, Trivy 0.76.1, vulnerability DB
 updated 2026-11-04 19:02 UTC, both images built from `golang:1.27-alpine` (Go 1.27.3):
 

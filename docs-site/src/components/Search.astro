@@ -1,0 +1,72 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+import catalog from '../generated/catalog.json';
+
+const topics = ['tenant isolation', 'OAuth', 'CI/CD', 'Kubernetes', 'MCP', 'detection', 'supply chain', 'secrets'];
+const sections = [['All research', '/research/'], ['Labs', '/labs/'], ['Scripts', '/scripts/'], ['Study notes', '/study-notes/']];
+---
+<Default><slot /></Default>
+
+<template data-suggestions>
+  <div class="suggestions">
+    <section aria-label="Suggested searches">
+      <h2>Try searching for</h2>
+      <ul class="topics">{topics.map(topic => <li><button type="button" data-query={topic}>{topic}</button></li>)}</ul>
+    </section>
+    <section aria-label="Suggested articles">
+      <h2>Start reading</h2>
+      <ul class="picks">{catalog.featured.map(item => <li><a href={item.url}><strong>{item.navTitle}</strong><span>{item.domainLabel}</span></a></li>)}</ul>
+    </section>
+    <section aria-label="Sections">
+      <h2>Go to</h2>
+      <ul class="topics">{sections.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </section>
+  </div>
+</template>
+
+<script>
+  // Fill the empty search dialog; the suggestions step aside as soon as there is a query.
+  const template = document.querySelector<HTMLTemplateElement>('template[data-suggestions]')!;
+  const frame = document.querySelector<HTMLElement>('site-search .dialog-frame')!;
+  frame.append(template.content.cloneNode(true));
+  const panel = frame.querySelector<HTMLElement>('.suggestions')!;
+  // The button shows "Search" and the shortcut, so its accessible name has to include both.
+  const open = document.querySelector<HTMLButtonElement>('button[data-open-modal]')!;
+  open.removeAttribute('aria-label');
+  open.querySelector(':scope > span')?.removeAttribute('aria-hidden');
+  open.querySelector(':scope > kbd')?.setAttribute('aria-hidden', 'true');
+  const label = open.querySelector(':scope > span');
+  label?.classList.remove('sl-hidden', 'md:sl-block');
+  label?.classList.add('search-label');
+  const input = () => frame.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+  const sync = () => { panel.hidden = Boolean(input()?.value.trim()); };
+  frame.addEventListener('input', sync);
+  // Pagefind's clear button and Escape empty the field without an input event.
+  frame.addEventListener('click', () => requestAnimationFrame(sync));
+  frame.addEventListener('keyup', sync);
+  panel.addEventListener('click', event => {
+    const query = (event.target as Element).closest<HTMLElement>('[data-query]')?.dataset.query;
+    const field = input();
+    if (!query || !field) return;
+    field.value = query;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.focus();
+  });
+</script>
+
+<style is:global>
+  .search-label { display: none; }
+  @media (min-width: 50rem) { .search-label { display: block; } }
+  @media (max-width: 49.99rem) { .search-label { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  .suggestions { display: grid; gap: 1.25rem; font-family: var(--sl-font); text-align: start; }
+  .suggestions[hidden] { display: none; }
+  .suggestions h2 { margin-bottom: 0.5rem; color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+  .suggestions ul { list-style: none; margin: 0; padding: 0; }
+  .suggestions .topics { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .suggestions .topics :is(a, button) { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.85rem; border: 1px solid var(--sl-color-gray-4); border-radius: 99px; background: var(--paper); color: var(--ink); font: 550 0.8125rem var(--sl-font); text-decoration: none; cursor: pointer; }
+  .suggestions .picks { display: grid; gap: 0.4rem; }
+  .suggestions .picks a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0.5rem 0.85rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 0.875rem; text-decoration: none; }
+  .suggestions .picks span { color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+  .suggestions :is(a, button):hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .suggestions .picks a:hover span { color: inherit; }
+</style>

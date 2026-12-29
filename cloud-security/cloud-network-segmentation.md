@@ -16,7 +16,7 @@ validatedAgainst:
   - "2026-11-02 research-protocol and local-test audit; retained product claims require independent renewed source review"
   - "AWS Transit Gateway route tables, associations and propagation — https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html"
   - "How AWS Transit Gateway routing and appliance mode work — https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
-  - "AWS Transit Gateway asymmetric routing and appliance mode — https://docs.aws.amazon.com/prescriptive-guidance/latest/inline-traffic-inspection-third-party-appliances/transit-gateway-asymmetric-routing.html"
+  - "AWS Network Firewall guidance on asymmetric routing — https://docs.aws.amazon.com/network-firewall/latest/developerguide/asymmetric-routing.html"
   - "AWS gateway endpoints for Amazon S3 — https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
   - "AWS VPC endpoint policies and interaction with identity/resource policies — https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
   - "Route 53 Resolver DNS Firewall behavior — https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-overview.html"
@@ -224,9 +224,9 @@ Do IPv6, alternate proxies or failover routes bypass the equivalent production e
 
 - [AWS Transit Gateway route tables, associations and propagation](https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html)
 - [How AWS Transit Gateway routing and appliance mode work](https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html)
-- [AWS Transit Gateway asymmetric routing and appliance mode](https://docs.aws.amazon.com/prescriptive-guidance/latest/inline-traffic-inspection-third-party-appliances/transit-gateway-asymmetric-routing.html)
+- [AWS Network Firewall guidance on asymmetric routing](https://docs.aws.amazon.com/network-firewall/latest/developerguide/asymmetric-routing.html)
 - [AWS gateway endpoints for Amazon S3](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html)
 - [AWS VPC endpoint policies and interaction with identity/resource policies](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html)
 - [Route 53 Resolver DNS Firewall behavior](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-overview.html)
 - [Route 53 Resolver query logging and cache behavior](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html)
-- [AWS centralized egress architecture and operational guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/transitioning-to-multiple-aws-accounts/centralized-egress.html)
+- [AWS centralized IPv4 egress with a NAT gateway](https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/using-nat-gateway-for-centralized-egress.html)

@@ -88,6 +88,10 @@ exec_code() { # compose-array-name, outfile-prefix, command...  (records exit co
   set -e
 }
 
+echo "== build images"
+"${insecure[@]}" build >"$out/runtime/insecure-build.log" 2>&1
+"${hardened[@]}" build >"$out/runtime/hardened-build.log" 2>&1
+
 echo "== image attack-surface inventory (from the exported filesystem)"
 for variant in insecure hardened; do
   cid="$(docker create "dockerlab/posture:$variant")"
@@ -103,7 +107,7 @@ exec_json insecure "$out/runtime/insecure-probe.json" -e PROBE_TCP_TARGET=canary
 exec_json insecure "$out/runtime/insecure-forktest.json" app posture forktest 200
 exec_code insecure "$out/runtime/insecure-memtest" app posture memtest 512
 mv "$out/runtime/insecure-memtest.out" "$out/runtime/insecure-memtest.log"
-stat -c '%u %a %n' "$canary/written-by-container.txt" | sed "s#$canary#<canary-dir>#" >"$out/runtime/insecure-host-canary-owner.txt"
+{ stat -c '%u %a %n' "$canary/written-by-container.txt" 2>/dev/null || stat -f '%u %Lp %N' "$canary/written-by-container.txt"; } | sed "s#$canary#<canary-dir>#" >"$out/runtime/insecure-host-canary-owner.txt"
 docker inspect dockerlab-insecure-app-1 --format '{{json .HostConfig}}' | python3 -c '
 import json, sys
 h = json.load(sys.stdin)

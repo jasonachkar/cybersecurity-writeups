@@ -1,6 +1,6 @@
 # Security Content Inventory
 
-Generated on 2026-11-05 by `node scripts/generate-content-inventory.js`.
+Generated on 2026-12-29 by `node scripts/generate-content-inventory.js`.
 
 > This inventory measures repository structure and triage signals. Keyword detection does not verify factual truth, source quality, or code correctness.
 
@@ -132,4 +132,4 @@ Inventoried pages: **115**
 | `vulnerability-research/mcp-tool-ssrf/index.md` | MCP-style URL-fetch SSRF: Destination and Egress Boundaries | research | 2026-11-02 | 2026-11-02 | 7 | OAuth/OIDC | Application security | Docker | OWASP, OAuth, NIST, CIS | 3.13, 172.28.190 | 5 | yes | yes | linked | yes | no | requires-review | no structural flag | no | Review sources, claims, and examples; retain requires-review until verified. |
 | `vulnerability-research/mcp-tool-ssrf/lab/README.md` | Reproduce the URL-fetch SSRF experiment | vulnerability-research | not recorded | not recorded | 2 | General security |  | Docker | CIS | 3.13, 172.28.190 | 0 | no | yes | linked | yes | no | requires-review | missing review date | no | Review sources, claims, and examples; retain requires-review until verified. |
 | `vulnerability-research/methodology.md` | Vulnerability-research methodology | vulnerability-research | not recorded | not recorded | 2 | General security |  | Terraform, Docker |  |  | 1 | yes | no | not linked | no | no | requires-review | missing review date | no | Review sources, claims, and examples; retain requires-review until verified. |
-| `vulnerability-research/verification.md` | Verification record — 2026-11-02 | vulnerability-research | not recorded | not recorded | 4 | Software supply chain | CI/CD, Azure, AWS | Azure, AWS, PostgreSQL, Terraform, Docker, Sigstore | NIST, CIS | 8.22.0, 1.17.0, 1.18.2, v1.18.2, 1.7.0, 24.22.0, 1.16.5 | 1 | yes | no | not linked | no | no | requires-review | missing review date | no | Review sources, claims, and examples; retain requires-review until verified. |
+| `vulnerability-research/verification.md` | Verification record — 2026-11-02 | vulnerability-research | not recorded | not recorded | 5 | Software supply chain | CI/CD, Azure, AWS | Azure, AWS, Kubernetes, PostgreSQL, Terraform, Docker | NIST, CIS | 8.22.0, 1.17.0, 1.18.2, 29.10.1, 0.33.0, 1.37.0, 3.33.0 | 1 | yes | no | not linked | no | no | requires-review | missing review date | no | Review sources, claims, and examples; retain requires-review until verified. |

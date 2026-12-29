@@ -1,0 +1,30 @@
+---
+import catalog from '../generated/catalog.json';
+import Evidence from './Evidence.astro';
+
+const { entry, id } = Astro.locals.starlightRoute;
+const item: any = (catalog.bySlug as Record<string, any>)[id];
+const title = entry.data.title;
+const headingId = item?.headingId ?? title.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/[\s-]+/g, '-');
+---
+<header class="article-head" data-pagefind-meta={item ? `section:${item.domainLabel}` : undefined}>
+  <h1 id="_top"><span id={headingId}></span>{title}</h1>
+  {item?.summary && <p class="summary">{item.summary}</p>}
+  {item && (
+    <div class="facts">
+      <span>{item.domainLabel}</span>
+      {item.readingTime && <span>{item.readingTime} min read</span>}
+      {item.lastReviewed && <span>Reviewed <time datetime={item.lastReviewed}>{item.lastReviewed}</time></span>}
+    </div>
+  )}
+  {item?.implementationStatus && <Evidence item={item} />}
+  {item && item.kind !== 'script-category' && (
+    <div class="actions">
+      <button type="button" data-focus-mode aria-pressed="false">Focus mode</button>
+      <a href={item.github.view}>View source</a>
+    </div>
+  )}
+  {item?.keyTakeaway && (
+    <aside class="takeaway"><h2>Key takeaway</h2><p>{item.keyTakeaway}</p></aside>
+  )}
+</header>

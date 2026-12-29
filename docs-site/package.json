@@ -1,0 +1,34 @@
+{
+  "name": "writeups-docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prebuild": "node scripts/prepare-content.mjs",
+    "build": "astro build --force && node scripts/finalize.mjs",
+    "predev": "node scripts/prepare-content.mjs",
+    "dev": "astro dev --host 127.0.0.1",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@expressive-code/plugin-line-numbers": "^0.44.4",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "astro": "^7.4.14",
+    "mermaid": "^11.17.2"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  }
+}

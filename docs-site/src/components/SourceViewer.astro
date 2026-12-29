@@ -1,0 +1,40 @@
+---
+import { Code } from '@astrojs/starlight/components';
+
+import { icons } from '../icons';
+
+const { item } = Astro.props;
+const files = item.sourceFiles;
+const languages: Record<string, string> = { py: 'python', js: 'javascript', ts: 'typescript', go: 'go', sql: 'sql', tf: 'hcl', hcl: 'hcl', yaml: 'yaml', yml: 'yaml', json: 'json', sh: 'bash', ps1: 'powershell', rego: 'python', kql: 'kusto', mod: 'text', txt: 'text' };
+const language = (file: any) => file.path.endsWith('Dockerfile') ? 'docker' : languages[file.path.split('.').pop()] ?? 'text';
+const primary = Math.max(0, files.findIndex((file: any) => file.primary));
+---
+<section class="viewer not-content" data-viewer data-pagefind-ignore aria-label={`Source code: ${files[primary].filename}`}>
+  {files.length > 1 && (
+    <div class="viewer-tabbar">
+      <button type="button" class="tab-arrow" data-scroll="-1" aria-label="Scroll files left" title="Scroll left" hidden><Fragment set:html={icons.left} /></button>
+      <div class="viewer-tabs" role="tablist" aria-label="Source files">
+        {files.map((file: any, i: number) => (
+          <button type="button" role="tab" id={`${item.id}-tab-${i}`} aria-controls={`${item.id}-panel-${i}`} aria-selected={i === primary ? 'true' : 'false'} tabindex={i === primary ? 0 : -1}>{file.label ?? file.filename}</button>
+        ))}
+      </div>
+      <button type="button" class="tab-arrow" data-scroll="1" aria-label="Scroll files right" title="Scroll right" hidden><Fragment set:html={icons.right} /></button>
+    </div>
+  )}
+  {files.map((file: any, i: number) => (
+    <div class="viewer-panel" role={files.length > 1 ? 'tabpanel' : undefined} id={`${item.id}-panel-${i}`} aria-labelledby={files.length > 1 ? `${item.id}-tab-${i}` : undefined} hidden={i !== primary}>
+      <div class="viewer-bar">
+        <p><code>{file.path}</code><span>{file.lineCount} lines</span></p>
+        <div>
+          <button type="button" class="icon-button" data-copy aria-label="Copy" title="Copy"><Fragment set:html={icons.copy} /></button>
+          <button type="button" class="icon-button" data-wrap aria-pressed="false" aria-label="Wrap lines" title="Wrap lines"><Fragment set:html={icons.wrap} /></button>
+          {file.lineCount > 40 && <button type="button" data-expand aria-expanded="false">Show all</button>}
+          <a class="icon-button" href={file.github} aria-label="View on GitHub" title="View on GitHub"><Fragment set:html={icons.github} /></a>
+          <a class="icon-button" href={file.raw} aria-label="View raw file" title="View raw file"><Fragment set:html={icons.raw} /></a>
+        </div>
+      </div>
+      <Code code={file.code} lang={language(file) as any} showLineNumbers />
+    </div>
+  ))}
+  <span class="sr-only" aria-live="polite" data-status></span>
+</section>

@@ -1,5 +1,10 @@
 # Deployment review — 2026-11-02
 
+> Update, 2026-12-29: the site is now built with Astro Starlight from `docs-site/`
+> instead of MkDocs. The notes below about `docs-pipeline.json` and the MkDocs hook
+> are historical; `docs-site/scripts/prepare-content.mjs` maps canonical Markdown
+> into the site and `npm run verify:docs` builds and tests it. Publication is unchanged.
+
 ## Observed configuration
 
 - GitHub Pages API: `build_type: legacy`, `source.branch: gh-pages`,
@@ -44,4 +49,4 @@ Check the built routes and local HTML links before proposing a merge.
 
 - [Publication workflow](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/.github/workflows/content-quality.yml)
 - [Publication script](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/scripts/publish-gh-pages.sh)
-- [Pipeline contract](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/docs-pipeline.json)
+- [Content mapping](https://github.com/jasonachkar/cybersecurity-writeups/tree/main/docs-site)
