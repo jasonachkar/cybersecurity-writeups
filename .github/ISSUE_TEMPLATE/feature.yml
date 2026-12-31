@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a change to a workflow
+labels:
+- 'type: feature'
+- needs-triage
+body:
+- type: markdown
+  attributes:
+    value: Keep vulnerabilities, credentials and private data out of issues. Read the [security policy](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/SECURITY.md) before reporting sensitive behavior.
+- type: input
+  id: scope
+  attributes:
+    label: Affected article, lab or tool and its revision
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Who is affected and what gets in the way?
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: Proposed behavior and acceptance checks
+  validations:
+    required: true

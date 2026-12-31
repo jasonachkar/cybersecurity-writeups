@@ -4,6 +4,8 @@ Security research, runnable labs and small tools by Jason Achkar Diab, covering 
 
 Read it at [docs.jasonachkardiab.com](https://docs.jasonachkardiab.com), or browse the Markdown here.
 
+[Documentation](https://docs.jasonachkardiab.com) · [Project board](https://github.com/users/jasonachkar/projects/8) · [Roadmap](ROADMAP.md) · [Issues](https://github.com/jasonachkar/cybersecurity-writeups/issues) · [Releases](https://github.com/jasonachkar/cybersecurity-writeups/releases) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
 ## Start here
 
 Every item below is runnable on a laptop or a disposable VM. Each page says what was executed, what was only read from a

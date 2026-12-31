@@ -1,6 +1,6 @@
 # Security Content Inventory
 
-Generated on 2026-12-29 by `node scripts/generate-content-inventory.js`.
+Generated on 2026-12-31 by `node scripts/generate-content-inventory.js`.
 
 > This inventory measures repository structure and triage signals. Keyword detection does not verify factual truth, source quality, or code correctness.
 
