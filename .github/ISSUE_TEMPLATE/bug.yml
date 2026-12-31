@@ -1,0 +1,27 @@
+name: Bug report
+description: Describe a reproducible failure
+labels:
+- 'type: bug'
+- needs-triage
+body:
+- type: markdown
+  attributes:
+    value: Keep vulnerabilities, credentials and private data out of issues. Read the [security policy](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/SECURITY.md) before reporting sensitive behavior.
+- type: input
+  id: scope
+  attributes:
+    label: Affected article, lab or tool and its revision
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Observed and expected behavior
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: Minimal steps and sanitized evidence
+  validations:
+    required: true

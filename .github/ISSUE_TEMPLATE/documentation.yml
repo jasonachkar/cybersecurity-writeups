@@ -1,0 +1,27 @@
+name: Documentation correction
+description: Report an inaccurate or missing instruction
+labels:
+- 'type: documentation'
+- needs-triage
+body:
+- type: markdown
+  attributes:
+    value: Keep vulnerabilities, credentials and private data out of issues. Read the [security policy](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/SECURITY.md) before reporting sensitive behavior.
+- type: input
+  id: scope
+  attributes:
+    label: Affected article, lab or tool and its revision
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Page URL and section
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: Suggested correction and supporting source
+  validations:
+    required: true

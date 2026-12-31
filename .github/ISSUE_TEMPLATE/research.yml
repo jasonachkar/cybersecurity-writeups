@@ -1,0 +1,27 @@
+name: Research proposal
+description: Define a testable defensive security question
+labels:
+- 'type: research'
+- needs-triage
+body:
+- type: markdown
+  attributes:
+    value: Keep vulnerabilities, credentials and private data out of issues. Read the [security policy](https://github.com/jasonachkar/cybersecurity-writeups/blob/main/SECURITY.md) before reporting sensitive behavior.
+- type: input
+  id: scope
+  attributes:
+    label: Affected article, lab or tool and its revision
+  validations:
+    required: true
+- type: textarea
+  id: context
+  attributes:
+    label: Question, threat model and primary sources
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: Isolated lab design, negative control and cleanup
+  validations:
+    required: true
